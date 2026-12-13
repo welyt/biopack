@@ -26,7 +26,7 @@ Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and preserves the 3.0.0 reader. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.0.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.1.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -34,7 +34,7 @@ sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --vers
 ## From sampling to migration
 
 ```bash
-biopack estimate -t 8 R1.fastq.gz R2.fastq.gz
+biopack estimate -t 8 R1.fastq.gz R2.fastq.gz --html-report estimate.html
 biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp --dry-run
 biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp
 biopack migration-check sample.bp.verified.json
@@ -42,21 +42,21 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-Estimates use a prefix. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
+Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.1 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
 
 ## Archive a directory
 
 ```bash
 biopack batch -t 8 reads -o archives --dry-run
-biopack batch -t 8 reads -o archives
+biopack batch -t 8 reads -o archives --jobs 2 --retries 1
 biopack batch -t 8 reads -o archives --audit
 ```
 
-Use separate directories with R1/R2 or R1_001/R2_001 FASTQ pairs and BAM files. Reruns verify completed items. Missing mates, symlinks or failed checks stop the run.
+Use separate directories with R1/R2 or R1_001/R2_001 FASTQ pairs and BAM files. Reruns verify completed items. The command exits with an error on missing mates, symlinks or failed checks.
 
 ## Optional tools and limits
 
-For bucket packing, training or in-place migration, download the tools bundle. In-place migration requires a dedicated pair directory and compatible dynamic readers launched with biopack-job. A brief path interruption is possible. Rehearse rollback first.
+The static CLI includes bucket packing and template training. Both tarballs include the standalone biounpack reader for logical bytes from ordinary single-file and paired archives. Use the full CLI for bundles, bucket archives and gzip output. Download the tools bundle for in-place migration. In-place migration requires a dedicated pair directory and compatible dynamic readers launched with biopack-job. A brief path interruption is possible. Rehearse rollback first.
 
 Keep matching references. Restored gzip/BGZF container bytes may differ. This distribution excludes system mounts, S3 and encryption.
 
@@ -66,6 +66,6 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 4.0.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 4.1.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack-releases/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.

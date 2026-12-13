@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://welyt.github.io/biopack-releases/index.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack-releases/index.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack-releases/index-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="index.html#features">主要功能</a><a href="index.html#data">WGS</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="index-en.html">English</a></nav></header>
 <main>
-<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 4.0.0　 /　 LINUX x86-64</div>
+<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 4.1.0　 /　 LINUX x86-64</div>
 <h1>压缩测序数据，<br>保留每个质量值。</h1>
 <p class="lead">双端 FASTQ.gz 和 BAM 直接在本地归档。读名、序列和读段顺序完整保留，恢复结果可与原文件逐一核对。</p>
 <div class="actions"><a class="btn" href="#install">一键安装</a><a class="outline" href="#commercial">获取商业报价</a></div>
@@ -24,8 +24,8 @@
 <li><b>完整性校验</b><p>检查数据块校验值，按归档成员顺序与原始文件逐一核对。</p></li>
 <li><b>命令行与工作流</b><p>支持标准输出和 JSON 运行报告，便于接入已有分析流程。</p></li>
 <li><b>迁移并核验</b><p>先预演，再迁移。默认保留原路径和文件，核验后生成可复查的清单。</p></li>
-<li><b>批量归档与审计</b><p>扫描目录中的双端 FASTQ 和 BAM。中断后重跑会复核已有归档。</p></li>
-<li><b>离线恢复包</b><p>保存匹配的读取程序、校验清单和所需参考。归档另行保留。</p></li>
+<li><b>批量归档与审计</b><p>并行归档双端 FASTQ 和 BAM，支持重试、续跑和缺失样本审计。</p></li>
+<li><b>离线恢复包</b><p>独立恢复程序随包提供。也可导出完整读取程序、校验清单和所需参考。</p></li>
 </ul></section>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>先用自己的文库试一次</h2>
@@ -37,7 +37,7 @@
 <h2>教学和研究免费</h2>
 <p>直接下载，在课题组自己的服务器上运行。交付给合作方时，可选择无需外部参考的归档。</p>
 <a href="#install">开始使用 →</a>
-<p class="terms">4.0.0 适用 Apache 2.0，按该许可商用也无需另付授权费。</p></div>
+<p class="terms">4.1.0 适用 Apache 2.0，按该许可商用也无需另付授权费。</p></div>
 <div id="commercial"><div class="kicker">商业授权与服务</div>
 <h2>准备批量迁移测序数据？</h2>
 <p>需要单独签约、部署支持或恢复验收方案？告诉我们数据格式、运行环境和验收要求，通过邮件确认服务范围与报价。</p>
@@ -54,4 +54,4 @@
 
 <p class="pick">本周阅读 · <a id="featured" href="recovery.html">怎样确认 FASTQ 无损恢复？</a></p>
 <div class="notes"><a href="wgs.html">WGS 压缩倍数</a><a href="rna.html">怎样选择归档方式？</a><a href="recovery.html">怎样确认 FASTQ 无损恢复？</a><a href="budget.html">怎样把容量变化换成成本？</a></div>
-<p><a href="https://github.com/welyt/biopack-releases/blob/main/README.zh-CN.md">安装与校验说明</a> · 数据在本地处理。倍数来自项目 3.0 评测，公开包功能范围见说明。</p></section></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.0.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>
+<p><a href="https://github.com/welyt/biopack-releases/blob/main/README.zh-CN.md">安装与校验说明</a> · 数据在本地处理。倍数来自项目 3.0 评测，公开包功能范围见说明。</p></section></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.1.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>

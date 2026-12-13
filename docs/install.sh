@@ -5,18 +5,22 @@ install_biopack() (
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
     (( $# <= 1 )) || fail 'Usage: bash install.sh [local-binary]'
-    version=4.0.0
-    digest=449e9af77c08cb6d481da0e90d04a7642c9670223bda6aac205e854c79eb4fd9
+    version=4.1.0
+    digest=c9061f0c517ccfa0870927633a869bb8bc30df9a6bfb9a8cd8ba52892528b953
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
     dest=$dir/bin/biopack
-    previous=$root/share/biopack/3.0.0/bin/biopack
+    previous=
     mkdir -p -- "$root/bin" "$root/share/biopack"
     if [[ -e $link || -L $link ]]; then
         [[ -L $link ]] || fail "$link already exists. No files replaced."
         target=$(readlink "$link")
-        [[ $target == "$dest" || $target == "$previous" ]] || fail "Unmanaged link at $link"
+        case "$target" in
+            "$dest") ;;
+            "$root/share/biopack/3.0.0/bin/biopack"|"$root/share/biopack/4.0.0/bin/biopack") previous=$target ;;
+            *) fail "Unmanaged link at $link" ;;
+        esac
     fi
     tmp=$(mktemp -d "$root/share/biopack/.install.XXXXXXXX")
     trap 'rm -rf -- "$tmp"' EXIT
@@ -49,7 +53,7 @@ install_biopack() (
     "$dest" --version
     if [[ ! -L $link ]]; then
         ln -sT "$dest" "$link"
-    elif [[ $(readlink "$link") == "$previous" ]]; then
+    elif [[ -n "$previous" && $(readlink "$link") == "$previous" ]]; then
         ln -s "$dest" "$tmp/link"
         mv -T "$tmp/link" "$link"
         echo "Previous reader retained at $previous"

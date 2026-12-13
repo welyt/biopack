@@ -26,7 +26,7 @@ Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo�
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留 3.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.0.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.1.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -34,7 +34,7 @@ sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --vers
 ## 从试压到迁移
 
 ```bash
-biopack estimate -t 8 R1.fastq.gz R2.fastq.gz
+biopack estimate -t 8 R1.fastq.gz R2.fastq.gz --html-report estimate.html
 biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp --dry-run
 biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp
 biopack migration-check sample.bp.verified.json
@@ -42,21 +42,21 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-试压仅按前缀推算。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
+试压按前缀推算。加上 `--reference genome.fa` 可对照有参和无参结果。加上 `--timing-from prior.json` 可使用同一机器同类文库的 4.1 版 `pack --json` 实测速度。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
 
 ## 批量归档
 
 ```bash
 biopack batch -t 8 reads -o archives --dry-run
-biopack batch -t 8 reads -o archives
+biopack batch -t 8 reads -o archives --jobs 2 --retries 1
 biopack batch -t 8 reads -o archives --audit
 ```
 
-使用独立目录，支持 R1/R2、R1_001/R2_001 配对及 BAM。重跑会复核已完成项目。遇到缺失配对、符号链接或校验失败即停止。
+使用独立目录，支持 R1/R2、R1_001/R2_001 配对及 BAM。重跑会复核已完成项目。缺失配对、符号链接或校验失败时返回非零退出码。
 
 ## 可选组件与限制
 
-需要分桶、模板训练或原地迁移时，请下载完整工具包。原地迁移只适用于专用双端目录和经验证的动态链接读取程序，需通过 biopack-job 运行，可能短暂中断访问。先演练回滚。
+静态主程序已内置分桶和模板训练。两个压缩包均附带独立恢复程序 biounpack，可恢复普通单文件和双端归档的逻辑内容。分桶归档、组合归档和 gzip 输出请使用主程序。原地迁移需要完整工具包。原地迁移只适用于专用双端目录和经验证的动态链接读取程序，需通过 biopack-job 运行，可能短暂中断访问。先演练回滚。
 
 保留匹配参考。恢复后的 gzip/BGZF 容器字节可能不同。此版本不提供系统挂载、S3 或加密。
 
@@ -66,6 +66,6 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 4.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 4.1.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack-releases/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
