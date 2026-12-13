@@ -12,6 +12,27 @@ Archive paired FASTQ, FASTQ.gz and BAM locally. Download the Linux asset and
 SHA256SUMS under Releases. GitHub's automatic source archives contain the
 documentation site only. No account or upload is needed to run BioPack.
 
+## 学术与商业 / Licensing
+
+**学术免费** · 教学和学术研究可直接下载，无需申请。
+
+**商业付费** · 如需单独签订商业授权或服务协议，请通过
+[邮件申请](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)，
+说明单位、用途、部署规模和期限，费用与范围通过邮件确认。
+
+**Academic** · Free for teaching and research. Download directly.
+
+**Commercial** · [Request a paid agreement](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request)
+with your organization, use case, deployment size and preferred term.
+
+联系邮箱 / Email · **weliuyuting@qq.com**
+
+请勿附带测序数据或敏感信息。Do not send sequencing data or sensitive details.
+
+已发布的 3.0.0 仍适用 Apache 2.0，按该许可商用无需另付授权费。
+Version 3.0.0 remains available under Apache 2.0, including commercial use
+without a license fee.
+
 ## 安装 / Install
 
 Linux x86-64 · glibc ≥ 2.34 · libstdc++ · libgcc_s · libz · libzstd.
