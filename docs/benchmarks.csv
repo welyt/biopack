@@ -1,4 +1,4 @@
-mode,sample,ratio_baseline_bytes,stored_input_bytes,archive_bytes
-Reference-free FASTQ,WGS,13472000000,2212584880,900560302
-Reference-based FASTQ,WGS,13472000000,2212584880,394630893
-BAM,WGS · R1,136412992,136412992,30893189
+mode,compression_ratio
+Reference-free FASTQ,14.96
+Reference-based FASTQ,34.14
+Reference-based BAM,4.42

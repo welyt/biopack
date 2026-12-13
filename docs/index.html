@@ -1,41 +1,28 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FASTQ 与 BAM 无损压缩 · BioPack</title><meta name="description" content="BioPack 3.0 无损 FASTQ 和 BAM 归档技术文档。了解软件功能、WGS 实测结果及与 Genozip、PetaGene 的区别。">
-<meta property="og:title" content="FASTQ 与 BAM 无损压缩 · BioPack"><meta property="og:description" content="BioPack 3.0 无损 FASTQ 和 BAM 归档技术文档。了解软件功能、WGS 实测结果及与 Genozip、PetaGene 的区别。">
+<title>FASTQ 与 BAM 无损压缩 · BioPack</title><meta name="description" content="BioPack 在本地无损压缩、校验和恢复 FASTQ 与 BAM，支持无参和有参归档。">
+<meta property="og:title" content="FASTQ 与 BAM 无损压缩 · BioPack"><meta property="og:description" content="BioPack 在本地无损压缩、校验和恢复 FASTQ 与 BAM，支持无参和有参归档。">
 <link rel="canonical" href="https://welyt.github.io/biopack-releases/index.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack-releases/index.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack-releases/index-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
-<body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="index.html#data">实测数据</a><a href="index.html#compare">产品对比</a><a href="index.html#guides">归档指南</a><a href="index-en.html">English</a></nav></header>
+<body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="index.html#features">主要功能</a><a href="index.html#data">WGS</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="index-en.html">English</a></nav></header>
 <main>
 <section class="hero"><div><div class="kicker">BIOPACK 3.0.0　 /　 LINUX x86-64</div>
 <h1>FASTQ 和 BAM<br>本地无损压缩</h1>
 <p class="lead">直接读取双端 FASTQ.gz 或 BAM，在本地压缩、校验和恢复。保留读名、序列、质量值和记录顺序，测序文件无需上传。</p>
-<div class="actions"><a class="btn" href="https://github.com/welyt/biopack-releases/blob/main/README.zh-CN.md">一键安装</a><a href="#compare">对比 Genozip 和 PetaGene</a></div></div>
+<div class="actions"><a class="btn" href="https://github.com/welyt/biopack-releases/blob/main/README.zh-CN.md">一键安装</a><a href="#commercial">申请商业授权</a></div></div>
 <div class="plot"><svg viewBox="0 0 300 215" aria-hidden="true"><path d="M0 48.00 V48.00" stroke="#68ccab" stroke-width="2"/><circle cx="0" cy="48.00" r="2.4" fill="#95fbd6"/><path d="M7 43.23 V57.77" stroke="#68ccab" stroke-width="2"/><circle cx="7" cy="57.77" r="2.4" fill="#95fbd6"/><path d="M14 38.81 V67.19" stroke="#68ccab" stroke-width="2"/><circle cx="14" cy="67.19" r="2.4" fill="#95fbd6"/><path d="M21 35.09 V75.91" stroke="#68ccab" stroke-width="2"/><circle cx="21" cy="75.91" r="2.4" fill="#95fbd6"/><path d="M28 32.38 V83.62" stroke="#68ccab" stroke-width="2"/><circle cx="28" cy="83.62" r="2.4" fill="#95fbd6"/><path d="M35 30.93 V90.07" stroke="#68ccab" stroke-width="2"/><circle cx="35" cy="90.07" r="2.4" fill="#95fbd6"/><path d="M42 30.93 V95.07" stroke="#68ccab" stroke-width="2"/><circle cx="42" cy="95.07" r="2.4" fill="#95fbd6"/><path d="M49 32.50 V98.50" stroke="#68ccab" stroke-width="2"/><circle cx="49" cy="98.50" r="2.4" fill="#95fbd6"/><path d="M56 35.70 V100.30" stroke="#68ccab" stroke-width="2"/><circle cx="56" cy="100.30" r="2.4" fill="#95fbd6"/><path d="M63 40.49 V100.51" stroke="#68ccab" stroke-width="2"/><circle cx="63" cy="100.51" r="2.4" fill="#95fbd6"/><path d="M70 46.76 V99.24" stroke="#68ccab" stroke-width="2"/><circle cx="70" cy="99.24" r="2.4" fill="#95fbd6"/><path d="M77 54.31 V96.69" stroke="#68ccab" stroke-width="2"/><circle cx="77" cy="96.69" r="2.4" fill="#95fbd6"/><path d="M84 62.91 V93.09" stroke="#68ccab" stroke-width="2"/><circle cx="84" cy="93.09" r="2.4" fill="#95fbd6"/><path d="M91 72.25 V88.75" stroke="#68ccab" stroke-width="2"/><circle cx="91" cy="88.75" r="2.4" fill="#95fbd6"/><path d="M98 81.99 V84.01" stroke="#68ccab" stroke-width="2"/><circle cx="98" cy="84.01" r="2.4" fill="#95fbd6"/><path d="M105 91.79 V79.21" stroke="#68ccab" stroke-width="2"/><circle cx="105" cy="79.21" r="2.4" fill="#95fbd6"/><path d="M112 101.27 V74.73" stroke="#68ccab" stroke-width="2"/><circle cx="112" cy="74.73" r="2.4" fill="#95fbd6"/><path d="M119 110.11 V70.89" stroke="#68ccab" stroke-width="2"/><circle cx="119" cy="70.89" r="2.4" fill="#95fbd6"/><path d="M126 117.97 V68.03" stroke="#68ccab" stroke-width="2"/><circle cx="126" cy="68.03" r="2.4" fill="#95fbd6"/><path d="M133 124.61 V66.39" stroke="#68ccab" stroke-width="2"/><circle cx="133" cy="66.39" r="2.4" fill="#95fbd6"/><path d="M140 129.82 V66.18" stroke="#68ccab" stroke-width="2"/><circle cx="140" cy="66.18" r="2.4" fill="#95fbd6"/><path d="M147 133.47 V67.53" stroke="#68ccab" stroke-width="2"/><circle cx="147" cy="67.53" r="2.4" fill="#95fbd6"/><path d="M154 135.49 V70.51" stroke="#68ccab" stroke-width="2"/><circle cx="154" cy="70.51" r="2.4" fill="#95fbd6"/><path d="M161 135.91 V75.09" stroke="#68ccab" stroke-width="2"/><circle cx="161" cy="75.09" r="2.4" fill="#95fbd6"/><path d="M168 134.84 V81.16" stroke="#68ccab" stroke-width="2"/><circle cx="168" cy="81.16" r="2.4" fill="#95fbd6"/><path d="M175 132.45 V88.55" stroke="#68ccab" stroke-width="2"/><circle cx="175" cy="88.55" r="2.4" fill="#95fbd6"/><path d="M182 128.98 V97.02" stroke="#68ccab" stroke-width="2"/><circle cx="182" cy="97.02" r="2.4" fill="#95fbd6"/><path d="M189 124.72 V106.28" stroke="#68ccab" stroke-width="2"/><circle cx="189" cy="106.28" r="2.4" fill="#95fbd6"/><path d="M196 120.01 V115.99" stroke="#68ccab" stroke-width="2"/><circle cx="196" cy="115.99" r="2.4" fill="#95fbd6"/><path d="M203 115.20 V125.80" stroke="#68ccab" stroke-width="2"/><circle cx="203" cy="125.80" r="2.4" fill="#95fbd6"/><path d="M210 110.65 V135.35" stroke="#68ccab" stroke-width="2"/><circle cx="210" cy="135.35" r="2.4" fill="#95fbd6"/><path d="M217 106.71 V144.29" stroke="#68ccab" stroke-width="2"/><circle cx="217" cy="144.29" r="2.4" fill="#95fbd6"/><path d="M224 103.69 V152.31" stroke="#68ccab" stroke-width="2"/><circle cx="224" cy="152.31" r="2.4" fill="#95fbd6"/><path d="M231 101.87 V159.13" stroke="#68ccab" stroke-width="2"/><circle cx="231" cy="159.13" r="2.4" fill="#95fbd6"/><path d="M238 101.46 V164.54" stroke="#68ccab" stroke-width="2"/><circle cx="238" cy="164.54" r="2.4" fill="#95fbd6"/><path d="M245 102.60 V168.40" stroke="#68ccab" stroke-width="2"/><circle cx="245" cy="168.40" r="2.4" fill="#95fbd6"/><path d="M252 105.35 V170.65" stroke="#68ccab" stroke-width="2"/><circle cx="252" cy="170.65" r="2.4" fill="#95fbd6"/><path d="M259 109.71 V171.29" stroke="#68ccab" stroke-width="2"/><circle cx="259" cy="171.29" r="2.4" fill="#95fbd6"/><path d="M266 115.59 V170.41" stroke="#68ccab" stroke-width="2"/><circle cx="266" cy="170.41" r="2.4" fill="#95fbd6"/><path d="M273 122.81 V168.19" stroke="#68ccab" stroke-width="2"/><circle cx="273" cy="168.19" r="2.4" fill="#95fbd6"/><path d="M280 131.15 V164.85" stroke="#68ccab" stroke-width="2"/><circle cx="280" cy="164.85" r="2.4" fill="#95fbd6"/><path d="M287 140.32 V160.68" stroke="#68ccab" stroke-width="2"/><circle cx="287" cy="160.68" r="2.4" fill="#95fbd6"/><path d="M294 149.99 V156.01" stroke="#68ccab" stroke-width="2"/><circle cx="294" cy="156.01" r="2.4" fill="#95fbd6"/></svg><div class="step"><code>01　pack</code><p>FASTQ 可选无外部参考或有参归档。已有 BAM 可直接打包。</p></div>
 <div class="step"><code>02　verify</code><p>检查归档块，使用 --against 逐个对照原始输入。</p></div>
 <div class="step"><code>03　unpack</code><p>恢复 FASTQ 原文、gzip 或 BAM。无损以解压后字节为准，容器字节可能变化。</p></div></div></section>
-<section id="data"><div class="kicker">BIOPACK 3.0 / 实测数据</div><h2>同一 WGS 文库，三种归档</h2>
-<p>同一批 1,600 万对读段，有参归档比无参再小 56.18%。FASTQ 倍数按 13,472 MB 原文计算，节省比例按 FASTQ.gz 计算。BAM 两项指标均以原 BAM 为基准。</p>
-<div class="metrics"><div class="metric"><div class="kicker">无参 FASTQ</div>
-<strong>14.96×</strong><b>WGS</b>
-<p>比 FASTQ.gz 减少 59.30%</p>
-<div class="track"><i style="width:40.7017%"></i></div>
-<small>2,212.58 MB → 900.56 MB</small><p>1,600 万对读段，恢复无需外部参考。</p></div><div class="metric"><div class="kicker">有参 FASTQ</div>
-<strong>34.14×</strong><b>WGS</b>
-<p>比 FASTQ.gz 减少 82.16%</p>
-<div class="track"><i style="width:17.8357%"></i></div>
-<small>2,212.58 MB → 394.63 MB</small><p>1,600 万对读段。未计共享参考和索引，恢复需匹配参考。</p></div><div class="metric"><div class="kicker">BAM</div>
-<strong>4.42×</strong><b>WGS · R1</b>
-<p>比 BAM 减少 77.35%</p>
-<div class="track"><i style="width:22.6468%"></i></div>
-<small>136.41 MB → 30.89 MB</small><p>从同一文库取 200 万条 R1 读段生成 BAM，使用参考压缩。</p></div></div>
-<p>项目组 3.0 实测，L1、32 MiB、8 CPU、64 GiB。均已验证完整恢复。横条表示保留的存储比例。未计参考与索引，BAM 子集与双端全量不直接比较。 <a href="benchmarks.csv" download>原始字节数 CSV</a></p></section>
-<section id="compare"><div class="kicker">功能对比</div>
-<h2>BioPack · Genozip · PetaGene</h2>
-<p>按实际工作流选择工具。下表对照公开功能，三款软件未在相同数据和硬件上进行性能排名。</p>
-<div class="table" tabindex="0"><table class="products"><thead><tr><th>工作流</th><th>BioPack 3.0.0</th><th>Genozip</th><th>PetaGene PetaSuite</th></tr></thead>
-<tbody><tr><th>归档对象</th><td>双端 FASTQ、FASTQ.gz 和 BAM</td><td>还覆盖 CRAM、VCF、FASTA 等格式</td><td>FASTQ.gz / BAM</td></tr>
-<tr><th>压缩方式</th><td>无参或有参 FASTQ，独立 BAM 归档</td><td>可使用参考，Deep 模式联合压缩相关 BAM 和 FASTQ</td><td>PetaSuite 无损压缩，支持压缩后验证</td></tr>
-<tr><th>取回与访问</th><td>命令行恢复或输出到标准输出，公开包不含透明挂载</td><td>genounzip 解包，genocat 可按区域提取适用文件</td><td>PetaLink 向现有工具提供虚拟文件视图</td></tr></tbody></table></div>
-<small>厂商文档 · <a href="https://www.genozip.com/compression">Genozip</a> · <a href="https://www.genozip.com/genozip">Deep</a> · <a href="https://www.genozip.com/genocat">genocat</a> · <a href="https://www.petagene.com/products/">PetaSuite / PetaLink</a></small></section>
+<section id="features"><div class="kicker">BIOPACK / CLI</div>
+<h2>主要功能</h2>
+<ul class="features">
+<li><b>双端 FASTQ 归档</b><p>直接读取 R1 和 R2 的 FASTQ 或 FASTQ.gz，保留配对关系与顺序。</p></li>
+<li><b>无参与有参压缩</b><p>无参归档便于独立交接。有参归档可复用已有参考，恢复时需提供匹配的参考。</p></li>
+<li><b>BAM 归档</b><p>直接打包比对文件，恢复时重建 BGZF，保留解压后的头部和记录。</p></li>
+<li><b>按范围读取</b><p>按读段范围取回部分 FASTQ 记录，方便抽查，无需写出整份文件。</p></li>
+<li><b>完整性校验</b><p>检查数据块校验值，按归档成员顺序与原始文件逐一核对。</p></li>
+<li><b>命令行与工作流</b><p>支持标准输出和 JSON 运行报告，便于接入已有分析流程。</p></li>
+</ul></section>
+<section id="data"><h2>WGS 压缩倍数</h2><div class="metrics"><div class="metric"><b>无参 FASTQ</b><strong>14.96×</strong></div><div class="metric"><b>有参 FASTQ</b><strong>34.14×</strong></div><div class="metric"><b>有参 BAM</b><strong>4.42×</strong></div></div><p>FASTQ 按双端原文计算，BAM 按同一文库的派生子集原文件计算。均不计外部参考和索引。</p></section>
 <section class="pair" id="licensing">
 <div><div class="kicker">01 / 学术</div>
 <h2>学术研究免费</h2>
@@ -55,5 +42,5 @@
 <section id="guides"><div class="kicker">归档指南</div><h2>从一次恢复演练开始</h2>
 
 <p class="pick">本周阅读 · <a id="featured" href="recovery.html">怎样确认 FASTQ 无损恢复？</a></p>
-<div class="notes"><a href="wgs.html">同一批 WGS，有参能再省多少？</a><a href="rna.html">怎样选择归档方式？</a><a href="recovery.html">怎样确认 FASTQ 无损恢复？</a><a href="budget.html">怎样把容量变化换成成本？</a></div>
-<p><a href="https://github.com/welyt/biopack-releases/blob/main/README.zh-CN.md">安装与校验说明</a> · 数据在本地处理。图表来自项目 3.0 评测，公开包功能范围见说明。</p></section></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 3.0.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>
+<div class="notes"><a href="wgs.html">WGS 压缩倍数</a><a href="rna.html">怎样选择归档方式？</a><a href="recovery.html">怎样确认 FASTQ 无损恢复？</a><a href="budget.html">怎样把容量变化换成成本？</a></div>
+<p><a href="https://github.com/welyt/biopack-releases/blob/main/README.zh-CN.md">安装与校验说明</a> · 数据在本地处理。倍数来自项目 3.0 评测，公开包功能范围见说明。</p></section></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 3.0.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>

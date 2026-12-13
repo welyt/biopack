@@ -68,12 +68,9 @@ footer{border-top:1px solid var(--line);padding:1.7rem 0 3rem}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0}
 .metric{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,2vw,1.6rem);font-variant-numeric:tabular-nums}
 .metric strong{display:block;letter-spacing:-.05em;font-size:clamp(2.6rem,4vw,4rem);color:var(--a)}
-.metric .track{background:#e2efee;margin:.7rem 0}
-.metric .track i{background:var(--a)}
-.metric p:last-child{font-size:.9rem;margin-bottom:0}
-.products{table-layout:fixed;min-width:680px}
-.products :is(th,td){text-align:left;white-space:normal;vertical-align:top;padding:1rem}
-.products th:first-child{width:16%}
-.products :is(th,td):nth-child(2){background:#e1f4eb}
 summary{cursor:pointer;font-weight:650;color:var(--a);padding:1.2rem 0;border-top:1px solid var(--line)}
-@media(max-width:780px){.metrics{grid-template-columns:1fr}.products :is(th,td){padding:.7rem}}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;list-style:none;padding:0;margin-bottom:0}
+.features li{border-top:2px solid var(--a);padding-top:1rem}
+.features b{font-size:1.13rem}
+.metric b{color:var(--a)}
+@media(max-width:780px){.metrics,.features{grid-template-columns:1fr}.metric{display:flex;align-items:center;justify-content:space-between;gap:1rem}.metric strong{font-size:2rem}}
