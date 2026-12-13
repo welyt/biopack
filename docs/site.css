@@ -100,3 +100,6 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
   :lang(zh-CN) .hero h1{font-size:clamp(1.85rem,8.6vw,3rem)}
 }
 @media(max-width:410px){.metric{justify-content:space-between}.hero .lead{font-size:1rem}.metrics b{line-height:1.4}.hero .actions{font-size:.93rem}.hero .btn{font-size:inherit}}
+.import{margin-top:1rem}
+.import button{margin-top:.75rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;padding:.5rem .85rem;cursor:pointer}
+@media print{.import{display:none}}

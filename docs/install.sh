@@ -1,49 +1,62 @@
 #!/usr/bin/env bash
-# Install the verified Linux bundle for the current user.
+# Install only the static Linux reader/writer. No shell profile edits.
 install_biopack() (
     set -euo pipefail
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
-    [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64 with glibc 2.34 or newer.'
-    for tool in curl sha256sum tar gzip mktemp; do
-        command -v "$tool" >/dev/null || fail "Missing dependency: $tool"
-    done
-    version=3.0.0
-    name=biopack-$version-linux-x86_64
-    digest=bfceeefa1bd7a5249031204a8c1cfa807b9f9a78230f0fd744eb515cad6de854
+    [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
+    (( $# <= 1 )) || fail 'Usage: bash install.sh [local-binary]'
+    version=4.0.0
+    digest=449e9af77c08cb6d481da0e90d04a7642c9670223bda6aac205e854c79eb4fd9
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
+    dest=$dir/bin/biopack
+    previous=$root/share/biopack/3.0.0/bin/biopack
+    mkdir -p -- "$root/bin" "$root/share/biopack"
     if [[ -e $link || -L $link ]]; then
-        [[ -L $link && $(readlink "$link") == "$dir/bin/biopack" ]] ||
-            fail "$link already exists. No files replaced."
+        [[ -L $link ]] || fail "$link already exists. No files replaced."
+        target=$(readlink "$link")
+        [[ $target == "$dest" || $target == "$previous" ]] || fail "Unmanaged link at $link"
     fi
-    mkdir -p "$root/bin" "$root/share/biopack"
     tmp=$(mktemp -d "$root/share/biopack/.install.XXXXXXXX")
     trap 'rm -rf -- "$tmp"' EXIT
-    cd "$tmp"
-    echo "Downloading BioPack $version..."
-    curl -fSsL --proto '=https' --retry 3 -o bundle.tar.gz \
-        "https://github.com/welyt/biopack-releases/releases/download/v$version/$name.tar.gz"
-    printf '%s  bundle.tar.gz\n' "$digest" | sha256sum --check --quiet -
-    tar --no-same-owner -xzf bundle.tar.gz
-    bundle=$tmp/$name
-    if [[ -e $dir || -L $dir ]]; then
-        [[ -d $dir && ! -L $dir ]] && diff -qr --no-dereference "$bundle" "$dir" ||
-            fail "Unexpected files in $dir. Existing installation preserved."
-        bundle=$dir
+    mkdir -p "$tmp/app/bin"
+    file="$tmp/app/bin/biopack"
+    url="https://github.com/welyt/biopack-releases/releases/download/v$version/biopack"
+    if (( $# )); then
+        cp -- "$1" "$file"
+    elif command -v curl >/dev/null; then
+        curl -fSsL --proto '=https' --retry 3 -o "$file" "$url"
+    elif command -v wget >/dev/null; then
+        wget --https-only --tries=3 -O "$file" "$url"
+    else
+        fail 'Install curl or wget, or run bash install.sh ./biopack offline.'
     fi
-    (cd "$bundle" && sha256sum --check --quiet SHA256SUMS)
-    for exe in "$bundle"/bin/*; do
-        [[ -x $exe ]] || fail "Cannot run $exe"
-        libs=$(ldd "$exe" 2>&1) || fail "$libs"
-        [[ $libs != *'not found'* ]] || fail "$libs"
-    done
-    "$bundle/bin/biopack" --version
-    if [[ $bundle != "$dir" ]]; then mv -T "$bundle" "$dir"; fi
-    if [[ ! -L $link ]]; then ln -sT "$dir/bin/biopack" "$link"; fi
+    check_binary() {
+        [[ -f $1 && ! -L $1 ]] || fail "Invalid binary at $1"
+        local actual
+        actual=$(sha256sum < "$1")
+        [[ ${actual%% *} == "$digest" ]] || fail "Checksum mismatch at $1"
+    }
+    check_binary "$file"
+    chmod 755 "$file"
+    if [[ -e $dir || -L $dir ]]; then
+        [[ -d $dir && ! -L $dir && ! -L $dir/bin ]] || fail "Unexpected installation at $dir"
+        check_binary "$dest"
+    else
+        mv -T "$tmp/app" "$dir"
+    fi
+    "$dest" --version
+    if [[ ! -L $link ]]; then
+        ln -sT "$dest" "$link"
+    elif [[ $(readlink "$link") == "$previous" ]]; then
+        ln -s "$dest" "$tmp/link"
+        mv -T "$tmp/link" "$link"
+        echo "Previous reader retained at $previous"
+    fi
     echo "Installed at $link"
     if [[ $(command -v biopack || true) != "$link" ]]; then
-        echo 'To use biopack in this shell, run: export PATH="$HOME/.local/bin:$PATH"'
+        echo 'For a new shell, add ~/.local/bin to PATH or use ~/.local/bin/biopack.'
     fi
 )
-install_biopack
+install_biopack "$@"

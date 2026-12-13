@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://welyt.github.io/biopack-releases/index-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack-releases/index.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack-releases/index-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="index-en.html#features">Features</a><a href="index-en.html#data">WGS</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="index.html">中文</a></nav></header>
 <main>
-<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 3.0.0　 /　 LINUX x86-64</div>
+<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 4.0.0　 /　 LINUX x86-64</div>
 <h1>Store less.<br>Keep every read.</h1>
 <p class="lead">Compress paired FASTQ.gz and BAM on your own servers. Preserve every read name, base and quality score in order. Verify recovery against the originals.</p>
 <div class="actions"><a class="btn" href="#install">Install BioPack</a><a class="outline" href="#commercial">Get a commercial quote</a></div>
@@ -23,18 +23,21 @@
 <li><b>Read ranges</b><p>Extract a range of FASTQ records for inspection without writing out the full file.</p></li>
 <li><b>Integrity checks</b><p>Check block integrity and compare each decoded member against its original input.</p></li>
 <li><b>Pipeline integration</b><p>Stream output to downstream tools and capture JSON reports for automated workflows.</p></li>
+<li><b>Verified migration</b><p>Preview each move. Keep originals in place and get a manifest after verification.</p></li>
+<li><b>Batch and audit</b><p>Scan paired FASTQ and BAM directories. Rerun to recheck completed archives and continue.</p></li>
+<li><b>Offline recovery kit</b><p>Save the reader, checksums and required reference. Store the archive separately.</p></li>
 </ul></section>
-<section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 GLIBC 2.34+</div>
+<section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
-<p>Run this command in a terminal. The installer checks the download and runs without sudo.</p>
-<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash</code><button type="button" id="copy">Copy command</button></div>
+<p>One static executable for sampling, migration and recovery. No system glibc, Python or sudo required.</p>
+<div class="command"><code id="command">bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' &amp;&amp; export PATH="$HOME/.local/bin:$PATH"</code><button type="button" id="copy">Copy command</button></div>
 <a href="https://github.com/welyt/biopack-releases#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack-releases/releases/latest">Manual download</a></section>
 <section class="pair" id="licensing">
 <div class="academic"><div class="kicker">ACADEMIC USE</div>
 <h2>Free for research and teaching</h2>
 <p>Download directly and run BioPack on your lab’s servers. Choose self-contained archives when collaborators cannot share a reference.</p>
 <a href="#install">Get started →</a>
-<p class="terms">Version 3.0.0 remains available under Apache 2.0, including commercial use without a license fee.</p></div>
+<p class="terms">Version 4.0.0 is available under Apache 2.0, including commercial use without a license fee.</p></div>
 <div id="commercial"><div class="kicker">COMMERCIAL AGREEMENTS</div>
 <h2>Planning a storage migration?</h2>
 <p>Need a separate agreement, deployment support or a recovery validation plan? Describe your file formats, environment and acceptance criteria to request a scoped quote.</p>
@@ -42,11 +45,13 @@
 <p class="terms">weliuyuting@qq.com · Please omit sample data and sensitive details</p></div></section>
 <details id="estimate"><summary>Estimate savings</summary><section class="pair"><div><div class="kicker">Estimate savings</div><h2>First-year savings</h2>
 <p>Use one currency and the same storage rate before and after. Include reference, indexes and replicas in overhead, plus compute, retrieval and service fees in extras. Defaults are illustrative.</p>
-<div class="results"><output id="net" aria-live="polite">—</output><p id="released"></p></div></div>
-<div><form><label>Stored TB<input type="number" min="0"  step="any" required value="100"></label><label>Reduction %<input type="number" min="0" max="100" step="any" required value="40"></label><label>Overhead TB<input type="number" min="0"  step="any" required value="2"></label><label>Cost / TB / month<input type="number" min="0"  step="any" required value="100"></label><label>Monthly extras<input type="number" min="0"  step="any" required value="500"></label><label>Migration & overlap<input type="number" min="0"  step="any" required value="5000"></label></form><div class="actions"><button class="btn" id="print">Print or save PDF</button></div>
+<div class="results"><output id="net" aria-live="polite">—</output><p id="released"></p></div>
+<div class="import"><label>Paste only the last summary line from biopack batch --audit. Omit paths and sample data.<input id="summary" autocomplete="off" spellcheck="false" maxlength="512" placeholder='{"jobs":2,"stored_bytes":1000000000000,"archive_bytes":600000000000,"dry_run":false}'></label>
+<button type="button" id="apply">Use measured sizes</button></div><p id="feedback" aria-live="polite"></p></div>
+<div><form><label>Stored TB<input type="number" min="0" step="any" required value="100"></label><label>Reduction %<input type="number" max="100" step="any" required value="40"></label><label>Overhead TB<input type="number" min="0" step="any" required value="2"></label><label>Cost / TB / month<input type="number" min="0" step="any" required value="100"></label><label>Monthly extras<input type="number" min="0" step="any" required value="500"></label><label>Migration & overlap<input type="number" min="0" step="any" required value="5000"></label></form><div class="actions"><button class="btn" id="print">Print or save PDF</button></div>
 <p>Calculated in your browser. A negative result means higher costs.</p></div></section></details>
 <section id="guides"><div class="kicker">Guides</div><h2>Plan a recovery test</h2>
 
 <p class="pick">Weekly pick · <a id="featured" href="recovery-en.html">How do you verify FASTQ recovery?</a></p>
 <div class="notes"><a href="wgs-en.html">WGS compression ratios</a><a href="rna-en.html">Which archive mode should I use?</a><a href="recovery-en.html">How do you verify FASTQ recovery?</a><a href="budget-en.html">How do storage savings translate to costs?</a></div>
-<p><a href="https://github.com/welyt/biopack-releases#readme">Installation and verification</a> · Process files locally. Ratios show project 3.0 runs. See the guide for public build coverage.</p></section></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 3.0.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer></body></html>
+<p><a href="https://github.com/welyt/biopack-releases#readme">Installation and verification</a> · Process files locally. Ratios show project 3.0 runs. See the guide for public build coverage.</p></section></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.0.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer></body></html>

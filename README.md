@@ -20,44 +20,45 @@ Start with one representative pair of files. [Check the results](https://welyt.g
 
 ## Install
 
-Linux x86-64 · glibc 2.34+ · No sudo required
+Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 
 ```bash
-curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash
+bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The [installer](https://github.com/welyt/biopack-releases/blob/main/docs/install.sh) checks the archive and its contents with SHA-256, installs the CLI and its helpers, and prints the version. It leaves your shell configuration unchanged.
+The installer checks SHA-256 and preserves the 3.0.0 reader. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.0.0) and run the following.
+```bash
+sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
+```
 
-If your shell cannot find `biopack`, run `export PATH="$HOME/.local/bin:$PATH"` or use `~/.local/bin/biopack` directly.
-
-## Archive paired reads
-
-Run in the directory containing your FASTQ files. Use the same mate order for verification.
+## From sampling to migration
 
 ```bash
-biopack pack -t 8 -l 1 -b 32 --size-first R1.fastq.gz R2.fastq.gz -o sample.bp
-biopack verify -t 8 --against R1.fastq.gz --against R2.fastq.gz sample.bp
+biopack estimate -t 8 R1.fastq.gz R2.fastq.gz
+biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp --dry-run
+biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp
+biopack migration-check sample.bp.verified.json
+biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-Keep the originals until you verify a separate restore. BioPack preserves decompressed content. Rebuilt gzip and BGZF containers may differ. Keep the decoder and any exact references needed for recovery.
+Estimates use a prefix. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
 
-<details>
-<summary>Manual installation, dependencies and scope</summary>
-
-Download the [Linux archive](https://github.com/welyt/biopack-releases/releases/download/v3.0.0/biopack-3.0.0-linux-x86_64.tar.gz) and [SHA256SUMS](https://github.com/welyt/biopack-releases/releases/download/v3.0.0/SHA256SUMS) into an empty directory. Run the following in Bash.
+## Archive a directory
 
 ```bash
-sha256sum -c SHA256SUMS &&
-tar -xzf biopack-3.0.0-linux-x86_64.tar.gz &&
-cd biopack-3.0.0-linux-x86_64 &&
-sha256sum --quiet -c SHA256SUMS &&
-export PATH="$PWD/bin:$PATH"
+biopack batch -t 8 reads -o archives --dry-run
+biopack batch -t 8 reads -o archives
+biopack batch -t 8 reads -o archives --audit
 ```
 
-Runtime libraries include libstdc++, libgcc_s, libz and libzstd. This build excludes mounts, S3, encryption and exact BAM container recovery. GitHub's automatic source archives contain the website and documentation.
+Use separate directories with R1/R2 or R1_001/R2_001 FASTQ pairs and BAM files. Reruns verify completed items. Missing mates, symlinks or failed checks stop the run.
 
-</details>
+## Optional tools and limits
+
+For bucket packing, training or in-place migration, download the tools bundle. In-place migration requires a dedicated pair directory and compatible dynamic readers launched with biopack-job. A brief path interruption is possible. Rehearse rollback first.
+
+Keep matching references. Restored gzip/BGZF container bytes may differ. This distribution excludes system mounts, S3 and encryption.
 
 ## Licensing
 
@@ -65,6 +66,6 @@ Runtime libraries include libstdc++, libgcc_s, libz and libzstd. This build excl
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 3.0.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 4.0.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack-releases/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.

@@ -20,44 +20,45 @@
 
 ## 一键安装
 
-适用于 Linux x86-64，要求 glibc 2.34 或更高版本，无需 sudo。
+Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo。
 
 ```bash
-curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash
+bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-[安装脚本](https://github.com/welyt/biopack-releases/blob/main/docs/install.sh)会校验压缩包和包内文件的 SHA-256，安装主程序和配套工具，最后显示版本号。脚本不会修改 shell 配置。
+安装器校验 SHA-256，保留 3.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.0.0) 下载，核验后执行。
+```bash
+sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
+```
 
-如果终端找不到 `biopack`，运行 `export PATH="$HOME/.local/bin:$PATH"`，也可直接使用 `~/.local/bin/biopack`。
-
-## 双端 FASTQ 示例
-
-在输入文件所在目录运行，按实际文件名替换 R1 和 R2，校验时保持顺序一致。
+## 从试压到迁移
 
 ```bash
-biopack pack -t 8 -l 1 -b 32 --size-first R1.fastq.gz R2.fastq.gz -o sample.bp
-biopack verify -t 8 --against R1.fastq.gz --against R2.fastq.gz sample.bp
+biopack estimate -t 8 R1.fastq.gz R2.fastq.gz
+biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp --dry-run
+biopack migrate -t 8 R1.fastq.gz R2.fastq.gz --archive sample.bp
+biopack migration-check sample.bp.verified.json
+biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-请保留原件，直到独立恢复并校验通过。无损以解压后的内容为准，重新生成的 gzip 或 BGZF 容器字节可能变化。有参归档请保留解码程序和恢复所需的精确参考。
+试压仅按前缀推算。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
 
-<details>
-<summary>手动安装、依赖和版本范围</summary>
-
-将 [Linux 安装包](https://github.com/welyt/biopack-releases/releases/download/v3.0.0/biopack-3.0.0-linux-x86_64.tar.gz) 和 [SHA256SUMS](https://github.com/welyt/biopack-releases/releases/download/v3.0.0/SHA256SUMS) 下载到同一空目录，在 Bash 中运行以下命令。
+## 批量归档
 
 ```bash
-sha256sum -c SHA256SUMS &&
-tar -xzf biopack-3.0.0-linux-x86_64.tar.gz &&
-cd biopack-3.0.0-linux-x86_64 &&
-sha256sum --quiet -c SHA256SUMS &&
-export PATH="$PWD/bin:$PATH"
+biopack batch -t 8 reads -o archives --dry-run
+biopack batch -t 8 reads -o archives
+biopack batch -t 8 reads -o archives --audit
 ```
 
-运行依赖包括 libstdc++、libgcc_s、libz 和 libzstd。公开版不含透明挂载、S3、加密或 BAM 容器逐字节恢复组件。GitHub 自动生成的源码包只含网页和文档。
+使用独立目录，支持 R1/R2、R1_001/R2_001 配对及 BAM。重跑会复核已完成项目。遇到缺失配对、符号链接或校验失败即停止。
 
-</details>
+## 可选组件与限制
+
+需要分桶、模板训练或原地迁移时，请下载完整工具包。原地迁移只适用于专用双端目录和经验证的动态链接读取程序，需通过 biopack-job 运行，可能短暂中断访问。先演练回滚。
+
+保留匹配参考。恢复后的 gzip/BGZF 容器字节可能不同。此版本不提供系统挂载、S3 或加密。
 
 ## 授权
 
@@ -65,6 +66,6 @@ export PATH="$PWD/bin:$PATH"
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 3.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 4.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack-releases/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
