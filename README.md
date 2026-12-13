@@ -1,8 +1,22 @@
-# BioPack
+# BioPack · Lossless FASTQ and BAM compression
 
-Lossless FASTQ and BAM archiving for Linux. Compress, verify and restore on your own machine. No uploads or account required.
+**34.14× compression on paired WGS FASTQ with a reference.** BioPack kept every read name, base, quality score and mate in order. Pack and verify on your own Linux machines, with no data upload.
 
-[简体中文](README.zh-CN.md) · [Benchmarks and savings calculator](https://welyt.github.io/biopack-releases/index-en.html) · [Linux downloads](https://github.com/welyt/biopack-releases/releases/latest)
+[Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
+
+## WGS results
+
+| Archive | Compression | When to use it |
+|---|---:|---|
+| FASTQ with a reference | **34.14×** | Your team maintains a shared reference and can retain it for recovery. |
+| FASTQ without a reference | **14.96×** | You need a self-contained archive for transfer or long-term storage. |
+| BAM with a reference | **4.42×** | You already have alignments and want to preserve headers and records. |
+
+BioPack 3.0 project measurements on one WGS library. Both FASTQ ratios use the same uncompressed paired reads. The BAM ratio uses the original BAM from a subset of that library. Shared references and indexes are excluded. Results vary by library.
+
+**Recovery was verified.** Both restored FASTQ mates matched the original SHA-256, byte count and record count after decompression. The decoded BAM matched byte for byte. Rebuilt gzip and BGZF containers may differ.
+
+Start with one representative pair of files. [Check the results](https://welyt.github.io/biopack-releases/wgs-en.html) or [download the Linux package](https://github.com/welyt/biopack-releases/releases/latest).
 
 ## Install
 
@@ -49,7 +63,7 @@ Runtime libraries include libstdc++, libgcc_s, libz and libzstd. This build excl
 
 **Academic research and teaching** are free. Download directly.
 
-**Commercial agreements** are available for a fee. [Apply by email](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com with your organization, use case, deployment size and preferred term.
+**Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
 BioPack 3.0.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 

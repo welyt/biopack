@@ -50,3 +50,31 @@ if (typeof document !== 'undefined') {
     }
   };
 }
+if (typeof document !== 'undefined') {
+  const copy=document.getElementById('copy');
+  const command=document.getElementById('command');
+  const estimatePanel=document.getElementById('estimate');
+  if(copy && command){
+    const zh=document.documentElement.lang==='zh-CN';
+    copy.onclick=async()=>{
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        copy.textContent=zh?'已复制':'Copied';
+      } catch {
+        const selection=window.getSelection();
+        selection.selectAllChildren(command);
+        copy.textContent=zh?'已选中，请手动复制':'Selected — copy manually';
+      }
+    };
+  }
+  if(estimatePanel){
+    const openEstimate=()=>{
+      if(location.hash==='#estimate'){
+        estimatePanel.open=true;
+        estimatePanel.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange',openEstimate);
+    openEstimate();
+  }
+}

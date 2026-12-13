@@ -1,8 +1,22 @@
-# BioPack
+# BioPack · FASTQ 与 BAM 无损压缩
 
-在本地无损归档、校验和恢复 FASTQ 与 BAM。无需注册或上传数据。
+**WGS 双端 FASTQ 有参压缩实测 34.14×。** 读名、碱基、质量值和双端顺序完整保留。在自己的 Linux 服务器上完成归档和校验，测序数据无需上传。
 
-[English](README.md) · [性能实测与存储估算](https://welyt.github.io/biopack-releases/) · [下载 Linux 版](https://github.com/welyt/biopack-releases/releases/latest)
+[一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
+
+## WGS 实测
+
+| 归档方式 | 压缩倍数 | 适用场景 |
+|---|---:|---|
+| 有参 FASTQ | **34.14×** | 团队统一管理参考，恢复时能提供匹配版本。 |
+| 无参 FASTQ | **14.96×** | 跨团队交付或长期保存，恢复无需外部参考。 |
+| 有参 BAM | **4.42×** | 已完成比对，需要保留 BAM 头部和全部记录。 |
+
+以上为 BioPack 3.0 在同一 WGS 文库上的实测。两项 FASTQ 均按同一批双端原文计算，BAM 按该文库派生子集的原 BAM 文件计算。均不计外部参考与索引，其他文库的结果可能不同。
+
+**完整恢复已核验。** 双端 FASTQ 解压后的 SHA-256、字节数、记录数逐端一致，BAM 解压后的内容逐字节一致。重建的 gzip 或 BGZF 容器字节可能变化。
+
+建议先用一组有代表性的双端文件验证。[查看实测说明](https://welyt.github.io/biopack-releases/wgs.html) · [下载 Linux 版](https://github.com/welyt/biopack-releases/releases/latest)
 
 ## 一键安装
 
@@ -49,7 +63,7 @@ export PATH="$PWD/bin:$PATH"
 
 **学术免费**。教学和学术研究直接下载，无需申请。
 
-**商业付费**。如需另签商业授权或服务协议，请[邮件申请](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)，收件地址为 weliuyuting@qq.com。请说明单位、用途、部署规模和期限，费用和范围通过邮件确认。
+**计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
 已发布的 3.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 

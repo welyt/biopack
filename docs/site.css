@@ -11,7 +11,7 @@ a{color:var(--a);text-underline-offset:.24em}
 nav{font-size:.94rem}
 nav a:hover,.brand:hover{text-decoration:underline}
 .hero,.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
-.hero{padding:clamp(3rem,7vw,6.4rem) 0}
+.hero{padding:clamp(2rem,5vw,4.8rem) 0}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:680;text-wrap:balance;line-height:1.16;letter-spacing:-.045em}
 h1{font-size:clamp(2.55rem,5.1vw,4.7rem);margin:1rem 0 1.5rem}
@@ -25,24 +25,12 @@ p{margin:.75rem 0;color:#395760}
 .btn:hover{background:#124840}
 :focus-visible{outline:3px solid #da8119;outline-offset:3px}
 .plot{position:relative;overflow:hidden;border-radius:23px;background:#0a343c;color:white;padding:clamp(1.35rem,3vw,2.6rem);isolation:isolate}
-.plot svg{position:absolute;right:-1rem;top:0;width:54%;z-index:-1;opacity:.52}
-.stat{font-weight:570;font-size:clamp(3.4rem,6.5vw,5.5rem);letter-spacing:-.065em;line-height:1.22;color:var(--mint);font-variant-numeric:tabular-nums}
 .plot p,.plot small{color:#c3e0df}
-.cap{margin:1.1rem 0 .35rem;gap:.3rem}
-.track{height:12px;border-radius:3px;background:#25515a}
-.track i{display:block;height:100%;border-radius:3px;background:var(--mint)}
-.track:first-of-type i{background:#dce8e7}
-.plot small{display:block;margin-top:1.5rem}
 section:not(.hero),article{padding:3rem 0;border-top:1px solid var(--line)}
 article{max-width:810px;margin:auto;border:0}
 article h1{font-size:clamp(2rem,4vw,3.45rem)}
 article h2{font-size:1.6rem;margin-top:2rem}
 article p{font-size:1.09rem}
-.table{overflow-x:auto;margin:1.4rem 0}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:.85rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left;padding-left:0}
-th{font-size:.92rem;color:#3c5963}
 .pair{align-items:start}
 form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 label{font-weight:550;font-size:.93rem}
@@ -60,17 +48,55 @@ footer{border-top:1px solid var(--line);padding:1.7rem 0 3rem}
 .share{width:min(1152px,90%);margin:0 auto 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 #status{overflow-wrap:anywhere;max-width:100%}
 @media print{.share, .pick{display:none}}
-.step{padding:1rem 0;position:relative}
-.step+.step{border-top:1px solid #416469}
-.step code{color:var(--mint);font-size:1.18rem;font-weight:650}
-.step p{margin-bottom:0}
-.plot svg{opacity:.15}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0}
-.metric{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,2vw,1.6rem);font-variant-numeric:tabular-nums}
-.metric strong{display:block;letter-spacing:-.05em;font-size:clamp(2.6rem,4vw,4rem);color:var(--a)}
 summary{cursor:pointer;font-weight:650;color:var(--a);padding:1.2rem 0;border-top:1px solid var(--line)}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;list-style:none;padding:0;margin-bottom:0}
 .features li{border-top:2px solid var(--a);padding-top:1rem}
 .features b{font-size:1.13rem}
-.metric b{color:var(--a)}
-@media(max-width:780px){.metrics,.features{grid-template-columns:1fr}.metric{display:flex;align-items:center;justify-content:space-between;gap:1rem}.metric strong{font-size:2rem}}
+html{scroll-padding-top:1rem}
+body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2.5rem,4.25vw,3.85rem);line-height:1.1}
+:lang(zh-CN) .hero h1{font-size:clamp(1.9rem,4.2vw,3.7rem);line-height:1.24}
+.actions{gap:.9rem}
+.actions a{font-weight:650}
+.outline,.btn{padding:.76rem 1.1rem;line-height:1.4;border:1px solid var(--a)}
+.outline{border-radius:9px;text-decoration:none}
+.outline:hover{background:#d3f3e8}
+.local,.terms{font-size:.92rem;margin-top:1rem}
+.plot{background:radial-gradient(ellipse at 97% 20%,#125a5b,transparent 60%),#082e37;box-shadow:0 14px 38px #103f3f14}
+.plot svg{position:absolute;z-index:-1;width:49%;opacity:.36;top:2.2rem;right:-3rem;pointer-events:none}
+.panel-head,.command{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.panel-head{margin-bottom:1.4rem}
+.panel-head span{font: .82rem monospace;color:#b9f7e5}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.metric b{font-size:.93rem;font-weight:500;color:#d1e9e5}
+.metric strong{letter-spacing:-.055em;font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.1}
+.metric:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff36;padding-bottom:1.25rem;flex-direction:column-reverse}
+.metric:first-child strong{font-size:clamp(4.55rem,8vw,7.4rem);color:var(--mint);line-height:1.05}
+.metric:first-child b{font-size:1.08rem;color:white}
+.plot small{display:block;margin-top:1.35rem;line-height:1.5}
+.report-link{float:right;font-size:.92rem;margin-top:.6rem}
+.report{margin:2rem 0}
+.proof{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:5%;background:#e0f3eb;border-radius:18px;padding:clamp(1.35rem,3vw,2.5rem);margin-bottom:3rem}
+.proof h2{margin-bottom:0;font-size:clamp(1.6rem,2.5vw,2.15rem)}
+.proof p{margin-top:0;color:var(--ink)}
+.command{background:var(--ink);color:white;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
+.command code{overflow-wrap:anywhere}
+.command button{background:var(--mint);color:var(--ink);border:0;border-radius:6px;padding:.75rem;cursor:pointer;font-weight:650;white-space:nowrap}
+#licensing{align-items:center}
+#commercial{background:#fff;border:1px solid #b4d6cc;box-shadow:0 8px 24px #1133310a;padding:clamp(1.3rem,3vw,2.4rem);border-radius:18px}
+#commercial h2,.academic h2{font-size:clamp(1.8rem,2.5vw,2.35rem)}
+#commercial .terms{overflow-wrap:anywhere}
+.notes{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.features,.notes{grid-template-columns:repeat(2,1fr)}.actions{gap:.65rem}.hero .btn,.hero .outline{padding:.7rem .85rem}}
+@media(max-width:780px){
+  .proof,.features,.notes{grid-template-columns:1fr;gap:1rem}
+  .command{align-items:start;flex-direction:column}
+  .metrics{gap:.85rem}.metric b{font-size:.84rem}
+  header{gap:.4rem}nav{gap:.75rem}.hero{gap:1.2rem}
+  .plot svg{right:-1.5rem}.notes{gap:0}
+  .hero h1{font-size:clamp(2rem,8.25vw,3.25rem)}
+  :lang(zh-CN) .hero h1{font-size:clamp(1.85rem,8.6vw,3rem)}
+}
+@media(max-width:410px){.metric{justify-content:space-between}.hero .lead{font-size:1rem}.metrics b{line-height:1.4}.hero .actions{font-size:.93rem}.hero .btn{font-size:inherit}}
