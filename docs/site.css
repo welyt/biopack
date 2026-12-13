@@ -60,3 +60,20 @@ footer{border-top:1px solid var(--line);padding:1.7rem 0 3rem}
 .share{width:min(1152px,90%);margin:0 auto 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 #status{overflow-wrap:anywhere;max-width:100%}
 @media print{.share, .pick{display:none}}
+.step{padding:1rem 0;position:relative}
+.step+.step{border-top:1px solid #416469}
+.step code{color:var(--mint);font-size:1.18rem;font-weight:650}
+.step p{margin-bottom:0}
+.plot svg{opacity:.15}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0}
+.metric{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,2vw,1.6rem);font-variant-numeric:tabular-nums}
+.metric strong{display:block;letter-spacing:-.05em;font-size:clamp(2.6rem,4vw,4rem);color:var(--a)}
+.metric .track{background:#e2efee;margin:.7rem 0}
+.metric .track i{background:var(--a)}
+.metric p:last-child{font-size:.9rem;margin-bottom:0}
+.products{table-layout:fixed;min-width:680px}
+.products :is(th,td){text-align:left;white-space:normal;vertical-align:top;padding:1rem}
+.products th:first-child{width:16%}
+.products :is(th,td):nth-child(2){background:#e1f4eb}
+summary{cursor:pointer;font-weight:650;color:var(--a);padding:1.2rem 0;border-top:1px solid var(--line)}
+@media(max-width:780px){.metrics{grid-template-columns:1fr}.products :is(th,td){padding:.7rem}}
