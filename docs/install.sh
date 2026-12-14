@@ -5,8 +5,8 @@ install_biopack() (
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
     (( $# <= 1 )) || fail 'Usage: bash install.sh [local-binary]'
-    version=4.5.0
-    digest=f1c0f535330f210c220b49ba92ab59429a19df0b600882a891d00ae1aa8a3543
+    version=4.6.0
+    digest=6997e35fe42912239e6df75d5c5c155278bb6112d17e22fc8fd88673675f2f6c
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
