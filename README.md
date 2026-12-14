@@ -26,7 +26,7 @@ Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.1.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.3.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -42,7 +42,7 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.1 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
+Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.3 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
 
 ## Archive a directory
 
@@ -66,6 +66,6 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 4.1.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 4.3.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack-releases/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
