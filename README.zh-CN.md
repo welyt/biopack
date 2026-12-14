@@ -26,7 +26,7 @@ Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo�
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.4.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.5.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -42,7 +42,7 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-试压按前缀推算。加上 `--reference genome.fa` 可对照有参和无参结果。加上 `--timing-from prior.json` 可使用同一机器同类文库的 4.4 版 `pack --json` 实测速度。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
+试压按前缀推算。加上 `--reference genome.fa` 可对照有参和无参结果。加上 `--timing-from prior.json` 可使用同一机器同类文库的 4.5 版 `pack --json` 实测速度。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
 
 ## 批量归档
 
@@ -66,6 +66,6 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 4.4.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 4.5.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack-releases/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
