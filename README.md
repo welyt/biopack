@@ -4,13 +4,15 @@
 
 [Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
 
-## New in 4.13
+## New in 4.14
 
 For long-term storage of local paired FASTQ files, try
 `biopack pack --mode compact -t 8 -b 32 --json -o reads.bp R1.fastq.gz R2.fastq.gz`.
-BioPack compares complete archives, including sequence buckets and dictionaries
-trained on your own reads. The smallest successful candidate wins. The JSON
-report shows candidate sizes under `details.comparison`. Keep the full CLI
+For eligible pairs, BioPack samples up to 131,072 reads per mate to decide
+which strategy to try first. It can stop after a substantial reduction in
+complete archive size. A skipped strategy could produce a smaller file.
+Add `--compact-exhaustive` to try all eligible strategies. The JSON report
+lists sizes and skipped trials under `details.comparison`. Keep the full CLI
 to restore any winning format. If `dictionary` wins on a representative
 pair, use `--mode compact --learned-dictionary` to train just that model
 on subsequent pairs. A different library may favour a different model.
@@ -41,7 +43,7 @@ Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.13.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.14.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -57,7 +59,7 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.13 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
+Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.14 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
 
 ## Archive a directory
 
@@ -81,11 +83,11 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 4.13.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 4.14.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack-releases/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
 
-## Offline handoff in 4.13
+## Offline handoff in 4.14
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable
