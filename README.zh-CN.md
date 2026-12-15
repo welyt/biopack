@@ -4,10 +4,11 @@
 
 [一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
 
-## 4.10 更新
+## 4.12 更新
 
-混合读长按记录处理，减少 FASTQ 加号行重复存储。自动试压单独估算
-索引准备时间，原有命令保持不变。
+使用 `--size-first` 时，BioPack 会在符合条件的块中分段采样质量值，
+减少重复试压。FASTQ 模板训练复用序列种子，BAM 恢复按需建立配对索引。
+日常归档可先用 `biopack pack`，再用自己的数据比较两种模式。
 
 ## WGS 实测
 
@@ -31,7 +32,7 @@ Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo�
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.10.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.12.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -47,7 +48,7 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-试压按前缀推算。加上 `--reference genome.fa` 可对照有参和无参结果。加上 `--timing-from prior.json` 可使用同一机器同类文库的 4.10 版 `pack --json` 实测速度。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
+试压按前缀推算。加上 `--reference genome.fa` 可对照有参和无参结果。加上 `--timing-from prior.json` 可使用同一机器同类文库的 4.12 版 `pack --json` 实测速度。迁移默认保留原件，核对后生成清单。独立恢复成功前请保留原件。归档、恢复包和可信校验值应分别保存。
 
 ## 批量归档
 
@@ -71,11 +72,11 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 4.10.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 4.12.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack-releases/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
 
-## 4.10 离线交接
+## 4.12 离线交接
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable
