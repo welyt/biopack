@@ -5,8 +5,8 @@ install_biopack() (
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
     (( $# <= 1 )) || fail 'Usage: bash install.sh [local-binary]'
-    version=4.9.0
-    digest=5c22a5be144f0ee2f75a866677505f125e0a96b4548573dcc8e9cc4d51461ba1
+    version=4.10.0
+    digest=7f5f30ab5b0963bc68b386bf73ee64b75d447724eba5d767134eecc2fb7f7e0d
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
@@ -18,7 +18,10 @@ install_biopack() (
         target=$(readlink "$link")
         case "$target" in
             "$dest") ;;
-            "$root/share/biopack/3.0.0/bin/biopack"|"$root/share/biopack/4."[0-9]".0/bin/biopack") previous=$target ;;
+            "$root/share/biopack/3.0.0/bin/biopack") previous=$target ;;
+            "$root/share/biopack/4."*)
+                [[ ${target#"$root/share/biopack/"} =~ ^4\.[0-9]+\.[0-9]+/bin/biopack$ ]] || fail "Unmanaged link at $link"
+                previous=$target ;;
             *) fail "Unmanaged link at $link" ;;
         esac
     fi
