@@ -173,7 +173,7 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 6.0.0　/　本地工作流</div>
+    <div class="kicker">BIOPACK 6.1.0　/　本地工作流</div>
     <h1>从容量评估到独立恢复</h1>
     <p>先用合成数据走完一遍，再审计自己的归档。下载本页后，可在断网环境打开报告查看器。</p>
     <div class="actions"><a class="btn" href="#demo">开始演练</a><a href="#review">查看已有报告</a><a href="lifecycle.html" download>下载离线版 ↓</a></div>
@@ -198,9 +198,36 @@ biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
 source ./install.sh --views
 biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
+biopack doctor --view /archive/S001.bp
 zcat /data/S001/S001_R1.fastq.gz | head
 seqkit stats /data/S001/*.fastq.gz
 biopack unpack /archive/S001.bp --restore -t 8</pre>
+    <h3 id="view-measurements">视图性能如何测量</h3>
+    <p>两组全基因组、一组单细胞、一组 RNA 和一组甲基化数据，每组 800 万对 FASTQ。对每组输入，在相同节点交替运行 6.0.0 和 6.1.0，再反转顺序复测。8 CPU、64 GiB、L1、32 MiB、-t 8，无外部参考。结果为十次总和，缓存未控制。</p>
+    <div class="scroll"><table><thead><tr><th>步骤</th><th>6.0.0</th><th>6.1.0</th></tr></thead>
+    <tbody><tr><th>打包并发布视图</th><td>1,637.95 s</td><td>759.05 s</td></tr>
+    <tr><th>两端依次读取</th><td>615.22 s</td><td>348.34 s</td></tr>
+    <tr><th>读取峰值内存</th><td>0.77 GiB</td><td>3.10 GiB</td></tr></tbody></table></div>
+    <p>先用 pack --view-dir 建视图，再用 gzip -dc 依次读两端，将每端解压后的 SHA-256 与来源比对。校验不要求原始 gzip 容器字节相同。速度因读取软件、访问方式和存储系统而异。</p>
+    <h3>下游程序实际用时</h3>
+    <p>6.1.0，同一组五份输入分别建立无参和强制有参归档。每行是十次运行的总秒数，越小越好。每个场景使用同一份归档比较两种视图。普通 gzip 对照读取重建的源文件，在两种归档场景各跑一次。</p>
+    <div class="scroll"><table><thead><tr><th>程序</th><th>普通 gzip</th><th>压缩型视图</th><th>Stored 视图</th><th>视图间加速比</th></tr></thead>
+    <tbody>
+    <tr><th>gzip -dc</th><td>386.45</td><td>411.29</td><td>374.00</td><td>1.10×</td></tr>
+    <tr><th>SeqKit stats</th><td>140.99</td><td>276.18</td><td>154.37</td><td>1.79×</td></tr>
+    <tr><th>seqtk seq -A</th><td>161.50</td><td>234.87</td><td>175.33</td><td>1.34×</td></tr>
+    <tr><th>fastp</th><td>520.43</td><td>590.16</td><td>482.02</td><td>1.22×</td></tr>
+    <tr><th>samtools import</th><td>274.55</td><td>336.58</td><td>209.91</td><td>1.60×</td></tr>
+    <tr><th>BWA-MEM</th><td>2,400.19</td><td>2,456.20</td><td>2,428.78</td><td>1.01×</td></tr>
+    </tbody></table></div>
+    <p>加速比为压缩型视图耗时除以 Stored 视图耗时。seqtk 只读 R2，BWA 只用 R1 和小型参考子集，其他程序读取双端。核对输出摘要或统计结果。包含启动和输出处理，不含建视图时间。BWA 差异很小，不代表全基因组比对加速。</p>
+    <h3>已有配对归档？跳过重新压缩</h3>
+    <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
+biopack doctor --view existing.bp
+biounpack existing.bp --check -t 8</pre>
+    <p>仅用于成员名和内容匹配的普通配对归档，不支持分桶归档。独立视图目录与原件须在同一文件系统。中断后保留状态并重试原命令。doctor 仅读取两端开头，离线完整校验使用 biounpack --check，有参归档加 -r 指定精确参考。</p>
+    <p>新视图按需生成 Stored gzip，虚拟字节流可能更大。常规解包仍生成压缩 gzip。使用自定义程序时，可在安装前设置 BIOPACK_READERS，程序名以空格分隔。</p>
+    <p>回滚前暂停并发读写。若原件已显式删除，unpack --restore 会为缺失端重新生成压缩 gzip，仍在的原件保持不变。请为恢复预留磁盘空间。</p>
     <p>默认保留原件，不释放原件空间。保留归档、.view 链接和状态目录。只有显式指定 --remove-source 才会在核验后删除原件。请先独立备份。恢复保证解压内容，gzip 字节可能不同。</p>
     <p>自动读取仅适用于加载时已安装的受支持命令和显式文件路径，已有别名和函数优先。请逐一验证下游工具。其他 Bash 会话或作业可执行第一行。程序使用绝对路径时可参考第二行，在恢复原件前执行。</p>
     <pre>source "$HOME/.local/share/biopack/readers.bash"
@@ -359,7 +386,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.0.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.1.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;

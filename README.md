@@ -13,9 +13,15 @@ Months after archiving a sample, a team may need to rerun the same analysis. Our
 
 Compression, speed and resource use determine storage costs. Trust comes from being able to restore and check the data yourself. With BioPack 6.0, keep the originals, restore one sample and verify its contents before migrating more projects. For reference-based archives, keep the matching reference too.
 
+**Measured in 6.1**　Packing and publishing views was **2.16×** as fast as
+6.0.0. Sequential gzip reads of both mates were **1.77×** as fast. Archive
+sizes matched. Peak read RSS rose from 0.77 to 3.10 GiB. Totals cover five
+reference-free FASTQ inputs of eight million pairs each, two alternating rounds.
+[Methods and limits](https://welyt.github.io/biopack/lifecycle-en.html#view-measurements)
+
 ## Quick start
 
-After installing 6.0.0, run a synthetic batch and inspect `demo/index.html`.
+After installing 6.1.0, run a synthetic batch and inspect `demo/index.html`.
 
 ```bash
 biopack doctor --demo -t 8 -o demo
@@ -25,7 +31,7 @@ Run `biopack server` for the built-in browser console. On your computer, run
 the printed SSH command, open the displayed address and paste the desired role key.
 The console uses loopback and runs without Python, a database service or VS Code.
 
-[Download 6.0](https://github.com/welyt/biopack/releases/tag/v6.0.0).
+[Download 6.1](https://github.com/welyt/biopack/releases/tag/v6.1.0).
 Choose `biopack` for the full CLI, recovery and browser console.
 Choose `biounpack` for standalone decoding and selective project recovery.
 Use `SHA256SUMS` to check either executable.
@@ -52,10 +58,17 @@ directory. Stop readers and writers before switching or restoring paths.
 curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
 source ./install.sh --views
 biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
+biopack doctor --view /archive/S001.bp
 zcat /data/S001/S001_R1.fastq.gz | head
 seqkit stats /data/S001/*.fastq.gz
 biopack unpack /archive/S001.bp --restore -t 8
 ```
+
+For an existing regular paired archive, use `biopack pack R1.fq.gz R2.fq.gz --view-dir live --reuse -o existing.bp`
+with matching originals. Bucket archives are excluded. New views use Stored
+gzip on demand. The stream may grow. Normal unpack still compresses gzip.
+Doctor probes both prefixes. Run `biounpack existing.bp --check -t 8` for a
+full offline check, adding `-r` with the exact reference when required.
 
 Originals remain available for rollback and still occupy space. Keep the archive,
 view link and state directory. Automatic access applies to configured Bash
@@ -154,7 +167,7 @@ Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and retains managed 3.0.0, 4.x and 5.x readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.0.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0, 4.x, 5.x and 6.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.1.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -194,11 +207,11 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 6.0.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 6.1.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
 
-## Offline handoff in 6.0
+## Offline handoff in 6.1
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable

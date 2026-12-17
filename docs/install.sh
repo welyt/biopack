@@ -7,8 +7,8 @@ install_biopack() (
     views=no
     if [[ ${1:-} == --views ]]; then views=yes; shift; fi
     (( $# <= 1 )) || fail 'Usage: source install.sh [--views] [local-binary]'
-    version=6.0.0
-    digest=3db28f7a4aba928dcaa93e7c5cca3f5b2c037ad65cb8ab41e72ea078136509ce
+    version=6.1.0
+    digest=3e3560c3485f9f56944751b54fc2baf5c86eccd1e3b77adcfa237108331585c2
     if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
@@ -35,22 +35,9 @@ install_biopack() (
         case "$target" in
             "$dest") ;;
             "$root/share/biopack/3.0.0/bin/biopack") previous=$target ;;
-            "$root/share/biopack/4."*|"$root/share/biopack/5."*)
-                [[ ${target#"$root/share/biopack/"} =~ ^[45]\.[0-9]+\.[0-9]+/bin/biopack$ ]] || fail "Unmanaged link at $link"
-                if [[ ${1:-} == --uninstall ]]; then
-        [[ -L $link && $(readlink "$link") == "$dest" && ! -L $dir && ! -L $dir/bin &&
-            -f $dest && ! -L $dest && -O $dest ]] || fail "No matching managed installation at $link"
-        local installed
-        installed=$(sha256sum < "$dest")
-        [[ ${installed%% *} == "$digest" ]] || fail "Modified binary at $dest. Nothing removed."
-        biopack_configure_readers disable
-        unlink "$link"
-        unlink "$dest"
-        rmdir "$dir/bin" "$dir" 2>/dev/null || true
-        echo "Removed BioPack $version. Archives, view state and cached runtimes retained."
-        exit 0
-    fi
-    previous=$target ;;
+            "$root/share/biopack/"*)
+                [[ ${target#"$root/share/biopack/"} =~ ^[456]\.[0-9]+\.[0-9]+/bin/biopack$ ]] || fail "Unmanaged link at $link"
+                previous=$target ;;
             *) fail "Unmanaged link at $link" ;;
         esac
     fi
@@ -134,9 +121,11 @@ biopack_configure_readers() (
 # BioPack managed Bash readers v1
 if [[ :$PATH: != *":$HOME/.local/bin:"* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
 function __biopack_read_fastq {
-    local tool=${FUNCNAME[1]} arg
+    local tool=${FUNCNAME[1]} arg path
     for arg in "$@"; do
-        if [[ ( $arg == *.fq.gz || $arg == *.fastq.gz ) && -L $arg ]]; then
+        path=$arg
+        if [[ $arg == --*=* ]]; then path=${arg#*=}; fi
+        if [[ ( $path == *.fq.gz || $path == *.fastq.gz ) && -L $path ]]; then
             "$HOME/.local/bin/biopack" activate --auto -- "$tool" "$@"
             return $?
         fi
@@ -144,9 +133,20 @@ function __biopack_read_fastq {
     command "$tool" "$@"
 }
 READERS
-    # Only literal names from this fixed list go into the generated definitions.
-    for tool in zcat gzip gunzip cat seqkit fastqc fastp bwa minimap2 cutadapt; do
-        printf 'if type -P %s >/dev/null && ! declare -F %s >/dev/null && ! alias %s >/dev/null 2>&1; then function %s { __biopack_read_fastq "$@"; }; fi\n' "$tool" "$tool" "$tool" "$tool" >> "$temp"
+    # Validate each optional reader before writing a literal function name.
+    extra=()
+    if [[ -n ${BIOPACK_READERS:-} ]]; then
+        [[ $BIOPACK_READERS != *$'\n'* ]] || exit 1
+        read -r -a extra <<< "$BIOPACK_READERS"
+        for tool in "${extra[@]}"; do
+            if [[ ! $tool =~ ^[a-zA-Z_][a-zA-Z0-9_.-]*$ || $tool == biopack* || $tool == __biopack* ]] ||
+                [[ $(type -t "$tool" || :) =~ ^(builtin|keyword)$ ]]; then
+                echo "Invalid extra reader name: $tool" >&2; exit 1
+            fi
+        done
+    fi
+    for tool in zcat gzip gunzip cat seqkit seqtk samtools fastqc fastp bwa minimap2 cutadapt "${extra[@]}"; do
+        printf 'if type -P %s >/dev/null && ! declare -F %s >/dev/null && ! alias %s >/dev/null 2>&1; then function %s { __biopack_read_fastq "$@"; }; __biopack_bound_readers+=(%s); fi\n' "$tool" "$tool" "$tool" "$tool" "$tool" >> "$temp"
     done
     bash -n "$temp"
     mv -T "$temp" "$config"
@@ -164,9 +164,10 @@ if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
     elif [[ ${1:-} == --disable-views || ${1:-} == --uninstall ]]; then
         biopack_unload_readers() {
             local tool
-            for tool in zcat gzip gunzip cat seqkit fastqc fastp bwa minimap2 cutadapt; do
+            for tool in zcat gzip gunzip cat seqkit seqtk samtools fastqc fastp bwa minimap2 cutadapt "${__biopack_bound_readers[@]}"; do
                 if [[ $(declare -f "$tool") == *'__biopack_read_fastq "$@"'* ]]; then unset -f "$tool"; fi
             done
+            unset __biopack_bound_readers
             unset -f __biopack_read_fastq
         }
         biopack_unload_readers

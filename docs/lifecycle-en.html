@@ -173,7 +173,7 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="lifecycle.html">中文</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 6.0.0　/　LOCAL WORKFLOW</div>
+    <div class="kicker">BIOPACK 6.1.0　/　LOCAL WORKFLOW</div>
     <h1>From storage planning to a verified restore</h1>
     <p>Start with a synthetic run, then review your own batch. Download this page to inspect summaries offline.</p>
     <div class="actions"><a class="btn" href="#demo">Run the demo</a><a href="#review">Inspect a report</a><a href="lifecycle-en.html" download>Save offline ↓</a></div>
@@ -198,9 +198,36 @@ biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
 source ./install.sh --views
 biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
+biopack doctor --view /archive/S001.bp
 zcat /data/S001/S001_R1.fastq.gz | head
 seqkit stats /data/S001/*.fastq.gz
 biopack unpack /archive/S001.bp --restore -t 8</pre>
+    <h3 id="view-measurements">How we measured view performance</h3>
+    <p>Two WGS pairs of files, plus single-cell, RNA and methylation inputs, each with eight million read pairs. Each comparison ran 6.0.0 and 6.1.0 on one node, reversing the order in a second round. Totals cover ten runs per version at 8 CPUs, 64 GiB, L1, 32 MiB, -t 8 and no external reference. Caches were uncontrolled.</p>
+    <div class="scroll"><table><thead><tr><th>Step</th><th>6.0.0</th><th>6.1.0</th></tr></thead>
+    <tbody><tr><th>Pack and publish</th><td>1,637.95 s</td><td>759.05 s</td></tr>
+    <tr><th>Sequential mate reads</th><td>615.22 s</td><td>348.34 s</td></tr>
+    <tr><th>Peak read RSS</th><td>0.77 GiB</td><td>3.10 GiB</td></tr></tbody></table></div>
+    <p>We published with pack --view-dir, then streamed each mate through gzip -dc into SHA-256 and matched both source digests. The original gzip container can differ. Performance varies by reader, access pattern and storage.</p>
+    <h3>Time in downstream tools</h3>
+    <p>BioPack 6.1.0 on the same five inputs with and without forced reference coding. Each row sums ten runs in seconds. Lower is better. Both views used identical archive bytes per case. The ordinary gzip control read the regenerated source files once in each scenario.</p>
+    <div class="scroll"><table><thead><tr><th>Tool</th><th>Ordinary gzip</th><th>Deflated view</th><th>Stored view</th><th>View speedup</th></tr></thead>
+    <tbody>
+    <tr><th>gzip -dc</th><td>386.45</td><td>411.29</td><td>374.00</td><td>1.10×</td></tr>
+    <tr><th>SeqKit stats</th><td>140.99</td><td>276.18</td><td>154.37</td><td>1.79×</td></tr>
+    <tr><th>seqtk seq -A</th><td>161.50</td><td>234.87</td><td>175.33</td><td>1.34×</td></tr>
+    <tr><th>fastp</th><td>520.43</td><td>590.16</td><td>482.02</td><td>1.22×</td></tr>
+    <tr><th>samtools import</th><td>274.55</td><td>336.58</td><td>209.91</td><td>1.60×</td></tr>
+    <tr><th>BWA-MEM</th><td>2,400.19</td><td>2,456.20</td><td>2,428.78</td><td>1.01×</td></tr>
+    </tbody></table></div>
+    <p>Speedup divides deflated view time by Stored view time. seqtk read R2 only. BWA used R1 and a small reference subset. Other tools read both mates. Checks compared output digests or summary statistics. Times include startup and output processing and exclude publication. The small BWA difference cannot establish a whole-genome alignment speedup.</p>
+    <h3>Already packed the pair? Skip repacking</h3>
+    <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
+biopack doctor --view existing.bp
+biounpack existing.bp --check -t 8</pre>
+    <p>Use a regular paired archive with matching names and content. Bucket archives are excluded. Keep the view directory on the input filesystem. Retry an interrupted publication with the same command and state. Doctor probes both prefixes only. For a full offline check use biounpack --check and add -r with the exact reference when required.</p>
+    <p>New views generate Stored gzip on demand. The virtual stream may grow. Regular unpack still produces compressed gzip. To add Bash readers, set BIOPACK_READERS to a space-separated list of command names before setup.</p>
+    <p>Pause readers and writers during rollback. After explicit source removal, unpack --restore regenerates compressed gzip for missing mates and preserves surviving originals. Reserve disk space for recovery.</p>
     <p>Originals still occupy space by default. Keep the archive, .view link and state directory. Only --remove-source deletes originals after verification. Back up independently first. Restored gzip containers can differ while preserving decompressed content.</p>
     <p>Automatic access covers supported commands available at setup with explicit file paths. Existing aliases and functions take priority. Test each tool. Use the first line in other Bash sessions or jobs. For absolute executable paths, try the second line before restoring the originals.</p>
     <pre>source "$HOME/.local/share/biopack/readers.bash"
@@ -359,7 +386,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.0.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.1.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;

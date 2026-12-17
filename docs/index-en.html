@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://welyt.github.io/biopack/index-en.html"><meta property="og:url" content="https://welyt.github.io/biopack/index-en.html"><meta property="og:type" content="website"><meta property="og:site_name" content="BioPack"><link rel="alternate" hreflang="x-default" href="https://welyt.github.io/biopack/index-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack/index.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack/index-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="index.html">中文</a></nav></header>
 <main>
-<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 6.0.0　/　DESIGN PHILOSOPHY</div>
+<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 6.1.0　/　DESIGN PHILOSOPHY</div>
 <h1>Compress once.<br>Work as usual.<br>Restore anytime.</h1>
 <p><strong>NGS Storage Optimization and Data Lifecycle Management Platform</strong></p>
 <p>Pack a project into one archive. Read FASTQ with familiar Bash commands and restore just one file or sample directory. <a href="lifecycle-en.html#views">Set up Bash readers →</a></p>
@@ -17,6 +17,13 @@
 <div class="duo"><div>2.29×<small>Pack speed</small></div><div>2.48×<small>Restore speed</small></div></div>
 <p>Forced reference · 6/9 shared passes · Excludes reference and index storage</p>
 <a href="#data">Explore matched benchmarks ↓</a></div></section>
+<section id="view-speed"><div class="kicker">BIOPACK 6.1　 /　TRANSPARENT ACCESS</div>
+<h2>Get back to analysis sooner</h2>
+<div class="journey">
+<div><b>2.16×　Publish a view</b><p>From packing to a readable view, total time fell from 1,638 to 759 seconds.</p></div>
+<div><b>1.77×　Sequential reads</b><p>Reading both mates in sequence with gzip and checking digests took 348 seconds, down from 615.</p></div>
+<div><b>10/10　Same archive size</b><p>Each archive matched its 6.0.0 size. Peak read RSS rose from 0.77 to 3.10 GiB.</p></div>
+</div><p>Compared with 6.0.0 on five reference-free FASTQ inputs of 8 million pairs each, two alternating rounds, 8 CPUs, uncontrolled caches. <a href="lifecycle-en.html#view-measurements">Methods and limits</a></p></section>
 <section id="philosophy"><h2>Design philosophy</h2>
 <p>Months after archiving a sample, a team may need to rerun the same analysis. Our goal is transparent access through familiar file paths, so moving data into storage requires fewer changes to existing scripts.</p>
 <p>Compression, speed and resource use determine storage costs. Trust comes from being able to restore and check the data yourself. With BioPack 6.0, keep the originals, restore one sample and verify its contents before migrating more projects. For reference-based archives, keep the matching reference too.</p></section>
@@ -91,7 +98,7 @@
 <h2>Free for research and teaching</h2>
 <p>Download directly and run BioPack on your lab’s servers. Choose self-contained archives when collaborators cannot share a reference.</p>
 <a href="#install">Get started →</a>
-<p class="terms">Version 6.0.0 is available under Apache 2.0, including commercial use without a license fee.</p></div>
+<p class="terms">Version 6.1.0 is available under Apache 2.0, including commercial use without a license fee.</p></div>
 <div id="commercial"><div class="kicker">DEPLOYMENT SERVICES</div>
 <h2>Planning a storage migration?</h2>
 <p>Start with a representative batch and agree on size, timing and recovery checks. Share your volume, environment and timeline for a deployment and support quote.</p>
@@ -108,4 +115,4 @@
 
 <p class="pick">Weekly pick · <a id="featured" href="recovery-en.html">How do you verify FASTQ recovery?</a></p>
 <div class="notes"><a href="wgs-en.html">WGS compression ratios</a><a href="rna-en.html">Which archive mode should I use?</a><a href="recovery-en.html">How do you verify FASTQ recovery?</a><a href="budget-en.html">How do storage savings translate to costs?</a></div>
-<p><a href="https://github.com/welyt/biopack#readme">Installation and verification</a> · Process files locally. Historical WGS ratios use version 3.0. See the guide for public build coverage.</p></section></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.0.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer></body></html>
+<p><a href="https://github.com/welyt/biopack#readme">Installation and verification</a> · Process files locally. Historical WGS ratios use version 3.0. See the guide for public build coverage.</p></section></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.1.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer></body></html>
