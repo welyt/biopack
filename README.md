@@ -1,8 +1,54 @@
 # BioPack · Lossless FASTQ and BAM compression
 
-**34.14× compression on paired WGS FASTQ with a reference.** BioPack kept every read name, base, quality score and mate in order. Pack and verify on your own Linux machines, with no data upload.
+**Smaller and faster than SPRING2 on all 14 paired FASTQ inputs in Auto mode.**
+Total packing time fell from 82.6 to 18.8 minutes. Both mates passed SHA-256,
+byte and record checks. Run locally on Linux.
 
 [Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
+
+## 4.17.0 matched FASTQ benchmarks
+
+| BioPack mode | Peer | Shared passes | Size saved | Pack speed | Restore speed |
+|---|---|---:|---:|---:|---:|
+| **Forced reference** | Qzip | 6/9 | **27.93%** | **2.29×** | **2.48×** |
+| Reference supplied, Auto | Qzip | 6/9 | 27.93% | 1.67× | 2.41× |
+| **Reference-free Auto** | SPRING2 | 14/14 | **9.03%** | **4.39×** | 1.33× |
+| Reference-free Auto | Qzip | 13/14 | 26.58% | 1.12× | **5.06×** |
+| Reference-free Auto | DSRC | 14/14 | 51.77% | 0.40× | 0.33× |
+| Reference-free Auto | Zstd | 14/14 | 61.91% | 0.40× | 0.40× |
+
+8 CPUs and 64 GiB per job. BioPack L1, 32 MiB, `-t 8`. Totals use shared
+passes per row. Speeds above 1 favor BioPack. Restore outputs plain FASTQ.
+On six reference inputs, archives totaled 1.874 GB versus 2.600 GB for Qzip,
+excluding references and indexes. BioPack passed all 14 reference-free and nine
+reference-supplied cases. Qzip exited on three reference inputs and missed one
+reference-free digest. DSRC and Zstd were faster. Single project runs with uncontrolled caches.
+
+[Full results and conditions](https://welyt.github.io/biopack-releases/index-en.html#data) · [Aggregate CSV](docs/fastq-4.17.csv) · [Discuss deployment](https://welyt.github.io/biopack-releases/index-en.html#commercial)
+
+**Plan, migrate and verify the handoff.** Use `estimate` to model cost, `batch`
+to pair and retry, `migrate` to keep originals and produce a manifest, and
+`recovery` to export an offline kit. See the commands below.
+
+## What happens after compression?
+
+Based on public CLI guides. A dash means the cited guide does not describe an equivalent built-in workflow. Other versions or scripts may offer it. Guides can differ from timed versions.
+
+| Task | BioPack 4.17 | SPRING2 | Qzip | DSRC | Zstd | samtools |
+|---|---|---|---|---|---|---|
+| Reference-free FASTQ | Paired | Paired / grouped | File list | Single file | Byte stream | — |
+| Reference compression | FASTQ / BAM | — | FASTQ | — | — | CRAM |
+| Integrity checks | Compare with originals | Channel CRC32 | valid --deep | Optional CRC32 | zstd -t | Header / EOF |
+| Partial access | FASTQ read range | — | — | — | — | Indexed regions |
+| Sample and model cost | estimate · HTML | — | — | — | — | — |
+| Keep originals and verify migration | migrate · migration-check | — | — | — | — | — |
+| Pair, retry and audit missing jobs | batch --audit | — | — | — | — | — |
+| Build and check a recovery kit | recovery · recovery-check | — | — | — | — | — |
+| Read via original paths and roll back | Optional tools¹ | — | — | — | — | — |
+
+¹ Original-path access needs the optional tools, a dedicated pair directory and compatible dynamic programs launched with biopack-job. Keep backups and rehearse rollback. Retain matching references when required and the full CLI for bucket archives.
+
+[SPRING2](https://spring2.readthedocs.io/en/latest/user/DECOMPRESSION/) · [Qzip](https://github.com/NGDC-GSA/Qzip) · [DSRC](https://github.com/refresh-bio/DSRC) · [Zstd](https://github.com/facebook/zstd/blob/v1.5.4/programs/zstd.1) · [samtools](https://www.htslib.org/doc/samtools-view.html) · [quickcheck](https://www.htslib.org/doc/samtools-quickcheck.html)
 
 ## New in 4.17
 

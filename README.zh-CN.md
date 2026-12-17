@@ -1,8 +1,53 @@
 # BioPack · FASTQ 与 BAM 无损压缩
 
-**WGS 双端 FASTQ 有参压缩实测 34.14×。** 读名、碱基、质量值和双端顺序完整保留。在自己的 Linux 服务器上完成归档和校验，测序数据无需上传。
+**14 组双端 FASTQ，无参 Auto 每组都比 SPRING2 压得更小、更快。**
+总压缩时间从 82.6 分钟降至 18.8 分钟。两端逐一核对 SHA-256、
+字节数和记录数。全部在自己的 Linux 服务器上完成。
 
 [一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
+
+## 4.17.0 同输入实测
+
+| BioPack 模式 | 对照 | 双方通过 | 归档缩小 | 压缩速度 | 恢复速度 |
+|---|---|---:|---:|---:|---:|
+| **强制有参** | Qzip | 6/9 | **27.93%** | **2.29×** | **2.48×** |
+| 有参 Auto | Qzip | 6/9 | 27.93% | 1.67× | 2.41× |
+| **无参 Auto** | SPRING2 | 14/14 | **9.03%** | **4.39×** | 1.33× |
+| 无参 Auto | Qzip | 13/14 | 26.58% | 1.12× | **5.06×** |
+| 无参 Auto | DSRC | 14/14 | 51.77% | 0.40× | 0.33× |
+| 无参 Auto | Zstd | 14/14 | 61.91% | 0.40× | 0.40× |
+
+相同 8 CPU、64 GiB，BioPack L1、32 MiB、`-t 8`。按双方通过组的归档和
+墙钟总量计算，速度大于 1 表示 BioPack 更快。恢复输出原文。
+有参 6 组归档合计从 2.600 GB 降至 1.874 GB，未计参考和索引。
+BioPack 无参 14 组、有参 9 组均通过。Qzip 三组有参压缩退出，一组
+无参恢复摘要不符。DSRC 和 Zstd 更快。单轮项目测试，缓存未控制。
+
+[全部模式与条件](https://welyt.github.io/biopack-releases/#data) · [下载汇总 CSV](docs/fastq-4.17.csv) · [咨询批量迁移与验收](https://welyt.github.io/biopack-releases/#commercial)
+
+**先试压，再迁移，交接时独立复核。** 用 `estimate` 估算占用和成本，
+`batch` 批量配对并重试，`migrate` 保留原件并生成清单，`recovery`
+导出离线交接包。下方附可直接运行的示例。
+
+## 压完之后，谁来管迁移和恢复？
+
+对照各工具公开命令行文档。— 表示所列资料未说明同等内置流程，其他版本或外部脚本可能实现。功能文档可能与计时版本不同。
+
+| 任务 | BioPack 4.17 | SPRING2 | Qzip | DSRC | Zstd | samtools |
+|---|---|---|---|---|---|---|
+| 无参 FASTQ | 双端归档 | 双端及多路 | 多文件 | 单文件 | 通用字节流 | — |
+| 参考辅助压缩 | FASTQ / BAM | — | FASTQ | — | — | CRAM |
+| 完整性检查 | 逐端对照原件 | 通道 CRC32 | valid --deep | 可选块 CRC32 | zstd -t | 头尾快检 |
+| 局部读取 | FASTQ 读段范围 | — | — | — | — | 索引坐标区间 |
+| 试压与成本报告 | estimate · HTML | — | — | — | — | — |
+| 保留原件并生成核验清单 | migrate · migration-check | — | — | — | — | — |
+| 配对、重试与缺失审计 | batch --audit | — | — | — | — | — |
+| 交付恢复包并核验 | recovery · recovery-check | — | — | — | — | — |
+| 原路径读取与回滚 | 可选工具包¹ | — | — | — | — | — |
+
+¹ 原路径访问需完整工具包、专用双端目录和兼容的动态链接程序，通过 biopack-job 启动。保留备份，先演练回滚。恢复有参归档须保存匹配参考，分桶归档须保存完整主程序。
+
+[SPRING2](https://spring2.readthedocs.io/en/latest/user/DECOMPRESSION/) · [Qzip](https://github.com/NGDC-GSA/Qzip) · [DSRC](https://github.com/refresh-bio/DSRC) · [Zstd](https://github.com/facebook/zstd/blob/v1.5.4/programs/zstd.1) · [samtools](https://www.htslib.org/doc/samtools-view.html) · [quickcheck](https://www.htslib.org/doc/samtools-quickcheck.html)
 
 ## 4.17 更新
 
