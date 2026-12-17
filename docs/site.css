@@ -146,3 +146,22 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
  .matrix td:nth-child(2){min-width:8.5rem}
  .scroll thead th:first-child{position:sticky;left:0}
 }
+
+/* The workflow guide is also distributed as one offline HTML file. */
+.life{max-width:900px}
+.life section{margin-top:2rem;padding:2rem 0 0}
+.life h2{margin-top:.55rem}
+.life pre{padding:1.15rem;background:#082e37;color:#ceffe9;white-space:pre-wrap;overflow-wrap:anywhere;font: .95rem/1.8 ui-monospace,monospace;border-radius:10px}
+.life .controls{padding:1.3rem;background:#e0f3eb;border-radius:14px}
+.life .controls input{background:white;width:100%}
+.life .controls .actions{margin-top:1rem;gap:.6rem}
+.life #message{font-weight:650}
+.audit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.audit-grid div{background:white;padding:1.1rem;font-size:.95rem}
+.audit-grid strong{display:block;overflow-wrap:anywhere;color:var(--a);font-size:1.42rem;font-variant-numeric:tabular-nums}
+.life #value{color:var(--a);font-size:1.5rem}
+.life #next{overflow-wrap:anywhere}
+.life #cost{padding:1.3rem;border:1px solid var(--line);border-radius:12px}
+.life #rate{max-width:15rem}
+@media(max-width:700px){.audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-grid div{padding:.7rem}.audit-grid strong{font-size:1.15rem}}
+@media print{body:has(#report:not([hidden])) :is(header,footer,.share,.life> :not(#review),.controls){display:none}.life,.life #review{padding:0;margin:0}}

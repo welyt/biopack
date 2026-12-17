@@ -1,8 +1,19 @@
-# BioPack · FASTQ 与 BAM 无损压缩
-
-我们的目标是打造**最好的 NGS 数据压缩软件**。
+# BioPack · NGS 数据存储优化与生命周期管理平台
 
 [一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
+
+从容量估算、批量归档到交接恢复，在自己的服务器上完成。
+[使用中心](https://welyt.github.io/biopack-releases/lifecycle.html) · [本地审计报告](https://welyt.github.io/biopack-releases/lifecycle.html#review)
+
+安装 4.17.0 后，在空目录下载并检查演练脚本。它仅使用合成数据，
+保留演练目录，最终从交接包恢复并逐字节比对两端。
+
+```bash
+curl -fSLO https://welyt.github.io/biopack-releases/biopack-demo.sh
+bash biopack-demo.sh
+```
+
+我们的目标是打造**最好的 NGS 数据压缩软件**。
 
 ## 4.17.0 同输入实测
 

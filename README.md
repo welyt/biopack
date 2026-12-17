@@ -1,8 +1,20 @@
-# BioPack · Lossless FASTQ and BAM compression
-
-Our goal is to build **the best NGS data compression software**.
+# BioPack · NGS Storage Optimization and Data Lifecycle Management Platform
 
 [Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
+
+Estimate storage, archive batches and verify recovery on your own infrastructure.
+[Workflow guide](https://welyt.github.io/biopack-releases/lifecycle-en.html) · [Local report viewer](https://welyt.github.io/biopack-releases/lifecycle-en.html#review)
+
+After installing 4.17.0, download and review the demo in an empty folder.
+It uses synthetic data, retains a private workspace and compares both mates
+byte for byte after restoring from the handoff kit.
+
+```bash
+curl -fSLO https://welyt.github.io/biopack-releases/biopack-demo.sh
+bash biopack-demo.sh
+```
+
+Our goal is to build **the best NGS data compression software**.
 
 ## 4.17.0 matched FASTQ benchmarks
 

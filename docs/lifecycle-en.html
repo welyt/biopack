@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow guide and offline report viewer · BioPack</title><meta name="description" content="Estimate, archive, audit and restore locally.">
+<meta property="og:title" content="Workflow guide and offline report viewer · BioPack"><meta property="og:description" content="Estimate, archive, audit and restore locally.">
+<link rel="canonical" href="https://welyt.github.io/biopack-releases/lifecycle-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack-releases/lifecycle.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack-releases/lifecycle-en.html"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>:root{--ink:#102f37;--a:#006e63;--line:#c8d8d8;--paper:#f6f9f8;--mint:#86edc1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1152px,90%);margin:auto}
+header,nav,.actions,footer,.cap{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+header,footer,.cap{justify-content:space-between}
+header{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--a);text-underline-offset:.24em}
+.brand,nav a,.btn{text-decoration:none;color:var(--ink);font-weight:650}
+.brand{display:flex;align-items:center;gap:.55rem;font-size:1.38rem;letter-spacing:-.04em}
+nav{font-size:.94rem}
+nav a:hover,.brand:hover{text-decoration:underline}
+.hero,.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.hero{padding:clamp(2rem,5vw,4.8rem) 0}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:680;text-wrap:balance;line-height:1.16;letter-spacing:-.045em}
+h1{font-size:clamp(2.55rem,5.1vw,4.7rem);margin:1rem 0 1.5rem}
+h2{font-size:clamp(1.85rem,3vw,2.65rem);margin:.6rem 0 1.3rem}
+p{margin:.75rem 0;color:#395760}
+.lead{font-size:1.15rem;max-width:43em}
+.kicker,.cap,small{font-size:.875rem}
+.kicker{font-weight:700;letter-spacing:.09em;color:var(--a)}
+.actions{margin-top:1.7rem}
+.btn{display:inline-block;padding:.79rem 1.25rem;border-radius:9px;background:var(--a);color:white;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:#124840}
+:focus-visible{outline:3px solid #da8119;outline-offset:3px}
+.plot{position:relative;overflow:hidden;border-radius:23px;background:#0a343c;color:white;padding:clamp(1.35rem,3vw,2.6rem);isolation:isolate}
+.plot p,.plot small{color:#c3e0df}
+section:not(.hero),article{padding:3rem 0;border-top:1px solid var(--line)}
+article{max-width:810px;margin:auto;border:0}
+article h1{font-size:clamp(2rem,4vw,3.45rem)}
+article h2{font-size:1.6rem;margin-top:2rem}
+article p{font-size:1.09rem}
+.pair{align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-weight:550;font-size:.93rem}
+input{display:block;width:100%;font:inherit;background:white;color:inherit;padding:.72rem;border:1px solid #9badb3;border-radius:8px;margin-top:.32rem}
+output{display:block;font-size:2.25rem;color:var(--a);font-weight:650;overflow-wrap:anywhere}
+.results{background:#e1f4eb;padding:1.5rem;border-radius:15px;margin-top:1.2rem}
+.results p{margin-bottom:0}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem}
+.notes a{padding:1.2rem 0;font-weight:600;border-top:3px solid var(--a)}
+footer{border-top:1px solid var(--line);padding:1.7rem 0 3rem}
+@media(max-width:780px){.hero,.pair,.notes{grid-template-columns:1fr;gap:1.8rem}header,nav{gap:.85rem}nav{font-size:.875rem}header{padding:.85rem 0}.notes{gap:0}form{gap:.6rem}th,td{padding:.6rem .4rem}.hero{padding:2.5rem 0}}
+@media(max-width:410px){form{grid-template-columns:1fr}nav{gap:.65rem}}
+@media print{header nav,.actions,.notes,button{display:none}.hero,.pair{display:block}.plot{print-color-adjust:exact}section,article{break-inside:avoid}}
+.pick{margin-top:1.5rem;font-size:.95rem}
+.share{width:min(1152px,90%);margin:0 auto 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+#status{overflow-wrap:anywhere;max-width:100%}
+@media print{.share, .pick{display:none}}
+summary{cursor:pointer;font-weight:650;color:var(--a);padding:1.2rem 0;border-top:1px solid var(--line)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;list-style:none;padding:0;margin-bottom:0}
+.features li{border-top:2px solid var(--a);padding-top:1rem}
+.features b{font-size:1.13rem}
+html{scroll-padding-top:1rem}
+body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2.5rem,4.25vw,3.85rem);line-height:1.1}
+:lang(zh-CN) .hero h1{font-size:clamp(1.9rem,4.2vw,3.7rem);line-height:1.24}
+.actions{gap:.9rem}
+.actions a{font-weight:650}
+.outline,.btn{padding:.76rem 1.1rem;line-height:1.4;border:1px solid var(--a)}
+.outline{border-radius:9px;text-decoration:none}
+.outline:hover{background:#d3f3e8}
+.local,.terms{font-size:.92rem;margin-top:1rem}
+.plot{background:radial-gradient(ellipse at 97% 20%,#125a5b,transparent 60%),#082e37;box-shadow:0 14px 38px #103f3f14}
+.plot svg{position:absolute;z-index:-1;width:49%;opacity:.36;top:2.2rem;right:-3rem;pointer-events:none}
+.panel-head,.command{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.panel-head{margin-bottom:1.4rem}
+.panel-head span{font: .82rem monospace;color:#b9f7e5}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.metric b{font-size:.93rem;font-weight:500;color:#d1e9e5}
+.metric strong{letter-spacing:-.055em;font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.1}
+.metric:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff36;padding-bottom:1.25rem;flex-direction:column-reverse}
+.metric:first-child strong{font-size:clamp(4.55rem,8vw,7.4rem);color:var(--mint);line-height:1.05}
+.metric:first-child b{font-size:1.08rem;color:white}
+.plot small{display:block;margin-top:1.35rem;line-height:1.5}
+.report-link{float:right;font-size:.92rem;margin-top:.6rem}
+.report{margin:2rem 0}
+.proof{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:5%;background:#e0f3eb;border-radius:18px;padding:clamp(1.35rem,3vw,2.5rem);margin-bottom:3rem}
+.proof h2{margin-bottom:0;font-size:clamp(1.6rem,2.5vw,2.15rem)}
+.proof p{margin-top:0;color:var(--ink)}
+.command{background:var(--ink);color:white;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
+.command code{overflow-wrap:anywhere}
+.command button{background:var(--mint);color:var(--ink);border:0;border-radius:6px;padding:.75rem;cursor:pointer;font-weight:650;white-space:nowrap}
+#licensing{align-items:center}
+#commercial{background:#fff;border:1px solid #b4d6cc;box-shadow:0 8px 24px #1133310a;padding:clamp(1.3rem,3vw,2.4rem);border-radius:18px}
+#commercial h2,.academic h2{font-size:clamp(1.8rem,2.5vw,2.35rem)}
+#commercial .terms{overflow-wrap:anywhere}
+.notes{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.features,.notes{grid-template-columns:repeat(2,1fr)}.actions{gap:.65rem}.hero .btn,.hero .outline{padding:.7rem .85rem}}
+@media(max-width:780px){
+  .proof,.features,.notes{grid-template-columns:1fr;gap:1rem}
+  .command{align-items:start;flex-direction:column}
+  .metrics{gap:.85rem}.metric b{font-size:.84rem}
+  header{gap:.4rem}nav{gap:.75rem}.hero{gap:1.2rem}
+  .plot svg{right:-1.5rem}.notes{gap:0}
+  .hero h1{font-size:clamp(2rem,8.25vw,3.25rem)}
+  :lang(zh-CN) .hero h1{font-size:clamp(1.85rem,8.6vw,3rem)}
+}
+@media(max-width:410px){.metric{justify-content:space-between}.hero .lead{font-size:1rem}.metrics b{line-height:1.4}.hero .actions{font-size:.93rem}.hero .btn{font-size:inherit}}
+.import{margin-top:1rem}
+.import button{margin-top:.75rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;padding:.5rem .85rem;cursor:pointer}
+@media print{.import{display:none}}
+
+/* FASTQ campaign */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:clamp(2rem,4vw,4rem) 0}
+.spot{position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse at top right,#116759,transparent 64%),#062d38;padding:clamp(1.35rem,3.3vw,3.3rem);border-radius:22px;box-shadow:0 20px 45px #062d381a}
+.spot svg{position:absolute;z-index:-1;top:-10%;right:-12%;width:62%;opacity:.5}
+.spot .kicker,.spot strong,.spot a{color:var(--mint)}
+.spot strong{display:block;line-height:1.12;margin-top:.18em;font-size:clamp(3rem,7.8vw,6.8rem);letter-spacing:-.07em}
+.spot b{font-size:1.25rem;font-weight:500}
+.spot p{color:#c7e6e3;font-size:.88rem}
+.duo,.runs,.journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.duo{margin-top:1.5rem;border-top:1px solid #ffffff44;padding-top:1rem;font-size:2.1rem;font-weight:670;line-height:1.35}
+.duo small{display:block;font-weight:450;color:#dbf8f1}
+.journey{grid-template-columns:repeat(3,1fr);background:#e1f3eb;padding:2rem;border-radius:15px;margin-bottom:3rem}
+.journey b{color:#005950;font-size:1.13rem}
+.journey p{margin:.45rem 0 0}
+.run{padding:clamp(1rem,2.4vw,2rem);background:white;border:1px solid var(--line);border-radius:16px}
+.run h3{font-size:1.2rem;line-height:1.4;margin:.6rem 0 1.25rem}
+.run em{font-size:1.8rem;color:var(--a);font-style:normal;white-space:nowrap}
+.run p{margin:1.5rem 0 0}
+.timing{display:flex;justify-content:space-between;flex-wrap:wrap;position:relative;margin:.8rem 0;padding-bottom:1rem;font-variant-numeric:tabular-nums}
+.timing:before,.timing i{position:absolute;bottom:0;left:0;height:.62rem;border-radius:3px;background:#eaf1f2}
+.timing:before{content:"";width:100%}
+.timing i{background:#008676}
+.timing+.timing i{background:#657c90}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:white}
+.scroll table{border-collapse:separate;border-spacing:0;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
+.scroll td,.scroll th{padding:.86rem .9rem;text-align:left;border-bottom:1px solid #dfe9e8;white-space:nowrap}
+.scroll thead th{background:var(--ink);color:white}
+.scroll tbody th{position:sticky;left:0;background:#f0f6f5}
+.matrix td:nth-child(2){background:#ddf6eb;color:#005747;font-weight:650}
+.matrix thead th:nth-child(2){background:var(--a)}
+.matrix td,.matrix th{white-space:normal;min-width:7rem;line-height:1.45}
+.matrix th:first-child{min-width:10rem}
+.matrix td:nth-child(2){min-width:10rem}
+@media(max-width:780px){
+ .hero,.journey,.runs{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+ .spot strong{font-size:clamp(3rem,15vw,5rem)}
+ .journey{padding:1.35rem}
+ .scroll th,.scroll td{padding:.7rem;font-size:.85rem}
+ .matrix th:first-child{min-width:7rem;max-width:8rem}
+ .matrix td:nth-child(2){min-width:8.5rem}
+ .scroll thead th:first-child{position:sticky;left:0}
+}
+
+/* The workflow guide is also distributed as one offline HTML file. */
+.life{max-width:900px}
+.life section{margin-top:2rem;padding:2rem 0 0}
+.life h2{margin-top:.55rem}
+.life pre{padding:1.15rem;background:#082e37;color:#ceffe9;white-space:pre-wrap;overflow-wrap:anywhere;font: .95rem/1.8 ui-monospace,monospace;border-radius:10px}
+.life .controls{padding:1.3rem;background:#e0f3eb;border-radius:14px}
+.life .controls input{background:white;width:100%}
+.life .controls .actions{margin-top:1rem;gap:.6rem}
+.life #message{font-weight:650}
+.audit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.audit-grid div{background:white;padding:1.1rem;font-size:.95rem}
+.audit-grid strong{display:block;overflow-wrap:anywhere;color:var(--a);font-size:1.42rem;font-variant-numeric:tabular-nums}
+.life #value{color:var(--a);font-size:1.5rem}
+.life #next{overflow-wrap:anywhere}
+.life #cost{padding:1.3rem;border:1px solid var(--line);border-radius:12px}
+.life #rate{max-width:15rem}
+@media(max-width:700px){.audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-grid div{padding:.7rem}.audit-grid strong{font-size:1.15rem}}
+@media print{body:has(#report:not([hidden])) :is(header,footer,.share,.life> :not(#review),.controls){display:none}.life,.life #review{padding:0;margin:0}}
+</style></head>
+<body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="lifecycle.html">中文</a></nav></header>
+<main>
+    <article class="life">
+    <div class="kicker">BIOPACK 4.17.0　/　LOCAL WORKFLOW</div>
+    <h1>From storage planning to a verified restore</h1>
+    <p>Start with a synthetic run, then review your own batch. Download this page to inspect summaries offline.</p>
+    <div class="actions"><a class="btn" href="#demo">Run the demo</a><a href="#review">Inspect a report</a><a href="lifecycle-en.html" download>Save offline ↓</a></div>
+    <section id="demo">
+    <div class="kicker">01　/　DEMO</div><h2>No sample required</h2>
+    <p><a href="index-en.html#install">Install BioPack first</a> · Linux x86-64 · Bash · gzip · awk · cmp · coreutils</p>
+    <p>In an empty folder, download and inspect the script. It creates 4,096 synthetic pairs in a new private directory, estimates space, archives, audits, creates a kit, restores its archive and compares both mates byte for byte.</p>
+    <pre>curl -fSLO https://welyt.github.io/biopack-releases/biopack-demo.sh
+bash biopack-demo.sh</pre>
+    <p>After PASS, open estimate.html for projections and load audit.json below. Files remain available for review. Synthetic data cannot predict production ratios.</p></section>
+    <section id="batch"><div class="kicker">02　/　FASTQ + BAM</div>
+    <h2>Estimate one library, then archive a batch</h2>
+    <p>Place paired R1/R2 FASTQ or BAM in a dedicated reads directory. Keep originals. The first command estimates paired reads only. Add --reference genome.fa to compare estimates. Batch archives are self-contained by default.</p>
+    <pre>biopack estimate -t 8 reads/demo_R1.fastq.gz reads/demo_R2.fastq.gz --html-report estimate.html
+biopack batch -t 8 reads -o archives --dry-run --summary plan.json</pre>
+    <p>Check the plan first. Correct failures and rerun to recheck completed outputs. Use a fresh summary filename outside both trees for every run.</p>
+    <pre>biopack batch -t 8 reads -o archives --retries 1 --summary batch.json
+biopack batch -t 8 reads -o archives --audit --summary audit.json</pre>
+    </section>
+    <section id="review"><div class="kicker">03　/　AUDIT</div>
+    <h2>Local batch report</h2>
+    <p>Choose a batch --summary JSON up to 16 MiB. Processing stays in this browser and paths stay hidden. This view summarizes existing records. Run --audit to recheck the archives.</p>
+    <div class="controls"><label>Open a local report<input id="file" type="file" accept=".json,application/json"></label>
+    <div class="actions"><button class="btn" id="example">Preview example</button><button class="btn" id="reset">Clear</button></div></div>
+    <noscript>Enable JavaScript to inspect reports.</noscript>
+    <p id="message" role="status"></p><div id="report" aria-live="polite" hidden>
+    <div class="audit-grid"><div>Stage<strong id="stage"></strong></div><div>Verified / total<strong id="passed"></strong></div><div>Failed<strong id="failed"></strong></div><div>Source bytes<strong id="inputBytes"></strong></div><div>Archive bytes<strong id="outputBytes"></strong></div><div>Size reduction<strong id="reduction"></strong></div></div><p id="next"></p>
+    <div id="cost"><label>Monthly price per TB<input id="rate" type="number" min="0" step="any"></label>
+    <p>Annual storage difference for one replaced copy <strong id="value"></strong></p>
+    <small>Decimal TB. Negative means higher cost. Retaining originals does not free this space. Excludes references, indexes, backups, kits and migration costs.</small></div>
+    <div class="actions"><button class="btn" id="printReport">Print or save PDF</button></div></div></section>
+    <section id="handoff"><div class="kicker">04　/　RECOVERY</div>
+    <h2>Hand off and restore on a second host</h2>
+    <p>Adjust the example archive name to your input. The kit includes a full copy. Protect it like the original. Supply --reference and the exact FASTA when required.</p>
+    <pre>biopack recovery -t 8 archives/demo_R1.fastq.gz.bp --include-archive -o kit</pre>
+    <p>Send the creation-time save_separately_sha256sums_digest through a separate trusted channel. Replace DIGEST with that value and use a trusted installation. Stop on failure.</p>
+    <pre>biopack recovery-check -t 8 kit --trusted-sha256 DIGEST --verify</pre>
+    <p>After verification follow kit/RESTORE.txt. For reference-free paired FASTQ, use the command below. Keep originals and compare both decoded mates.</p>
+    <pre>biopack unpack -t 8 --raw -o restored kit/archive.bp</pre>
+    </section></article>
+    <script>'use strict';
+// Read only local batch summaries. Never insert path strings into the DOM.
+function inspectBatch(r) {
+  function check(ok) { if(!ok) throw new Error('Invalid biopack-batch-v1'); }
+  const bytes = v => Number.isSafeInteger(v) && v>=0;
+  check(r && r.schema==='biopack-batch-v1' && Array.isArray(r.items) &&
+    r.jobs===r.items.length && r.jobs>0 && bytes(r.failed) &&
+    typeof r.dry_run==='boolean' && typeof r.audit==='boolean' && !(r.dry_run && r.audit));
+  const paths=new Set(), failures=[];
+  let stored=0, archive=0;
+  r.items.forEach((x,i)=>{
+    check(x && typeof x.archive==='string' && x.archive.length>0 && !paths.has(x.archive));
+    paths.add(x.archive);
+    if(x.status==='failed'){
+      check(x.stored_bytes===null && x.archive_bytes===null);
+      failures.push(i+1);
+      return;
+    }
+    check(bytes(x.stored_bytes));
+    stored+=x.stored_bytes;
+    if(r.dry_run){
+      check(x.status==='planned' && x.archive_bytes===null);
+    }else{
+      check(x.status==='verified' && bytes(x.archive_bytes) && x.archive_bytes>0);
+      archive+=x.archive_bytes;
+    }
+  });
+  check(failures.length===r.failed && bytes(stored) && bytes(archive));
+  const complete=!r.dry_run && !failures.length;
+  return {stage:r.dry_run?'plan':r.audit?'audit':'batch',jobs:r.jobs,failures,
+    verified:r.dry_run?0:r.jobs-failures,stored:failures.length?null:stored,
+    archive:complete?archive:null,reduction:complete && stored?100*(1-archive/stored):null};
+}
+if(typeof module!=='undefined') module.exports=inspectBatch;
+if(typeof document!=='undefined'){
+  const el=id=>document.getElementById(id);
+  const zh=document.documentElement.lang==='zh-CN';
+  const t=(cn,en)=>zh?cn:en;
+  const fmt=n=>n===null?'—':n.toLocaleString(zh?'zh-CN':'en-US');
+  let revision=0;
+  const clear=()=>{
+    revision++;
+    el('report').hidden=true;
+    el('message').textContent='';
+    el('file').value='';
+    el('rate').value='';
+    el('value').textContent='';
+    el('rate').oninput=null;
+  };
+  function show(r){
+    el('report').hidden=false;
+    el('stage').textContent={plan:t('预演','Plan'),batch:t('批量归档','Batch'),audit:t('批量审计','Audit')}[r.stage];
+    el('passed').textContent=fmt(r.verified)+' / '+fmt(r.jobs);
+    el('failed').textContent=fmt(r.failures.length);
+    el('inputBytes').textContent=fmt(r.stored);
+    el('outputBytes').textContent=fmt(r.archive);
+    el('reduction').textContent=r.reduction===null?'—':r.reduction.toFixed(2)+'%';
+    el('next').textContent=r.failures.length?
+      t('失败项序号从 1 开始，最多显示前 20 项。对照原始 JSON 检查日志，修复后重跑批量任务并重新审计。','Failed rows (1-based, first 20). Check the JSON and logs, correct failures, rerun the batch and audit again. ')+r.failures.slice(0,20).join(', '):
+      r.stage==='plan'?t('仅完成预演。核对输入和空间后运行批量归档。','Plan only. Review inputs and storage before archiving.'):
+      r.stage==='batch'?t('已归档。用 --audit 复查现有文件。','Archived. Run --audit to recheck the files.'):
+      t('审计记录显示全部通过。保留原件，继续在独立环境演练恢复。','All entries passed this audit. Retain originals and rehearse an independent restore.');
+    el('cost').hidden=r.reduction===null;
+    el('rate').oninput=()=>{
+      const rate=el('rate').valueAsNumber;
+      const delta=(r.stored-r.archive)/1e12*rate*12;
+      el('value').textContent=rate>=0 && Number.isFinite(delta)?fmt(Number(delta.toFixed(2))):'—';
+    };
+    el('rate').oninput();
+  }
+  el('file').onchange=async e=>{
+    const f=e.target.files[0];
+    clear();
+    if(!f) return;
+    const id=revision;
+    try{
+      if(f.size>16*1024*1024) throw new Error();
+      const r=inspectBatch(JSON.parse(await f.text()));
+      if(id===revision) show(r);
+    }catch{
+      if(id===revision) el('message').textContent=t('请选择完整的 batch --summary JSON，最大 16 MiB。','Choose a valid batch --summary JSON file up to 16 MiB.');
+    }
+  };
+  el('reset').onclick=clear;
+  el('printReport').onclick=()=>window.print();
+  el('example').onclick=()=>{
+    clear();
+    show(inspectBatch({schema:'biopack-batch-v1',jobs:2,failed:0,dry_run:false,audit:true,
+      items:[1,2].map(i=>({archive:String(i),status:'verified',stored_bytes:500000000000,archive_bytes:300000000000}))}));
+    el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
+  };
+}
+</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.17.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
+function estimate([tb, reduction, extra, price, monthly, migration]) {
+  if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
+      tb===0 || !Number.isFinite(reduction) || reduction>100) return null;
+  const released=tb*reduction/100-extra;
+  const net=12*(released*price-monthly)-migration;
+  return Number.isFinite(net) ? {released,net} : null;
+}
+function measured(line){
+  let r;
+  try { r=JSON.parse(line); } catch { return null; }
+  if(!r || r.dry_run!==false || Object.keys(r).length!==4 ||
+     ![r.jobs,r.stored_bytes,r.archive_bytes].every(x=>Number.isSafeInteger(x) && x>0)) return null;
+  return [r.stored_bytes/1e12,100*(r.stored_bytes-r.archive_bytes)/r.stored_bytes];
+}
+if (typeof module !== 'undefined') module.exports=Object.assign(estimate,{measured});
+if (typeof document !== 'undefined') {
+  const zh=document.documentElement.lang==='zh-CN';
+  const form=document.querySelector('form');
+  if(form){
+    const n=new Intl.NumberFormat(zh?'zh-CN':'en-US',{maximumFractionDigits:2});
+    function render(){
+      const v=estimate(Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber));
+      document.getElementById('net').textContent=v?n.format(v.net):'—';
+      document.getElementById('released').textContent=v?
+        (zh?'可释放容量 ':'Capacity released ')+n.format(v.released)+' TB':
+        (zh?'请检查所有输入及百分比范围。':'Check all inputs and the percentage range.');
+    }
+    const apply=document.getElementById('apply');
+    if(apply) apply.onclick=()=>{
+      const summary=document.getElementById('summary');
+      const data=measured(summary.value);
+      const feedback=document.getElementById('feedback');
+      summary.value='';
+      if(!data){
+        feedback.textContent=zh?'无法读取完整汇总，计算值未变。':'Invalid or incomplete summary. Values unchanged.';
+        return;
+      }
+      const fields=form.querySelectorAll('input');
+      fields[0].value=data[0];
+      fields[1].value=Number(data[1].toFixed(8));
+      feedback.textContent=zh?'已填入本批容量及变化比例。请核对单价和额外成本。':'Batch sizes applied. Review the rates and overhead.';
+      render();
+    };
+    form.addEventListener('input',render);
+    form.addEventListener('submit',e=>e.preventDefault());
+    render();
+    document.getElementById('print').onclick=()=>window.print();
+    const links=document.querySelectorAll('.notes a');
+    if(links.length){
+      const note=links[Math.floor(Date.now()/604800000)%links.length];
+      const featured=document.getElementById('featured');
+      featured.textContent=note.textContent;
+      featured.href=note.href;
+    }
+  }
+}
+if (typeof document !== 'undefined') {
+  const share=document.getElementById('share');
+  const status=document.getElementById('status');
+  if(!/^https?:$/.test(location.protocol)) share.hidden=true;
+  share.onclick=async()=>{
+    const url=location.origin+location.pathname;
+    status.textContent='';
+    try {
+      if(navigator.share) await navigator.share({title:document.title,url});
+      else {
+        await navigator.clipboard.writeText(url);
+        status.textContent=document.documentElement.lang==='zh-CN'?'链接已复制':'Link copied';
+      }
+    } catch(e) {
+      if(e.name!=='AbortError') status.textContent=url;
+    }
+  };
+}
+if (typeof document !== 'undefined') {
+  const copy=document.getElementById('copy');
+  const command=document.getElementById('command');
+  const estimatePanel=document.getElementById('estimate');
+  if(copy && command){
+    const zh=document.documentElement.lang==='zh-CN';
+    copy.onclick=async()=>{
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        copy.textContent=zh?'已复制':'Copied';
+      } catch {
+        const selection=window.getSelection();
+        selection.selectAllChildren(command);
+        copy.textContent=zh?'已选中，请手动复制':'Selected — copy manually';
+      }
+    };
+  }
+  if(estimatePanel){
+    const openEstimate=()=>{
+      if(location.hash==='#estimate'){
+        estimatePanel.open=true;
+        estimatePanel.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange',openEstimate);
+    openEstimate();
+  }
+}
+</script></body></html>
