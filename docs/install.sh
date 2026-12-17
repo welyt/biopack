@@ -1,16 +1,32 @@
 #!/usr/bin/env bash
-# Install only the static Linux reader/writer. No shell profile edits.
+# Default installation leaves shell profiles alone. Use source install.sh --views for Bash readers.
 install_biopack() (
     set -euo pipefail
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
-    (( $# <= 1 )) || fail 'Usage: bash install.sh [local-binary]'
-    version=5.0.0
-    digest=6f507d6e8a82e96e894a3c7028c1a7b9f6ce7f68fc06bfcc70e053f614010013
+    views=no
+    if [[ ${1:-} == --views ]]; then views=yes; shift; fi
+    (( $# <= 1 )) || fail 'Usage: source install.sh [--views] [local-binary]'
+    version=6.0.0
+    digest=3db28f7a4aba928dcaa93e7c5cca3f5b2c037ad65cb8ab41e72ea078136509ce
+    if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
     dest=$dir/bin/biopack
+    if [[ ${1:-} == --uninstall ]]; then
+        [[ -L $link && $(readlink "$link") == "$dest" && ! -L $dir && ! -L $dir/bin &&
+            -f $dest && ! -L $dest && -O $dest ]] || fail "No matching managed installation at $link"
+        local installed
+        installed=$(sha256sum < "$dest")
+        [[ ${installed%% *} == "$digest" ]] || fail "Modified binary at $dest. Nothing removed."
+        biopack_configure_readers disable
+        unlink "$link"
+        unlink "$dest"
+        rmdir "$dir/bin" "$dir" 2>/dev/null || true
+        echo "Removed BioPack $version. Archives, view state and cached runtimes retained."
+        exit 0
+    fi
     previous=
     mkdir -p -- "$root/bin" "$root/share/biopack"
     if [[ -e $link || -L $link ]]; then
@@ -21,7 +37,20 @@ install_biopack() (
             "$root/share/biopack/3.0.0/bin/biopack") previous=$target ;;
             "$root/share/biopack/4."*|"$root/share/biopack/5."*)
                 [[ ${target#"$root/share/biopack/"} =~ ^[45]\.[0-9]+\.[0-9]+/bin/biopack$ ]] || fail "Unmanaged link at $link"
-                previous=$target ;;
+                if [[ ${1:-} == --uninstall ]]; then
+        [[ -L $link && $(readlink "$link") == "$dest" && ! -L $dir && ! -L $dir/bin &&
+            -f $dest && ! -L $dest && -O $dest ]] || fail "No matching managed installation at $link"
+        local installed
+        installed=$(sha256sum < "$dest")
+        [[ ${installed%% *} == "$digest" ]] || fail "Modified binary at $dest. Nothing removed."
+        biopack_configure_readers disable
+        unlink "$link"
+        unlink "$dest"
+        rmdir "$dir/bin" "$dir" 2>/dev/null || true
+        echo "Removed BioPack $version. Archives, view state and cached runtimes retained."
+        exit 0
+    fi
+    previous=$target ;;
             *) fail "Unmanaged link at $link" ;;
         esac
     fi
@@ -61,9 +90,96 @@ install_biopack() (
         mv -T "$tmp/link" "$link"
         echo "Previous reader retained at $previous"
     fi
+    if [[ $views == yes ]]; then
+        "$dest" activate --help | grep -F -- '--auto' >/dev/null || fail 'Missing automatic reader support.'
+        "$dest" doctor --view
+        biopack_configure_readers enable
+    fi
     echo "Installed at $link"
-    if [[ $(command -v biopack || true) != "$link" ]]; then
+    if [[ $views == no && $(command -v biopack || true) != "$link" ]]; then
         echo 'For a new shell, add ~/.local/bin to PATH or use ~/.local/bin/biopack.'
     fi
 )
-install_biopack "$@"
+
+biopack_configure_readers() (
+    set -eu
+    umask 077
+    rc=$HOME/.bashrc
+    config=$HOME/.local/share/biopack/readers.bash
+    line='if [[ -r "$HOME/.local/share/biopack/readers.bash" ]]; then source "$HOME/.local/share/biopack/readers.bash"; fi # BioPack FASTQ readers'
+    marker='# BioPack managed Bash readers v1'
+    if [[ -L $rc || ( -e $rc && ( ! -f $rc || ! -O $rc ) ) ]]; then
+        echo "Cannot safely edit $rc" >&2; exit 1
+    fi
+    if [[ -L $config || ( -e $config && ( ! -f $config || ! -O $config ) ) ]]; then
+        echo "Unexpected reader configuration at $config" >&2; exit 1
+    fi
+    if [[ -f $config ]] && ! grep -Fxq "$marker" "$config"; then
+        echo "Refusing to replace an unmanaged $config" >&2; exit 1
+    fi
+    if [[ $1 == disable ]]; then
+        if [[ -f $rc ]] && grep -Fxq "$line" "$rc"; then
+            temp=$(mktemp "$HOME/.biopack-rc.XXXXXXXX")
+            trap 'rm -f -- "$temp"' EXIT
+            grep -Fxv "$line" "$rc" >"$temp" || [[ $? == 1 ]] || exit 1
+            chmod --reference="$rc" "$temp"
+            mv -T "$temp" "$rc"
+        fi
+        if [[ -f $config ]]; then unlink "$config"; fi
+        exit 0
+    fi
+    temp=$(mktemp "$HOME/.local/share/biopack/.readers.XXXXXXXX")
+    trap 'rm -f -- "$temp"' EXIT
+    cat > "$temp" <<'READERS'
+# BioPack managed Bash readers v1
+if [[ :$PATH: != *":$HOME/.local/bin:"* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
+function __biopack_read_fastq {
+    local tool=${FUNCNAME[1]} arg
+    for arg in "$@"; do
+        if [[ ( $arg == *.fq.gz || $arg == *.fastq.gz ) && -L $arg ]]; then
+            "$HOME/.local/bin/biopack" activate --auto -- "$tool" "$@"
+            return $?
+        fi
+    done
+    command "$tool" "$@"
+}
+READERS
+    # Only literal names from this fixed list go into the generated definitions.
+    for tool in zcat gzip gunzip cat seqkit fastqc fastp bwa minimap2 cutadapt; do
+        printf 'if type -P %s >/dev/null && ! declare -F %s >/dev/null && ! alias %s >/dev/null 2>&1; then function %s { __biopack_read_fastq "$@"; }; fi\n' "$tool" "$tool" "$tool" "$tool" >> "$temp"
+    done
+    bash -n "$temp"
+    mv -T "$temp" "$config"
+    if [[ ! -f $rc ]] || ! grep -Fxq "$line" "$rc"; then
+        if [[ -s $rc && -n $(tail -c 1 "$rc") ]]; then printf '\n' >> "$rc"; fi
+        printf '%s\n' "$line" >> "$rc"
+    fi
+)
+
+if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
+    # Execute installation with its own errexit context, even if sourced in an if.
+    bash "${BASH_SOURCE[0]}" "$@" || return 1
+    if [[ ${1:-} == --views ]]; then
+        source "$HOME/.local/share/biopack/readers.bash"
+    elif [[ ${1:-} == --disable-views || ${1:-} == --uninstall ]]; then
+        biopack_unload_readers() {
+            local tool
+            for tool in zcat gzip gunzip cat seqkit fastqc fastp bwa minimap2 cutadapt; do
+                if [[ $(declare -f "$tool") == *'__biopack_read_fastq "$@"'* ]]; then unset -f "$tool"; fi
+            done
+            unset -f __biopack_read_fastq
+        }
+        biopack_unload_readers
+        unset -f biopack_unload_readers
+        hash -r
+    fi
+    unset -f install_biopack biopack_configure_readers
+elif [[ ${1:-} == --disable-views ]]; then
+    biopack_configure_readers disable
+else
+    set -e
+    install_biopack "$@"
+    if [[ ${1:-} == --views ]]; then
+        echo 'For other open terminals run: source "$HOME/.local/share/biopack/readers.bash"'
+    fi
+fi

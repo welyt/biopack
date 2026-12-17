@@ -11,36 +11,57 @@ BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 
 
 样本归档几个月后，分析人员可能还要用原来的脚本重跑一次。我们希望通过透明访问，让脚本沿用熟悉的文件路径，减少迁移时的改动。
 
-压缩率、速度和资源效率决定归档成本。能否放心迁移，还要看恢复是否简单、结果能否核验。用 BioPack 5.0 迁移时，可以先保留原件，试恢复一个样本并核对内容，再逐步扩大范围。有参归档请一并保存匹配的参考序列。
+压缩率、速度和资源效率决定归档成本。能否放心迁移，还要看恢复是否简单、结果能否核验。用 BioPack 6.0 迁移时，可以先保留原件，试恢复一个样本并核对内容，再逐步扩大范围。有参归档请一并保存匹配的参考序列。
 
 ## 快速上手
 
-安装 5.0.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
+安装 6.0.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
 
 ```bash
-biopack demo -t 8 -o demo
+biopack doctor --demo -t 8 -o demo
 ```
 
 运行 `biopack server` 启动内置网页。远程连接时，在个人电脑上执行
 终端打印的 SSH 转发命令，打开提示中的浏览器地址，再粘贴所需角色的密钥。
 只监听回环地址。无需 Python、独立数据库或 VS Code。
 
-[5.0 下载页](https://github.com/welyt/biopack/releases/tag/v5.0.0) 仅提供三个附件。
+[6.0 下载页](https://github.com/welyt/biopack/releases/tag/v6.0.0) 仅提供三个附件。
 日常使用下载 `biopack`，内含管理网页和完整恢复功能。
-`biounpack` 用于普通单文件和双端归档的独立解码。
+`biounpack` 用于独立解码和项目按路径恢复。
 `SHA256SUMS` 用于核对程序。
 [使用指南、样本表和流程模板](https://welyt.github.io/biopack/lifecycle.html#production)
 可独立下载。
 
 ```bash
-biopack doctor demo/reads
-biopack wizard
-biopack --help
-biopack --help-all
-biopack pack -t 8 --dry-run demo/reads/demo_R1.fastq.gz demo/reads/demo_R2.fastq.gz
-biopack batch -t 8 demo/reads
-biopack batch -t 8 demo/reads --audit
+biopack pack demo/reads -o project.bp --verify -t 8
+biopack info project.bp --tree
+biopack unpack project.bp -p demo_R1.fastq.gz -o copy.fastq.gz -t 8
+biopack pack demo/reads --split -o library -t 8
+biopack verify library --audit -t 8
 ```
+
+目录默认生成一个归档。需要按样本分别归档时使用 `--split`。
+用 `-p` 选择文件、目录或带引号的通配符。
+
+## 直接读取压缩后的 FASTQ
+
+在 Bash 中安装可选的透明读取功能。当前终端立即生效，
+之后读取 `~/.bashrc` 的新终端会自动加载。
+仅在专用目录中用一对 FASTQ.gz 副本试用。切换前暂停读写。
+
+```bash
+curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
+source ./install.sh --views
+biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
+zcat /data/S001/S001_R1.fastq.gz | head
+seqkit stats /data/S001/*.fastq.gz
+biopack unpack /archive/S001.bp --restore -t 8
+```
+
+默认保留原件用于回滚，不释放原件空间。请保留归档、视图链接和状态目录。
+仅对已配置的 Bash 命令和显式传入的文件路径自动生效。请先验证下游工具。
+[配置、限制及卸载](https://welyt.github.io/biopack/lifecycle.html#views)
+
 
 
 我们的目标是打造**最好的 NGS 数据压缩软件**。
@@ -130,7 +151,7 @@ Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo�
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留已安装的 3.0.0 和 4.x 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v5.0.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0、4.x 和 5.x 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.0.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -160,7 +181,7 @@ biopack batch -t 8 reads -o archives --audit
 
 ## 可选组件与限制
 
-分桶、组合归档、gzip 输出或不确定归档类型时，请使用主程序 biopack unpack。5.0 附件不提供历史版本的原路径访问工具包。
+内置透明读取组件面向 Linux x86-64。视图管理和回滚请使用主程序。
 
 保留匹配参考。恢复后的 gzip/BGZF 容器字节可能不同。此版本不提供系统挂载、S3 或加密。
 
@@ -170,11 +191,11 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 5.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 6.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
 
-## 5.0 离线交接
+## 6.0 离线交接
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable

@@ -173,7 +173,7 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="lifecycle.html">中文</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 5.0.0　/　LOCAL WORKFLOW</div>
+    <div class="kicker">BIOPACK 6.0.0　/　LOCAL WORKFLOW</div>
     <h1>From storage planning to a verified restore</h1>
     <p>Start with a synthetic run, then review your own batch. Download this page to inspect summaries offline.</p>
     <div class="actions"><a class="btn" href="#demo">Run the demo</a><a href="#review">Inspect a report</a><a href="lifecycle-en.html" download>Save offline ↓</a></div>
@@ -187,12 +187,32 @@ biopack server --project Lab=/data/reads -t 8</pre>
     <pre>biopack --help-all
 biopack pack --help
 biopack reference add --help</pre></section>
+    <section id="views">
+    <h2>Archive a project and restore selected paths</h2>
+    <pre>biopack pack project -o project.bp --verify -t 8
+biopack info project.bp --tree
+biopack unpack project.bp -p S001 -o restored -t 8</pre>
+    <p>Directories produce one archive by default. Use --split for separate sample archives. Pass a folder, file or quoted pattern to -p.</p>
+    <h2>Read FASTQ directly from Bash</h2>
+    <p>Optional setup adds one line to ~/.bashrc and works in this Bash immediately. Try a copy of one FASTQ.gz pair in a dedicated directory. Pause readers and writers before switching.</p>
+    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
+source ./install.sh --views
+biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
+zcat /data/S001/S001_R1.fastq.gz | head
+seqkit stats /data/S001/*.fastq.gz
+biopack unpack /archive/S001.bp --restore -t 8</pre>
+    <p>Originals still occupy space by default. Keep the archive, .view link and state directory. Only --remove-source deletes originals after verification. Back up independently first. Restored gzip containers can differ while preserving decompressed content.</p>
+    <p>Automatic access covers supported commands available at setup with explicit file paths. Existing aliases and functions take priority. Test each tool. Use the first line in other Bash sessions or jobs. For absolute executable paths, try the second line before restoring the originals.</p>
+    <pre>source "$HOME/.local/share/biopack/readers.bash"
+biopack activate /archive/S001.bp -- /usr/bin/gzip -dc /data/S001/S001_R1.fastq.gz</pre>
+    <p>To disable Bash readers only, run source ./install.sh --disable-views. Restore active views before uninstalling with source ./install.sh --uninstall from the matching version. Archives, rollback data and cached runtimes remain.</p>
+    </section>
     <section id="production">
     <h2>From one sample to a workspace</h2>
-    <p>Use biopack for the complete workflow. The standalone biounpack reader decodes ordinary single-file and paired archives. Use biopack unpack for buckets, bundles or gzip output. Check downloads with SHA256SUMS.</p>
+    <p>Use biopack to compress, manage and restore data. Use biounpack to recover selected project files independently. Check downloads with SHA256SUMS.</p>
     <p><a href="https://github.com/welyt/biopack/releases/latest">Download Linux executables and checksums</a></p>
     <pre>biopack doctor reads
-biopack wizard
+biopack doctor --wizard
 biopack pack -t 8 --verify reads/demo_R1.fastq.gz reads/demo_R2.fastq.gz -o demo.bp</pre>
     <p>Pack only uses named files. With --verify, BioPack decodes and compares against the originals. Keep originals if verification fails.</p>
     <p><a download href="samples.tsv">Sample sheet</a> · <a download href="archive.sbatch">Slurm</a> · <a download href="main.nf">Nextflow</a> · <a download href="Snakefile">Snakemake</a></p>
@@ -215,7 +235,7 @@ biopack restore --project Lab --sample S001 -o recovered -t 8</pre>
     <div class="kicker">01　/　DEMO</div><h2>No sample required</h2>
     <p><a href="index-en.html#install">Install BioPack first</a> · Linux x86-64</p>
     <p>Choose a new demo directory. BioPack creates 4,096 synthetic pairs in a new private directory, estimates space, archives, audits, creates a kit, restores its archive and compares both mates byte for byte.</p>
-    <pre>biopack demo -t 8 -o demo</pre>
+    <pre>biopack doctor --demo -t 8 -o demo</pre>
     <p>Open demo/index.html for results and demo/estimate.html for projections. Load demo/audit.json below. Files remain available for review. Synthetic data cannot predict production ratios.</p></section>
     <section id="batch"><div class="kicker">02　/　FASTQ + BAM</div>
     <h2>Estimate one library, then archive a batch</h2>
@@ -339,7 +359,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 5.0.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.0.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;
