@@ -5,13 +5,26 @@
 BioPack is an NGS storage optimization and data lifecycle management platform. Compress paired FASTQ files with or without a reference, archive BAM files, and verify recovery on your own Linux server.
 [Workflow guide](https://welyt.github.io/biopack/lifecycle-en.html) · [Local report viewer](https://welyt.github.io/biopack/lifecycle-en.html#review)
 
-After installing 4.18.0, run a synthetic batch and inspect `demo/index.html`.
+After installing 4.19.0, run a synthetic batch and inspect `demo/index.html`.
 
 ```bash
 biopack demo -t 8 -o demo
 ```
 
-[Download the Linux workspace](https://github.com/welyt/biopack/releases/download/v4.18.0/biopack-platform-4.18.0-linux-x86_64.tar.gz) for the private console preview. Follow QUICKSTART.md to connect over SSH or VS Code Remote SSH. Requires Python 3.9+ with SQLite and a trusted Linux account.
+Run `biopack server` for the built-in browser console. On your computer, run
+the printed SSH command, open the displayed address and paste the desired role key.
+The console uses loopback and runs without Python, a database service or VS Code.
+
+[Download the Linux workspace](https://github.com/welyt/biopack/releases/download/v4.19.0/biopack-platform-4.19.0-linux-x86_64.tar.gz) for offline guides and pipeline templates.
+
+```bash
+biopack --help
+biopack --help-all
+biopack pack -t 8 --dry-run demo/reads/demo_R1.fastq.gz demo/reads/demo_R2.fastq.gz
+biopack batch -t 8 demo/reads
+biopack batch -t 8 demo/reads --audit
+```
+
 
 Our goal is to build **the best NGS data compression software**.
 
@@ -119,7 +132,7 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.18 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
+Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.19 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
 
 ## Archive a directory
 
@@ -143,11 +156,11 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 4.18.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 4.19.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
 
-## Offline handoff in 4.18
+## Offline handoff in 4.19
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable

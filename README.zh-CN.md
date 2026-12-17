@@ -5,13 +5,26 @@
 BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 Linux 服务器上进行双端 FASTQ 有参或无参压缩、BAM 批量归档和恢复校验。
 [使用中心](https://welyt.github.io/biopack/lifecycle.html) · [本地审计报告](https://welyt.github.io/biopack/lifecycle.html#review)
 
-安装 4.18.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
+安装 4.19.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
 
 ```bash
 biopack demo -t 8 -o demo
 ```
 
-[下载 Linux 服务器工作区](https://github.com/welyt/biopack/releases/download/v4.18.0/biopack-platform-4.18.0-linux-x86_64.tar.gz)，按包内 README.md 通过 SSH 或 VS Code Remote SSH 连接控制台预览版。需可信独立账号及带 SQLite 的 Python 3.9+。
+运行 `biopack server` 启动内置网页。远程连接时，在个人电脑上执行
+终端打印的 SSH 转发命令，打开提示中的浏览器地址，再粘贴所需角色的密钥。
+只监听回环地址。无需 Python、独立数据库或 VS Code。
+
+[下载 Linux 服务器工作区](https://github.com/welyt/biopack/releases/download/v4.19.0/biopack-platform-4.19.0-linux-x86_64.tar.gz)，获取离线教程和流程模板。
+
+```bash
+biopack --help
+biopack --help-all
+biopack pack -t 8 --dry-run demo/reads/demo_R1.fastq.gz demo/reads/demo_R2.fastq.gz
+biopack batch -t 8 demo/reads
+biopack batch -t 8 demo/reads --audit
+```
+
 
 我们的目标是打造**最好的 NGS 数据压缩软件**。
 
@@ -140,11 +153,11 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 4.18.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 4.19.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
 
-## 4.18 离线交接
+## 4.19 离线交接
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable

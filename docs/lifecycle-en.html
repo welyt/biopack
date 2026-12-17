@@ -173,10 +173,20 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="lifecycle.html">中文</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 4.18.0　/　LOCAL WORKFLOW</div>
+    <div class="kicker">BIOPACK 4.19.0　/　LOCAL WORKFLOW</div>
     <h1>From storage planning to a verified restore</h1>
     <p>Start with a synthetic run, then review your own batch. Download this page to inspect summaries offline.</p>
     <div class="actions"><a class="btn" href="#demo">Run the demo</a><a href="#review">Inspect a report</a><a href="lifecycle-en.html" download>Save offline ↓</a></div>
+    <section id="console"><h2>Manage projects in your browser</h2>
+    <pre>biopack server</pre>
+    <p>Start with synthetic data. Run the printed SSH command on your computer, keep it connected and open the displayed local URL. Read access.txt privately on the server and paste the operator or viewer line.</p>
+    <pre>biopack server --check --project Lab=/data/reads -t 8
+biopack server --project Lab=/data/reads -t 8</pre>
+    <p>Replace the input path with an authorized directory. Plan, archive, audit and restore a copy. Daily, weekly or 30-day audits require the server to run. Failures appear in the project.</p>
+    <p>Use one trusted account. Viewers see all projects and archive names. Never expose the port. No Python or database service is required.</p>
+    <pre>biopack --help-all
+biopack pack --help
+biopack reference add --help</pre></section>
     <section id="demo">
     <div class="kicker">01　/　DEMO</div><h2>No sample required</h2>
     <p><a href="index-en.html#install">Install BioPack first</a> · Linux x86-64</p>
@@ -305,7 +315,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.18.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.19.0</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;

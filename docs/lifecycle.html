@@ -173,10 +173,20 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 4.18.0　/　本地工作流</div>
+    <div class="kicker">BIOPACK 4.19.0　/　本地工作流</div>
     <h1>从容量评估到独立恢复</h1>
     <p>先用合成数据走完一遍，再审计自己的归档。下载本页后，可在断网环境打开报告查看器。</p>
     <div class="actions"><a class="btn" href="#demo">开始演练</a><a href="#review">查看已有报告</a><a href="lifecycle.html" download>下载离线版 ↓</a></div>
+    <section id="console"><h2>在浏览器中管理项目</h2>
+    <pre>biopack server</pre>
+    <p>首次启动使用合成数据。在个人电脑执行打印的 SSH 转发命令，保持连接并打开提示的本地地址。在服务器私有终端读取 access.txt，粘贴 operator 或 viewer 对应的一行。</p>
+    <pre>biopack server --check --project Lab=/data/reads -t 8
+biopack server --project Lab=/data/reads -t 8</pre>
+    <p>输入路径替换为已授权目录。先预演，再归档和审计。审计通过后从目录恢复副本。可选每日、每周或每 30 天审计，需保持服务运行。失败提示在项目内显示。</p>
+    <p>网页在同一可信账号内使用。只读密钥也能看到所有项目及归档名。不要将端口公开。无需 Python 或独立数据库。</p>
+    <pre>biopack --help-all
+biopack pack --help
+biopack reference add --help</pre></section>
     <section id="demo">
     <div class="kicker">01　/　DEMO</div><h2>不需要自己的样本</h2>
     <p><a href="index.html#install">先安装 BioPack</a> · Linux x86-64</p>
@@ -305,7 +315,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.18.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.19.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;
