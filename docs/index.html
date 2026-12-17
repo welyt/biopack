@@ -5,8 +5,8 @@
 <link rel="canonical" href="https://welyt.github.io/biopack/index.html"><meta property="og:url" content="https://welyt.github.io/biopack/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="BioPack"><link rel="alternate" hreflang="x-default" href="https://welyt.github.io/biopack/index-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack/index.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack/index-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="index-en.html">English</a></nav></header>
 <main>
-<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 5.0.0　/　FASTQ + BAM</div>
-<h1>优化 NGS 存储，<br>管好数据全周期。</h1>
+<section class="hero"><div class="pitch"><div class="kicker">BIOPACK 5.0.0　/　设计理念</div>
+<h1>一次压缩，<br>照常使用，<br>随时恢复。</h1>
 <p><strong>NGS 数据存储优化与生命周期管理平台</strong></p>
 <p>在一个工作区查看各项目的归档状态与容量变化。按策略定时归档，按样本检索并校验恢复。 <a href="lifecycle.html#production">使用 5.0 工作流 →</a></p>
 <p class="lead">BioPack 4.17.0 · 14 组双端 FASTQ，无参压缩总用时从 SPRING2 的 82.6 分钟降到 18.8 分钟。每组归档都更小，恢复后逐端校验通过。</p>
@@ -17,6 +17,9 @@
 <div class="duo"><div>2.29×<small>压缩速度</small></div><div>2.48×<small>恢复速度</small></div></div>
 <p>强制有参 · 双方通过的 6/9 组 · 不含参考和索引</p>
 <a href="#data">查看同输入对照 ↓</a></div></section>
+<section id="philosophy"><h2>设计理念</h2>
+<p>样本归档几个月后，分析人员可能还要用原来的脚本重跑一次。我们希望通过透明访问，让脚本沿用熟悉的文件路径，减少迁移时的改动。</p>
+<p>压缩率、速度和资源效率决定归档成本。能否放心迁移，还要看恢复是否简单、结果能否核验。用 BioPack 5.0 迁移时，可以先保留原件，试恢复一个样本并核对内容，再逐步扩大范围。有参归档请一并保存匹配的参考序列。</p></section>
 <div class="journey">
 <div><b>01　迁移前先算账</b><p>本地试压前缀，生成 HTML 容量与成本估算。</p></div>
 <div><b>02　整批迁移有记录</b><p>自动配对，失败重试，复查缺失项。迁移默认保留原件。</p></div>
