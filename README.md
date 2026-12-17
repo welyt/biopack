@@ -1,8 +1,6 @@
 # BioPack · Lossless FASTQ and BAM compression
 
-**Smaller and faster than SPRING2 on all 14 paired FASTQ inputs in Auto mode.**
-Total packing time fell from 82.6 to 18.8 minutes. Both mates passed SHA-256,
-byte and record checks. Run locally on Linux.
+Our goal is to build **the best NGS data compression software**.
 
 [Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
 

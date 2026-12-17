@@ -1,8 +1,6 @@
 # BioPack · FASTQ 与 BAM 无损压缩
 
-**14 组双端 FASTQ，无参 Auto 每组都比 SPRING2 压得更小、更快。**
-总压缩时间从 82.6 分钟降至 18.8 分钟。两端逐一核对 SHA-256、
-字节数和记录数。全部在自己的 Linux 服务器上完成。
+我们的目标是打造**最好的 NGS 数据压缩软件**。
 
 [一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
 
