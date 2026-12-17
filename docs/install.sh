@@ -29,7 +29,7 @@ install_biopack() (
     trap 'rm -rf -- "$tmp"' EXIT
     mkdir -p "$tmp/app/bin"
     file="$tmp/app/bin/biopack"
-    url="https://github.com/welyt/biopack-releases/releases/download/v$version/biopack"
+    url="https://github.com/welyt/biopack/releases/download/v$version/biopack"
     if (( $# )); then
         cp -- "$1" "$file"
     elif command -v curl >/dev/null; then

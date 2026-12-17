@@ -1,9 +1,9 @@
 # BioPack · Lossless FASTQ compression and BAM archiving for Linux
 
-[Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
+[Install](#install) · [Estimate savings](https://welyt.github.io/biopack/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack/index-en.html#commercial) · [简体中文](README.zh-CN.md)
 
 BioPack is an NGS storage optimization and data lifecycle management platform. Compress paired FASTQ files with or without a reference, archive BAM files, and verify recovery on your own Linux server.
-[Workflow guide](https://welyt.github.io/biopack-releases/lifecycle-en.html) · [Local report viewer](https://welyt.github.io/biopack-releases/lifecycle-en.html#review)
+[Workflow guide](https://welyt.github.io/biopack/lifecycle-en.html) · [Local report viewer](https://welyt.github.io/biopack/lifecycle-en.html#review)
 
 After installing 4.18.0, run a synthetic batch and inspect `demo/index.html`.
 
@@ -11,7 +11,7 @@ After installing 4.18.0, run a synthetic batch and inspect `demo/index.html`.
 biopack demo -t 8 -o demo
 ```
 
-[Download the Linux workspace](https://github.com/welyt/biopack-releases/releases/download/v4.18.0/biopack-platform-4.18.0-linux-x86_64.tar.gz) for the private console preview. Follow QUICKSTART.md to connect over SSH or VS Code Remote SSH. Requires Python 3.9+ with SQLite and a trusted Linux account.
+[Download the Linux workspace](https://github.com/welyt/biopack/releases/download/v4.18.0/biopack-platform-4.18.0-linux-x86_64.tar.gz) for the private console preview. Follow QUICKSTART.md to connect over SSH or VS Code Remote SSH. Requires Python 3.9+ with SQLite and a trusted Linux account.
 
 Our goal is to build **the best NGS data compression software**.
 
@@ -33,7 +33,7 @@ excluding references and indexes. BioPack passed all 14 reference-free and nine
 reference-supplied cases. Qzip exited on three reference inputs and missed one
 reference-free digest. DSRC and Zstd were faster. Single project runs with uncontrolled caches.
 
-[Full results and conditions](https://welyt.github.io/biopack-releases/index-en.html#data) · [Aggregate CSV](docs/fastq-4.17.csv) · [Discuss deployment](https://welyt.github.io/biopack-releases/index-en.html#commercial)
+[Full results and conditions](https://welyt.github.io/biopack/index-en.html#data) · [Aggregate CSV](docs/fastq-4.17.csv) · [Discuss deployment](https://welyt.github.io/biopack/index-en.html#commercial)
 
 **Plan, migrate and verify the handoff.** Use `estimate` to model cost, `batch`
 to pair and retry, `migrate` to keep originals and produce a manifest, and
@@ -93,17 +93,17 @@ BioPack 3.0 project measurements on one WGS library. Both FASTQ ratios use the s
 
 **Recovery was verified.** Both restored FASTQ mates matched the original SHA-256, byte count and record count after decompression. The decoded BAM matched byte for byte. Rebuilt gzip and BGZF containers may differ.
 
-Start with one representative pair of files. [Check the results](https://welyt.github.io/biopack-releases/wgs-en.html) or [download the Linux package](https://github.com/welyt/biopack-releases/releases/latest).
+Start with one representative pair of files. [Check the results](https://welyt.github.io/biopack/wgs-en.html) or [download the Linux package](https://github.com/welyt/biopack/releases/latest).
 
 ## Install
 
 Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 
 ```bash
-bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
+bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.17.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v4.17.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -145,7 +145,7 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 BioPack 4.18.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
-[Report an issue](https://github.com/welyt/biopack-releases/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
+[Report an issue](https://github.com/welyt/biopack/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
 
 ## Offline handoff in 4.18
 

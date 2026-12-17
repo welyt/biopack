@@ -1,9 +1,9 @@
 # BioPack · Linux 上的 FASTQ 无损压缩与 BAM 归档
 
-[一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
+[一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack/#estimate) · [申请商业报价](https://welyt.github.io/biopack/#commercial) · [English](README.md)
 
 BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 Linux 服务器上进行双端 FASTQ 有参或无参压缩、BAM 批量归档和恢复校验。
-[使用中心](https://welyt.github.io/biopack-releases/lifecycle.html) · [本地审计报告](https://welyt.github.io/biopack-releases/lifecycle.html#review)
+[使用中心](https://welyt.github.io/biopack/lifecycle.html) · [本地审计报告](https://welyt.github.io/biopack/lifecycle.html#review)
 
 安装 4.18.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
 
@@ -11,7 +11,7 @@ BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 
 biopack demo -t 8 -o demo
 ```
 
-[下载 Linux 服务器工作区](https://github.com/welyt/biopack-releases/releases/download/v4.18.0/biopack-platform-4.18.0-linux-x86_64.tar.gz)，按包内 README.md 通过 SSH 或 VS Code Remote SSH 连接控制台预览版。需可信独立账号及带 SQLite 的 Python 3.9+。
+[下载 Linux 服务器工作区](https://github.com/welyt/biopack/releases/download/v4.18.0/biopack-platform-4.18.0-linux-x86_64.tar.gz)，按包内 README.md 通过 SSH 或 VS Code Remote SSH 连接控制台预览版。需可信独立账号及带 SQLite 的 Python 3.9+。
 
 我们的目标是打造**最好的 NGS 数据压缩软件**。
 
@@ -32,7 +32,7 @@ biopack demo -t 8 -o demo
 BioPack 无参 14 组、有参 9 组均通过。Qzip 三组有参压缩退出，一组
 无参恢复摘要不符。DSRC 和 Zstd 更快。单轮项目测试，缓存未控制。
 
-[全部模式与条件](https://welyt.github.io/biopack-releases/#data) · [下载汇总 CSV](docs/fastq-4.17.csv) · [咨询批量迁移与验收](https://welyt.github.io/biopack-releases/#commercial)
+[全部模式与条件](https://welyt.github.io/biopack/#data) · [下载汇总 CSV](docs/fastq-4.17.csv) · [咨询批量迁移与验收](https://welyt.github.io/biopack/#commercial)
 
 **先试压，再迁移，交接时独立复核。** 用 `estimate` 估算占用和成本，
 `batch` 批量配对并重试，`migrate` 保留原件并生成清单，`recovery`
@@ -90,17 +90,17 @@ Auto 可能需要数十 GiB 内存及临时空间。请保留完整的 `biopack`
 
 **完整恢复已核验。** 双端 FASTQ 解压后的 SHA-256、字节数、记录数逐端一致，BAM 解压后的内容逐字节一致。重建的 gzip 或 BGZF 容器字节可能变化。
 
-建议先用一组有代表性的双端文件验证。[查看实测说明](https://welyt.github.io/biopack-releases/wgs.html) · [下载 Linux 版](https://github.com/welyt/biopack-releases/releases/latest)
+建议先用一组有代表性的双端文件验证。[查看实测说明](https://welyt.github.io/biopack/wgs.html) · [下载 Linux 版](https://github.com/welyt/biopack/releases/latest)
 
 ## 一键安装
 
 Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo。
 
 ```bash
-bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack-releases/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
+bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack-releases/releases/tag/v4.17.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v4.17.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -142,7 +142,7 @@ biopack batch -t 8 reads -o archives --audit
 
 已发布的 4.18.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
-[反馈问题](https://github.com/welyt/biopack-releases/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
+[反馈问题](https://github.com/welyt/biopack/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
 
 ## 4.18 离线交接
 
