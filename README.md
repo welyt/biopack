@@ -5,7 +5,7 @@
 BioPack is an NGS storage optimization and data lifecycle management platform. Compress paired FASTQ files with or without a reference, archive BAM files, and verify recovery on your own Linux server.
 [Workflow guide](https://welyt.github.io/biopack/lifecycle-en.html) · [Local report viewer](https://welyt.github.io/biopack/lifecycle-en.html#review)
 
-After installing 4.19.0, run a synthetic batch and inspect `demo/index.html`.
+After installing 5.0.0, run a synthetic batch and inspect `demo/index.html`.
 
 ```bash
 biopack demo -t 8 -o demo
@@ -15,9 +15,15 @@ Run `biopack server` for the built-in browser console. On your computer, run
 the printed SSH command, open the displayed address and paste the desired role key.
 The console uses loopback and runs without Python, a database service or VS Code.
 
-[Download the Linux workspace](https://github.com/welyt/biopack/releases/download/v4.19.0/biopack-platform-4.19.0-linux-x86_64.tar.gz) for offline guides and pipeline templates.
+[Download 5.0](https://github.com/welyt/biopack/releases/tag/v5.0.0).
+Choose `biopack` for the full CLI, recovery and browser console.
+Choose `biounpack` for standalone decoding of ordinary single-file and paired archives.
+Use `SHA256SUMS` to check either executable.
+[Download the guide, sample sheet and pipeline templates](https://welyt.github.io/biopack/lifecycle-en.html#production).
 
 ```bash
+biopack doctor demo/reads
+biopack wizard
 biopack --help
 biopack --help-all
 biopack pack -t 8 --dry-run demo/reads/demo_R1.fastq.gz demo/reads/demo_R2.fastq.gz
@@ -116,7 +122,7 @@ Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and retains managed 3.0.0 and 4.0.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v4.17.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0 and 4.x readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v5.0.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -132,7 +138,7 @@ biopack recovery -t 8 sample.bp -o reader-kit
 biopack unpack -t 8 --raw -o restored sample.bp
 ```
 
-Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 4.19 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
+Estimates use a prefix. Add --reference genome.fa to compare both strategies. With --timing-from prior.json, a matching 5.0 pack --json run supplies the encoding rate. Use a comparable library and machine. Migration leaves both originals in place and writes a manifest after verification. Keep originals until an independent restore succeeds. Store the archive, recovery kit and trusted digest separately.
 
 ## Archive a directory
 
@@ -146,7 +152,7 @@ Use separate directories with R1/R2 or R1_001/R2_001 FASTQ pairs and BAM files. 
 
 ## Optional tools and limits
 
-The static CLI includes bucket packing and template training. Both tarballs include the standalone biounpack reader for logical bytes from ordinary single-file and paired archives. Use the full CLI for bundles, bucket archives and gzip output. Download the tools bundle for in-place migration. In-place migration requires a dedicated pair directory and compatible dynamic readers launched with biopack-job. A brief path interruption is possible. Rehearse rollback first.
+Use biopack unpack for bucket archives, bundles, gzip output or when unsure. The optional original-path access tools shown in the historical comparison are outside the 5.0 distribution.
 
 Keep matching references. Restored gzip/BGZF container bytes may differ. This distribution excludes system mounts, S3 and encryption.
 
@@ -156,11 +162,11 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 4.19.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 5.0.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
 
-## Offline handoff in 4.19
+## Offline handoff in 5.0
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable
@@ -176,3 +182,5 @@ supply the separate file with --archive when checking.
 For storage planning, use estimate --months 36 --migration-cost 100.
 For batch tracking, add --summary run.json outside both directory trees.
 Use list reads.bp --redundancy 250000 --json to model sequence reuse.
+
+[Third-party licenses and notices](https://welyt.github.io/biopack/THIRD-PARTY.txt)

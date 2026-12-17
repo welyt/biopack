@@ -1,0 +1,21 @@
+from pathlib import Path
+
+r1, r2 = config['r1'], config['r2']
+if Path(r1).samefile(r2):
+    raise ValueError("Supply two distinct mates")
+
+rule archive:
+    input:
+        r1=r1, r2=r2
+    output:
+        archive="verified/pair.bp",
+        report="verified/pack.json",
+        digest="verified/verified.sha256"
+    threads: 8
+    shell:
+        """
+        biopack pack -t {threads} --report {output.report:q} -o {output.archive:q} -- {input.r1:q} {input.r2:q}
+        biopack verify -t {threads} --against {input.r1:q} --against {input.r2:q} {output.archive:q}
+        cd verified
+        sha256sum pair.bp > verified.sha256
+        """

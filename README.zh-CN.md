@@ -5,7 +5,7 @@
 BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 Linux 服务器上进行双端 FASTQ 有参或无参压缩、BAM 批量归档和恢复校验。
 [使用中心](https://welyt.github.io/biopack/lifecycle.html) · [本地审计报告](https://welyt.github.io/biopack/lifecycle.html#review)
 
-安装 4.19.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
+安装 5.0.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
 
 ```bash
 biopack demo -t 8 -o demo
@@ -15,9 +15,16 @@ biopack demo -t 8 -o demo
 终端打印的 SSH 转发命令，打开提示中的浏览器地址，再粘贴所需角色的密钥。
 只监听回环地址。无需 Python、独立数据库或 VS Code。
 
-[下载 Linux 服务器工作区](https://github.com/welyt/biopack/releases/download/v4.19.0/biopack-platform-4.19.0-linux-x86_64.tar.gz)，获取离线教程和流程模板。
+[5.0 下载页](https://github.com/welyt/biopack/releases/tag/v5.0.0) 仅提供三个附件。
+日常使用下载 `biopack`，内含管理网页和完整恢复功能。
+`biounpack` 用于普通单文件和双端归档的独立解码。
+`SHA256SUMS` 用于核对程序。
+[使用指南、样本表和流程模板](https://welyt.github.io/biopack/lifecycle.html#production)
+可独立下载。
 
 ```bash
+biopack doctor demo/reads
+biopack wizard
 biopack --help
 biopack --help-all
 biopack pack -t 8 --dry-run demo/reads/demo_R1.fastq.gz demo/reads/demo_R2.fastq.gz
@@ -113,7 +120,7 @@ Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo�
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留已安装的 3.0.0 和 4.0.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v4.17.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0 和 4.x 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v5.0.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -143,7 +150,7 @@ biopack batch -t 8 reads -o archives --audit
 
 ## 可选组件与限制
 
-静态主程序已内置分桶和模板训练。两个压缩包均附带独立恢复程序 biounpack，可恢复普通单文件和双端归档的逻辑内容。分桶归档、组合归档和 gzip 输出请使用主程序。原地迁移需要完整工具包。原地迁移只适用于专用双端目录和经验证的动态链接读取程序，需通过 biopack-job 运行，可能短暂中断访问。先演练回滚。
+分桶、组合归档、gzip 输出或不确定归档类型时，请使用主程序 biopack unpack。5.0 附件不提供历史版本的原路径访问工具包。
 
 保留匹配参考。恢复后的 gzip/BGZF 容器字节可能不同。此版本不提供系统挂载、S3 或加密。
 
@@ -153,11 +160,11 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 4.19.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 5.0.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
 
-## 4.19 离线交接
+## 5.0 离线交接
 
 ```bash
 biopack recovery -t 8 reads.bp --include-archive -o portable
@@ -172,3 +179,5 @@ biopack recovery-check -t 8 portable --trusted-sha256 DIGEST --verify
 成本估算可用 estimate --months 36 --migration-cost 100。
 批量任务可加 --summary run.json，清单需位于输入和输出目录之外。
 跨块序列复用可用 list reads.bp --redundancy 250000 --json 试算。
+
+[第三方许可及声明](https://welyt.github.io/biopack/THIRD-PARTY.txt)

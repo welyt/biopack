@@ -173,7 +173,7 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 4.19.0　/　本地工作流</div>
+    <div class="kicker">BIOPACK 5.0.0　/　本地工作流</div>
     <h1>从容量评估到独立恢复</h1>
     <p>先用合成数据走完一遍，再审计自己的归档。下载本页后，可在断网环境打开报告查看器。</p>
     <div class="actions"><a class="btn" href="#demo">开始演练</a><a href="#review">查看已有报告</a><a href="lifecycle.html" download>下载离线版 ↓</a></div>
@@ -187,6 +187,30 @@ biopack server --project Lab=/data/reads -t 8</pre>
     <pre>biopack --help-all
 biopack pack --help
 biopack reference add --help</pre></section>
+    <section id="production">
+    <h2>从单个样本到跨项目管理</h2>
+    <p>使用 biopack 完成压缩、管理和恢复。biounpack 可单独解码普通单文件和双端归档。分桶、组合归档或 gzip 输出请用 biopack unpack。下载程序后用 SHA256SUMS 核对。</p>
+    <p><a href="https://github.com/welyt/biopack/releases/latest">下载 Linux 程序及校验清单</a></p>
+    <pre>biopack doctor reads
+biopack wizard
+biopack pack -t 8 --verify reads/demo_R1.fastq.gz reads/demo_R2.fastq.gz -o demo.bp</pre>
+    <p>pack 只使用明确列出的文件。--verify 完整解码并与原件核对，失败时请保留原件。</p>
+    <p><a download href="samples.tsv">下载样本表</a> · <a download href="archive.sbatch">Slurm</a> · <a download href="main.nf">Nextflow</a> · <a download href="Snakefile">Snakemake</a></p>
+    <p>在演练目录内保存 samples.tsv。制表符分隔，路径相对样本表。每行使用唯一的 sample 名、R1、R2 和可留空或填 - 的 reference 列。模板需另备对应流程引擎。</p>
+    <pre>biopack batch --samples samples.tsv -t 8 -o library --dry-run
+biopack batch --samples samples.tsv -t 8 -o library
+biopack search S001 --archives library
+biopack restore --sample S001 --archives library -o restored-S001 -t 8
+biopack batch reads --include '*.fastq.gz' --exclude 'temporary/*' --older-than 90d --min-size 1GB --dry-run</pre>
+    <p>按整对输入的总大小筛选，两端都需达到未修改天数。筛选审计只核对所选项。</p>
+    <h2>控制台与任务队列</h2>
+    <p>按服务器提示在另一个终端设置 BIOPACK_WORKSPACE，或在每条命令中指定 --workspace。检索同名样本后，用 --project 限定项目。重试仅适用于失败或中断的手动任务，取消只适用于排队任务。</p>
+    <pre>biopack jobs --running
+biopack jobs --failed
+biopack search S001
+biopack restore --project Lab --sample S001 -o recovered -t 8</pre>
+    <p>将示例编号替换为实际任务号。使用 biopack retry 12 重试，biopack cancel 13 取消。管理首页按最近成功的完整项目快照估算差额。策略中心可启用定时归档，默认关闭。保持服务运行。自动归档会校验并保留原件，定期审计仍检查整个项目。</p>
+    </section>
     <section id="demo">
     <div class="kicker">01　/　DEMO</div><h2>不需要自己的样本</h2>
     <p><a href="index.html#install">先安装 BioPack</a> · Linux x86-64</p>
@@ -315,7 +339,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 4.19.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 5.0.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;
