@@ -1,8 +1,8 @@
-# BioPack · NGS Storage Optimization and Data Lifecycle Management Platform
+# BioPack · Lossless FASTQ compression and BAM archiving for Linux
 
 [Install](#install) · [Estimate savings](https://welyt.github.io/biopack-releases/index-en.html#estimate) · [Request a commercial quote](https://welyt.github.io/biopack-releases/index-en.html#commercial) · [简体中文](README.zh-CN.md)
 
-Estimate storage, archive batches and verify recovery on your own infrastructure.
+BioPack is an NGS storage optimization and data lifecycle management platform. Compress paired FASTQ files with or without a reference, archive BAM files, and verify recovery on your own Linux server.
 [Workflow guide](https://welyt.github.io/biopack-releases/lifecycle-en.html) · [Local report viewer](https://welyt.github.io/biopack-releases/lifecycle-en.html#review)
 
 After installing 4.18.0, run a synthetic batch and inspect `demo/index.html`.

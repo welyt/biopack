@@ -1,8 +1,8 @@
-# BioPack · NGS 数据存储优化与生命周期管理平台
+# BioPack · Linux 上的 FASTQ 无损压缩与 BAM 归档
 
 [一键安装](#一键安装) · [估算存储收益](https://welyt.github.io/biopack-releases/#estimate) · [申请商业报价](https://welyt.github.io/biopack-releases/#commercial) · [English](README.md)
 
-从容量估算、批量归档到交接恢复，在自己的服务器上完成。
+BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 Linux 服务器上进行双端 FASTQ 有参或无参压缩、BAM 批量归档和恢复校验。
 [使用中心](https://welyt.github.io/biopack-releases/lifecycle.html) · [本地审计报告](https://welyt.github.io/biopack-releases/lifecycle.html#review)
 
 安装 4.18.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
