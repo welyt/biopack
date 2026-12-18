@@ -7,8 +7,8 @@ install_biopack() (
     views=no
     if [[ ${1:-} == --views ]]; then views=yes; shift; fi
     (( $# <= 1 )) || fail 'Usage: source install.sh [--views] [local-binary]'
-    version=6.1.0
-    digest=3e3560c3485f9f56944751b54fc2baf5c86eccd1e3b77adcfa237108331585c2
+    version=6.2.0
+    digest=849f63998d28f86038deabc49028449c2a4346c8e95f07fc4fb0d2e8623e1aa7
     if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
@@ -125,7 +125,7 @@ function __biopack_read_fastq {
     for arg in "$@"; do
         path=$arg
         if [[ $arg == --*=* ]]; then path=${arg#*=}; fi
-        if [[ ( $path == *.fq.gz || $path == *.fastq.gz ) && -L $path ]]; then
+        if [[ -L $path && ( $path == *.fq.gz || $path == *.fastq.gz || ! -e $path ) ]]; then
             "$HOME/.local/bin/biopack" activate --auto -- "$tool" "$@"
             return $?
         fi
@@ -145,7 +145,7 @@ READERS
             fi
         done
     fi
-    for tool in zcat gzip gunzip cat seqkit seqtk samtools fastqc fastp bwa minimap2 cutadapt "${extra[@]}"; do
+    for tool in zcat gzip gunzip cat seqkit seqtk samtools tabix bcftools fastqc fastp bwa minimap2 cutadapt "${extra[@]}"; do
         printf 'if type -P %s >/dev/null && ! declare -F %s >/dev/null && ! alias %s >/dev/null 2>&1; then function %s { __biopack_read_fastq "$@"; }; __biopack_bound_readers+=(%s); fi\n' "$tool" "$tool" "$tool" "$tool" "$tool" >> "$temp"
     done
     bash -n "$temp"
@@ -164,7 +164,7 @@ if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
     elif [[ ${1:-} == --disable-views || ${1:-} == --uninstall ]]; then
         biopack_unload_readers() {
             local tool
-            for tool in zcat gzip gunzip cat seqkit seqtk samtools fastqc fastp bwa minimap2 cutadapt "${__biopack_bound_readers[@]}"; do
+            for tool in zcat gzip gunzip cat seqkit seqtk samtools tabix bcftools fastqc fastp bwa minimap2 cutadapt "${__biopack_bound_readers[@]}"; do
                 if [[ $(declare -f "$tool") == *'__biopack_read_fastq "$@"'* ]]; then unset -f "$tool"; fi
             done
             unset __biopack_bound_readers

@@ -173,7 +173,7 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>
     <article class="life">
-    <div class="kicker">BIOPACK 6.1.0　/　本地工作流</div>
+    <div class="kicker">BIOPACK 6.2.0　/　本地工作流</div>
     <h1>从容量评估到独立恢复</h1>
     <p>先用合成数据走完一遍，再审计自己的归档。下载本页后，可在断网环境打开报告查看器。</p>
     <div class="actions"><a class="btn" href="#demo">开始演练</a><a href="#review">查看已有报告</a><a href="lifecycle.html" download>下载离线版 ↓</a></div>
@@ -386,7 +386,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.1.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack 6.2.0</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;

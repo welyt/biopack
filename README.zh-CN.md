@@ -11,16 +11,37 @@ BioPack 是 NGS 数据存储优化与生命周期管理平台。可在自己的 
 
 样本归档几个月后，分析人员可能还要用原来的脚本重跑一次。我们希望通过透明访问，让脚本沿用熟悉的文件路径，减少迁移时的改动。
 
-压缩率、速度和资源效率决定归档成本。能否放心迁移，还要看恢复是否简单、结果能否核验。用 BioPack 6.1 迁移时，可以先保留原件，试恢复一个样本并核对内容，再逐步扩大范围。有参归档请一并保存匹配的参考序列。
+压缩率、速度和资源效率决定归档成本。能否放心迁移，还要看恢复是否简单、结果能否核验。用 BioPack 6.2 迁移时，可以先保留原件，试恢复一个样本并核对内容，再逐步扩大范围。有参归档请一并保存匹配的参考序列。
 
 **6.1 实测**　对比 6.0.0，打包至视图可读提速 **2.16×**，
 依次读取双端提速 **1.77×**。归档等大，读取峰值内存从 0.77 增至 3.10 GiB。
 五组无参 FASTQ 各 800 万对，交替测试两轮，以合计时间计算。
 [测试方法与适用范围](https://welyt.github.io/biopack/lifecycle.html#view-measurements)
 
+## 6.2 新功能
+
+混合项目可以先预览，再按路径恢复单个样本。请用新路径试用，
+切换视图前暂停读写，并保留原件。目录中的 BAM 和索引按原字节恢复。
+FASTQ.gz 默认核对解压内容。需要原始 gzip 字节时，目录打包加 `--fast`。
+
+本地参考库中的 `human` 对应 T2T-CHM13v2.0（UCSC hs1）。
+程序下载不含参考和索引。普通混合目录满足条件时会尝试本地 human，
+可用 `--self-contained` 保证独立恢复。请用 `info` 查看
+`restore_reference.required`，需要时保留内容精确匹配的参考。
+
+默认启用有参和内嵌模板的字段压缩优化，复用匹配的参考索引。
+双端 FASTQ 可以再试压一次，减少 RNA 等文库误选有参的情况。
+这可能增加打包时间，收益随文库而异。
+
+```bash
+biopack pack project/ --view-dir preview/ --self-contained -o project.bp -t 8
+biopack info project.bp --json
+biopack unpack project.bp -p S001 -o restored/ -t 8
+```
+
 ## 快速上手
 
-安装 6.1.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
+安装 6.2.0 后，运行合成演练，打开 `demo/index.html` 查看归档和恢复结果。
 
 ```bash
 biopack doctor --demo -t 8 -o demo
@@ -30,7 +51,7 @@ biopack doctor --demo -t 8 -o demo
 终端打印的 SSH 转发命令，打开提示中的浏览器地址，再粘贴所需角色的密钥。
 只监听回环地址。无需 Python、独立数据库或 VS Code。
 
-[6.1 下载页](https://github.com/welyt/biopack/releases/tag/v6.1.0) 仅提供三个附件。
+[6.2 下载页](https://github.com/welyt/biopack/releases/tag/v6.2.0) 仅提供三个附件。
 日常使用下载 `biopack`，内含管理网页和完整恢复功能。
 `biounpack` 用于独立解码和项目按路径恢复。
 `SHA256SUMS` 用于核对程序。
@@ -162,7 +183,7 @@ Linux x86-64 静态单文件版，无需系统 glibc、Python、Conda 或 sudo�
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-安装器校验 SHA-256，保留已安装的 3.0.0、4.x、5.x 和 6.0 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.1.0) 下载，核验后执行。
+安装器校验 SHA-256，保留已安装的 3.0.0、4.x、5.x 和旧版 6.x 读取程序。离线环境可从 [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.2.0) 下载，核验后执行。
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -202,7 +223,7 @@ biopack batch -t 8 reads -o archives --audit
 
 **计划批量部署？** 如需另签付费商业授权或服务协议，请[邮件询价](mailto:weliuyuting@qq.com?subject=BioPack%20商业授权申请)。向 weliuyuting@qq.com 说明文件格式、部署环境和迁移验收要求即可，无需发送样本。
 
-已发布的 6.1.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
+已发布的 6.2.0 仍适用 [Apache 2.0](LICENSE)，按该许可商用无需另付授权费。
 
 [反馈问题](https://github.com/welyt/biopack/issues)时请提供版本、系统和脱敏的复现步骤。请勿发送测序数据、密钥或敏感路径。
 

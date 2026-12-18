@@ -11,7 +11,7 @@ BioPack is an NGS storage optimization and data lifecycle management platform. C
 
 Months after archiving a sample, a team may need to rerun the same analysis. Our goal is transparent access through familiar file paths, so moving data into storage requires fewer changes to existing scripts.
 
-Compression, speed and resource use determine storage costs. Trust comes from being able to restore and check the data yourself. With BioPack 6.0, keep the originals, restore one sample and verify its contents before migrating more projects. For reference-based archives, keep the matching reference too.
+Compression, speed and resource use determine storage costs. Trust comes from being able to restore and check the data yourself. With BioPack 6.2, keep the originals, restore one sample and verify its contents before migrating more projects. For reference-based archives, keep the matching reference too.
 
 **Measured in 6.1**　Packing and publishing views was **2.16×** as fast as
 6.0.0. Sequential gzip reads of both mates were **1.77×** as fast. Archive
@@ -19,9 +19,23 @@ sizes matched. Peak read RSS rose from 0.77 to 3.10 GiB. Totals cover five
 reference-free FASTQ inputs of eight million pairs each, two alternating rounds.
 [Methods and limits](https://welyt.github.io/biopack/lifecycle-en.html#view-measurements)
 
+## New in 6.2
+
+Preview a mixed project and recover a sample by path. Use fresh paths, pause access before switching views and keep originals. Directory packing preserves BAM and index bytes. FASTQ.gz verification normally covers decompressed content. Use directory mode with `--fast` to preserve original gzip bytes.
+
+The local library name `human` refers to T2T-CHM13v2.0 (UCSC hs1). Downloads exclude references and indexes. Eligible mixed directories can try a local human reference automatically. Use `--self-contained` for independent recovery. Check `restore_reference.required` with `info` and retain the exact reference if required.
+
+Field compression for external references and embedded templates is enabled by default. Compatible reference indexes can be reused. A second paired FASTQ trial can avoid selecting a larger reference archive for libraries such as RNA. Packing may take longer and savings vary.
+
+```bash
+biopack pack project/ --view-dir preview/ --self-contained -o project.bp -t 8
+biopack info project.bp --json
+biopack unpack project.bp -p S001 -o restored/ -t 8
+```
+
 ## Quick start
 
-After installing 6.1.0, run a synthetic batch and inspect `demo/index.html`.
+After installing 6.2.0, run a synthetic batch and inspect `demo/index.html`.
 
 ```bash
 biopack doctor --demo -t 8 -o demo
@@ -31,7 +45,7 @@ Run `biopack server` for the built-in browser console. On your computer, run
 the printed SSH command, open the displayed address and paste the desired role key.
 The console uses loopback and runs without Python, a database service or VS Code.
 
-[Download 6.1](https://github.com/welyt/biopack/releases/tag/v6.1.0).
+[Download 6.2](https://github.com/welyt/biopack/releases/tag/v6.2.0).
 Choose `biopack` for the full CLI, recovery and browser console.
 Choose `biounpack` for standalone decoding and selective project recovery.
 Use `SHA256SUMS` to check either executable.
@@ -167,7 +181,7 @@ Static Linux x86-64 executable. No system glibc, Python, Conda or sudo required.
 bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' && export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The installer checks SHA-256 and retains managed 3.0.0, 4.x, 5.x and 6.0 readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.1.0) and run the following.
+The installer checks SHA-256 and retains managed 3.0.0, 4.x, 5.x and prior 6.x readers. For offline use, get [biopack + SHA256SUMS](https://github.com/welyt/biopack/releases/tag/v6.2.0) and run the following.
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS && chmod +x biopack && ./biopack --version
 ```
@@ -207,7 +221,7 @@ Keep matching references. Restored gzip/BGZF container bytes may differ. This di
 
 **Planning a rollout?** [Request a quote](mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20license%20request) at weliuyuting@qq.com for a separate commercial agreement. Tell us which formats you store, where BioPack would run and what you need to verify before migration. No sample files needed.
 
-BioPack 6.1.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
+BioPack 6.2.0 remains available under [Apache 2.0](LICENSE), including commercial use without a license fee.
 
 [Report an issue](https://github.com/welyt/biopack/issues) with your version, OS and sanitized steps. Never share sequencing data, credentials or identifying paths.
 
