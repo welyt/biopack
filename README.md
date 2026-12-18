@@ -7,7 +7,7 @@ BioPack is an NGS storage optimization and data lifecycle management platform. C
 
 ## Design philosophy
 
-**Compress once. Work as usual. Restore anytime.**
+**Compress more. Work as usual. Restore anytime.**
 
 Months after archiving a sample, a team may need to rerun the same analysis. Our goal is transparent access through familiar file paths, so moving data into storage requires fewer changes to existing scripts.
 
