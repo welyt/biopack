@@ -7,23 +7,22 @@
 <main><div class="wgs-intro"><div class="kicker">BIOPACK / WGS</div><h1>WGS archiving and recovery test</h1>
             <p>One human WGS sample with 8 million read pairs compressed using gzip -1. We aligned the same reads to produce the BAM. Savings use the actual input file sizes in each row.</p></div><div class="questions">
         <section id="storage"><div class="storage-grid"><div>
-        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">HUMAN WGS　 /　 8 MILLION PAIRS</div>
+        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">STORAGE　·　WGS</div>
         <h2>How much smaller can gzipped FASTQ get?</h2>
-        <p class="savings"><strong>65%</strong> saved without a reference <strong>83%</strong> saved with a reference</p>
-        <p class="scope">One WGS sample, gzip -1. Excludes reference and index storage.</p>
         </div>
         <img class="chart" width="640" height="368" src="wgs-en.svg" alt="FASTQ.gz savings of 65% without a reference and 83% with one"></div><div class="sizes"><table>
         <thead><tr><th>Space saved</th><th>No reference</th><th>With reference</th></tr></thead>
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
-        <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><p>One sample, 8 CPUs, L1 and 32 MiB blocks. BAM alone used size-first mode. Savings use the input size in each row. For joint packing, explicitly pass all three matching files. These results do not apply to ordinary directory packing.</p>
+        <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><p>One sample, 8 CPUs, L1 and 32 MiB blocks. BAM alone used size-first mode. Savings use the input size in each row and exclude reference and index storage. For joint packing, explicitly pass all three matching files. These results do not apply to ordinary directory packing.</p>
         <pre>biopack pack --bundle wgs.bam wgs_R1.fastq.gz wgs_R2.fastq.gz -l 1 -b 32 -t 8 -o study.bp</pre>
         <a href="benchmarks.csv" download>Download measured sizes ↓</a></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
-        <p><strong>Supported tools can use the same commands and paths.</strong> After enabling Bash readers for this WGS pair, we read both FASTQ files with the original zcat command without manual extraction.</p><pre>zcat raw/R1.fastq.gz | sha256sum</pre>
-        <p>Speed varies by tool. For unsupported tools, restore FASTQ.gz or BAM first, then run your usual pipeline.</p>
-        <a href="lifecycle-en.html#views">Set up Bash readers →</a></section>
+        <p><strong>BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. Alignment records matched exactly in a WGS subset test.</p>
+        <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>We tested access with the first 20,000 read pairs and a segment from the start of the human reference. Alignment records matched byte for byte. Only the BWA executable path in the SAM @PG header differed.</p>
+        <p>For unsupported tools or joint archives, restore the files first.</p>
+        <a href="lifecycle-en.html#bwa">Try BWA on archived reads →</a></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
-        <p><strong>This sample passed lossless recovery checks.</strong> Both FASTQ mates matched the original text byte for byte, including names, sequences, quality scores and order. Decompressed BAM bytes matched too. Compressed file checksums may change.</p>
+        <p><strong>Restored content matched byte for byte.</strong> We compared both FASTQ mates and the BAM after decompression. Keep the originals if delivery requires identical compressed file checksums.</p>
         <p><strong>Test recovery periodically.</strong> Keep a separate backup and the matching reader. Reference-based archives also need the exact reference.</p>
-        <a href="recovery-en.html">Verify your sample →</a></section></div>
+        <a href="lifecycle-en.html#handoff">Review the handoff checklist →</a></section></div>
             <details><summary>Recovery checks</summary><p>We checked SHA-256, byte counts and record counts per FASTQ mate and all decompressed BAM bytes. We also restored the reference-free FASTQ pair with standalone biounpack on the same node. Back up the matching reader and any required reference and test recovery periodically. Retain originals if compressed checksums matter.</p></details></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer></body></html>

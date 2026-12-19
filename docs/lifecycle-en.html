@@ -222,9 +222,6 @@ header:has(+ main .questions){padding:1rem 0}
 .questions #storage h2{font-weight:500;font-size:1.23rem;color:#415965}
 .questions #storage .storage-grid{gap:4%;grid-template-columns:1fr 1fr}
 .questions #storage .chart{display:block;width:100%;height:auto}
-.questions .savings{display:flex;align-items:baseline;gap:.55rem;line-height:1.35;font-size:.92rem}
-.questions .savings strong{font-size:clamp(1.8rem,3.3vw,3rem);color:#006e63;letter-spacing:-.05em}
-.questions .savings strong+strong{margin-left:1rem}
 .questions #storage summary{font-size:.94rem}
 .questions #workflow,.questions #safety{display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid #d6e4e0;padding:1.65rem 1.9rem}
 .questions #workflow h2,.questions #safety h2{font-size:clamp(1.15rem,1.68vw,1.45rem);margin:.5rem 0}
@@ -236,8 +233,6 @@ header:has(+ main .questions){padding:1rem 0}
  .questions #storage{padding-top:1.4rem}
  .questions #storage h2{font-size:1.02rem}
  .questions #workflow,.questions #safety{padding:1.2rem}
- .questions .savings{font-size:.8rem;gap:.4rem}
- .questions .savings strong+strong{margin-left:.3rem}
  .questions .actions{margin-top:1.1rem;font-size:.92rem;gap:1rem}
  header:has(+ main .questions) nav a:not(:first-child,:last-child){display:none}
 }
@@ -247,6 +242,11 @@ header:has(+ main .questions){padding:1rem 0}
 .questions #storage h1{margin-top:.35rem}
 .questions #storage h2{margin-top:.8rem}
 @media(max-width:560px){.questions .mascot{width:43px;height:43px}}
+.questions #workflow,.questions #safety{min-width:0}
+.questions pre.bwa{white-space:pre-wrap;overflow-wrap:anywhere;padding:.85rem 1rem;margin:.4rem 0;font-size:.87rem;line-height:1.65;border-radius:10px;background:#102f3c;color:#adf6de}
+.bwa code{font:inherit;color:inherit;background:none;padding:0}
+.questions #storage .actions{margin-top:1.5rem}
+.questions #storage h2{line-height:1.55}
 </style></head>
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="lifecycle.html">中文</a></nav></header>
 <main>
@@ -274,17 +274,22 @@ biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <details><summary>When delivery requires the original gzip checksum</summary>
     <p>Default recovery reproduces FASTQ content. Rebuilt gzip files can have different checksums. Use this directory view command for byte-exact files. Using --fast alone does not guarantee this, and retaining original files may save little space.</p>
     <pre>biopack pack project/ --view-dir preview/ --fast -o delivery.bp -t 8</pre></details>
-    <h2>Read FASTQ directly from Bash</h2>
-    <p>Optional setup adds one line to ~/.bashrc and works in this Bash immediately. Try a copy of one FASTQ.gz pair in a dedicated directory. Pause readers and writers before switching.</p>
+    <h2 id="bwa">Run BWA on archived FASTQ</h2>
+    <p>Install BWA and index ref.fa with BWA first. Test with copies of R1.fastq.gz and R2.fastq.gz alone in raw.</p>
+    <h3>Enable once at installation</h3>
+    <p>Skip this step if you installed with --views and the readers are loaded. A standard install leaves Bash settings unchanged.</p>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
-source ./install.sh --views
-biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
-biopack doctor --view /archive/S001.bp
-zcat /data/S001/S001_R1.fastq.gz | head
-seqkit stats /data/S001/*.fastq.gz
-biopack unpack /archive/S001.bp --restore -t 8</pre>
+source ./install.sh --views</pre>
+    <h3>Pause access, archive the pair and run the same command</h3>
+    <p>Skip packing if the view already exists. In Slurm jobs, load BWA first, then load the readers with this line. Skip it in the installation shell.</p>
+    <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
+    <pre>biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
+biopack doctor --view wgs.bp
+bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
+    <p>To switch back to regular files, pause access and run this command.</p>
+    <pre>biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">Can I keep using the same commands?</h3>
-    <p>Supported commands in a configured Bash session can use the original paths. The seqkit stats command above stays the same. BioPack decodes data as the tool reads it, without first unpacking the sample.</p>
+    <p>Installing with --views enables readers in this Bash session and adds a line to ~/.bashrc. Packing with --view keeps the original paths. The example retains the originals, so it does not free their disk space.</p>
     <p>Timing varies by tool and storage system. Load the reader script in new jobs. Test your workflow on a copy and restore ordinary files for unsupported programs.</p>
     <h3>Already packed the pair? Skip repacking</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
@@ -294,9 +299,9 @@ biounpack existing.bp --check -t 8</pre>
     <p>New views generate Stored gzip on demand. The virtual stream may grow. Regular unpack still produces compressed gzip. To add Bash readers, set BIOPACK_READERS to a space-separated list of command names before setup.</p>
     <p>Pause readers and writers during rollback. After explicit source removal, unpack --restore regenerates compressed gzip for missing mates and preserves surviving originals. Reserve disk space for recovery.</p>
     <p>Originals still occupy space by default. Keep the archive, .view link and state directory. Only --remove-source deletes originals after verification. Back up independently first. Restored gzip containers can differ while preserving decompressed content.</p>
-    <p>Automatic access covers supported commands available at setup with explicit file paths. Existing aliases and functions take priority. Test each tool. Use the first line in other Bash sessions or jobs. For absolute executable paths, try the second line before restoring the originals.</p>
-    <pre>source "$HOME/.local/share/biopack/readers.bash"
-biopack activate /archive/S001.bp -- /usr/bin/gzip -dc /data/S001/S001_R1.fastq.gz</pre>
+    <p>Automatic access covers supported commands available at setup with explicit file paths. Existing aliases and functions take priority. Test each tool. To select the archive explicitly, run this before restoring the originals.</p>
+    <pre>biopack doctor --view wgs.bp
+biopack activate wgs.bp -- bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</pre>
     <p>To disable Bash readers only, run source ./install.sh --disable-views. Restore active views before uninstalling with source ./install.sh --uninstall from the matching version. Archives, rollback data and cached runtimes remain.</p>
     </section>
     <section id="production">

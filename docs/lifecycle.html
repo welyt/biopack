@@ -222,9 +222,6 @@ header:has(+ main .questions){padding:1rem 0}
 .questions #storage h2{font-weight:500;font-size:1.23rem;color:#415965}
 .questions #storage .storage-grid{gap:4%;grid-template-columns:1fr 1fr}
 .questions #storage .chart{display:block;width:100%;height:auto}
-.questions .savings{display:flex;align-items:baseline;gap:.55rem;line-height:1.35;font-size:.92rem}
-.questions .savings strong{font-size:clamp(1.8rem,3.3vw,3rem);color:#006e63;letter-spacing:-.05em}
-.questions .savings strong+strong{margin-left:1rem}
 .questions #storage summary{font-size:.94rem}
 .questions #workflow,.questions #safety{display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid #d6e4e0;padding:1.65rem 1.9rem}
 .questions #workflow h2,.questions #safety h2{font-size:clamp(1.15rem,1.68vw,1.45rem);margin:.5rem 0}
@@ -236,8 +233,6 @@ header:has(+ main .questions){padding:1rem 0}
  .questions #storage{padding-top:1.4rem}
  .questions #storage h2{font-size:1.02rem}
  .questions #workflow,.questions #safety{padding:1.2rem}
- .questions .savings{font-size:.8rem;gap:.4rem}
- .questions .savings strong+strong{margin-left:.3rem}
  .questions .actions{margin-top:1.1rem;font-size:.92rem;gap:1rem}
  header:has(+ main .questions) nav a:not(:first-child,:last-child){display:none}
 }
@@ -247,6 +242,11 @@ header:has(+ main .questions){padding:1rem 0}
 .questions #storage h1{margin-top:.35rem}
 .questions #storage h2{margin-top:.8rem}
 @media(max-width:560px){.questions .mascot{width:43px;height:43px}}
+.questions #workflow,.questions #safety{min-width:0}
+.questions pre.bwa{white-space:pre-wrap;overflow-wrap:anywhere;padding:.85rem 1rem;margin:.4rem 0;font-size:.87rem;line-height:1.65;border-radius:10px;background:#102f3c;color:#adf6de}
+.bwa code{font:inherit;color:inherit;background:none;padding:0}
+.questions #storage .actions{margin-top:1.5rem}
+.questions #storage h2{line-height:1.55}
 </style></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>
@@ -274,17 +274,22 @@ biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <details><summary>交付时需要原 gzip 文件的校验值</summary>
     <p>默认无损恢复 FASTQ 内容，重建的 gzip 文件可能有不同的校验值。如需保留原文件字节，请使用下面的目录视图命令。单独加 --fast 无法保证这一点，保留原文件也可能几乎不省空间。</p>
     <pre>biopack pack project/ --view-dir preview/ --fast -o delivery.bp -t 8</pre></details>
-    <h2>在 Bash 中直接读取 FASTQ</h2>
-    <p>可选安装会在 ~/.bashrc 中添加一行。当前 Bash 即刻生效。先用副本试用，目录内只放一对 FASTQ.gz，切换前停止读写。</p>
+    <h2 id="bwa">用 BWA 直接读取归档的 FASTQ</h2>
+    <p>先准备好 BWA 和已建好 BWA 索引的比对参考 ref.fa。用副本试跑，raw 目录中只放 R1.fastq.gz 和 R2.fastq.gz。</p>
+    <h3>安装时启用一次</h3>
+    <p>已用 --views 安装并加载读取脚本的用户可跳过这一步。普通安装不会修改 Bash 配置。</p>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
-source ./install.sh --views
-biopack pack /data/S001 --view -t 8 -o /archive/S001.bp
-biopack doctor --view /archive/S001.bp
-zcat /data/S001/S001_R1.fastq.gz | head
-seqkit stats /data/S001/*.fastq.gz
-biopack unpack /archive/S001.bp --restore -t 8</pre>
+source ./install.sh --views</pre>
+    <h3>暂停读写，归档后运行原命令</h3>
+    <p>使用已有原路径视图时，跳过打包步骤。Slurm 作业中请先加载 BWA，再运行下面这行加载读取脚本。当前安装终端可以跳过。</p>
+    <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
+    <pre>biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
+biopack doctor --view wgs.bp
+bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
+    <p>需要切回普通文件时，先停止读写，再运行以下命令。</p>
+    <pre>biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">归档后还能像原来一样用吗？</h3>
-    <p>在配置好的 Bash 中，支持的命令可以沿用原文件路径。比如上面的 seqkit stats，归档前后写法相同。BioPack 在读取时按需解码，无需提前解压整个样本。</p>
+    <p>安装时选择 --views 会自动启用当前 Bash，并在 ~/.bashrc 中添加一行。归档时使用 --view 保留原路径。示例默认保留原件，试用期间不会释放原件占用的空间。</p>
     <p>读取耗时会随工具和存储环境变化。新作业需要加载读取脚本。先用副本试跑实际流程，遇到不支持的程序就先恢复普通文件。</p>
     <h3>已有配对归档？跳过重新压缩</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
@@ -294,9 +299,9 @@ biounpack existing.bp --check -t 8</pre>
     <p>新视图按需生成 Stored gzip，虚拟字节流可能更大。常规解包仍生成压缩 gzip。使用自定义程序时，可在安装前设置 BIOPACK_READERS，程序名以空格分隔。</p>
     <p>回滚前暂停并发读写。若原件已显式删除，unpack --restore 会为缺失端重新生成压缩 gzip，仍在的原件保持不变。请为恢复预留磁盘空间。</p>
     <p>默认保留原件，不释放原件空间。保留归档、.view 链接和状态目录。只有显式指定 --remove-source 才会在核验后删除原件。请先独立备份。恢复保证解压内容，gzip 字节可能不同。</p>
-    <p>自动读取仅适用于加载时已安装的受支持命令和显式文件路径，已有别名和函数优先。请逐一验证下游工具。其他 Bash 会话或作业可执行第一行。程序使用绝对路径时可参考第二行，在恢复原件前执行。</p>
-    <pre>source "$HOME/.local/share/biopack/readers.bash"
-biopack activate /archive/S001.bp -- /usr/bin/gzip -dc /data/S001/S001_R1.fastq.gz</pre>
+    <p>自动读取仅适用于加载时已安装的受支持命令和显式文件路径，已有别名和函数优先。请逐一验证下游工具。也可显式指定归档运行 BWA。请在恢复原件之前运行。</p>
+    <pre>biopack doctor --view wgs.bp
+biopack activate wgs.bp -- bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</pre>
     <p>只关闭自动读取用 source ./install.sh --disable-views。卸载前先恢复所需视图，然后用同版本的 source ./install.sh --uninstall。归档、回滚数据和运行缓存保留。</p>
     </section>
     <section id="production">

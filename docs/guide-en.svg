@@ -7,7 +7,7 @@
 <rect x="69" y="63" width="12" height="4" rx="1" fill="#c0f8df"/>
 <text x="112" y="70" font-family="system-ui,sans-serif" font-weight="750" font-size="32" fill="#ffffff" text-anchor="start">BioPack</text>
 <text x="60" y="143" font-family="system-ui,sans-serif" font-weight="760" font-size="50" fill="#ffffff" text-anchor="start">One genome, three questions</text>
-<text x="62" y="189" font-family="system-ui,sans-serif" font-weight="500" font-size="23" fill="#acf2de" text-anchor="start">Human WGS   /   8 million read pairs   /   FASTQ.gz + BAM</text>
+<text x="62" y="189" font-family="system-ui,sans-serif" font-weight="500" font-size="23" fill="#acf2de" text-anchor="start">FASTQ.gz and BAM  /  Storage, analysis and recovery</text>
 <path d="M626 54.00v0.00" stroke="#397580" stroke-width="2"/><circle cx="626" cy="54.00" r="2.1" fill="#9aefcd"/><circle cx="626" cy="54.00" r="2.1" fill="#ffe09a"/>
 <path d="M632 49.85v8.31" stroke="#397580" stroke-width="2"/><circle cx="632" cy="58.15" r="2.1" fill="#9aefcd"/><circle cx="632" cy="49.85" r="2.1" fill="#ffe09a"/>
 <path d="M638 45.84v16.32" stroke="#397580" stroke-width="2"/><circle cx="638" cy="62.16" r="2.1" fill="#9aefcd"/><circle cx="638" cy="45.84" r="2.1" fill="#ffe09a"/>
@@ -81,8 +81,8 @@
 <rect x="284" y="445" width="379" height="28" rx="7" fill="#e4efef"/>
 <rect x="284" y="445" width="314.57" height="28" rx="7" fill="#00675c"/>
 <text x="878" y="469" font-family="system-ui,sans-serif" font-weight="760" font-size="30" fill="#006e65" text-anchor="end">83% saved</text>
-<text x="78" y="550" font-family="system-ui,sans-serif" font-weight="650" font-size="20" fill="#112f3d" text-anchor="start">With a reference, packing FASTQ and BAM together saved an extra 38%.</text>
-<text x="78" y="588" font-family="system-ui,sans-serif" font-weight="470" font-size="20" fill="#40616b" text-anchor="start">One sample, gzip -1 input. Reference and index sizes excluded.</text>
+<text x="78" y="550" font-family="system-ui,sans-serif" font-weight="650" font-size="20" fill="#112f3d" text-anchor="start">Keeping BAM too? A joint archive with a reference saved 89% overall.</text>
+<text x="78" y="588" font-family="system-ui,sans-serif" font-weight="470" font-size="20" fill="#40616b" text-anchor="start">That is 38% smaller than two separate reference-based archives.</text>
 <rect x="36" y="635" width="888" height="333" rx="26" fill="#ffffff"/>
 <g transform="translate(62 654) scale(1.18)">
  <ellipse cx="40" cy="75" rx="26" ry="4" fill="#12364a" opacity=".10"/>
@@ -102,10 +102,10 @@
 <text x="183" y="728" font-family="system-ui,sans-serif" font-weight="750" font-size="32" fill="#112f3d" text-anchor="start">Can I keep my analysis pipeline?</text>
 <rect x="78" y="759" width="804" height="103" rx="15" fill="#112f3d"/>
 <text x="101" y="799" font-family="system-ui,sans-serif" font-weight="620" font-size="22" fill="#9dedcf" text-anchor="start">Before</text>
-<text x="239" y="799" font-family="monospace" font-weight="550" font-size="24" fill="#ffffff" text-anchor="start">$ zcat raw/R1.fastq.gz</text>
+<text x="218" y="799" font-family="monospace" font-weight="550" font-size="19" fill="#ffffff" text-anchor="start">bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</text>
 <text x="101" y="839" font-family="system-ui,sans-serif" font-weight="620" font-size="22" fill="#9dedcf" text-anchor="start">After</text>
-<text x="239" y="839" font-family="monospace" font-weight="550" font-size="24" fill="#ffffff" text-anchor="start">$ zcat raw/R1.fastq.gz</text>
-<text x="78" y="904" font-family="system-ui,sans-serif" font-weight="600" font-size="22" fill="#112f3d" text-anchor="start">After Bash setup, the same command read the archived pair.</text>
+<text x="218" y="839" font-family="monospace" font-weight="550" font-size="19" fill="#ffffff" text-anchor="start">bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</text>
+<text x="78" y="904" font-family="system-ui,sans-serif" font-weight="600" font-size="19" fill="#112f3d" text-anchor="start">With path access enabled, BWA returned the same alignments on a subset.</text>
 <text x="78" y="940" font-family="system-ui,sans-serif" font-weight="450" font-size="21" fill="#40616b" text-anchor="start">For unsupported tools, restore the files first.</text>
 <rect x="36" y="988" width="888" height="350" rx="26" fill="#ffffff"/>
 <g transform="translate(62 1007) scale(1.18)">

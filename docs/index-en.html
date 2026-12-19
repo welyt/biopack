@@ -7,31 +7,30 @@
 <main>
 <div class="questions">
         <section id="storage"><div class="storage-grid"><div>
-        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">HUMAN WGS　 /　 8 MILLION PAIRS</div>
-        <h1>Lossless sequencing data compression</h1><h2>How much smaller can gzipped FASTQ get?</h2>
-        <p class="savings"><strong>65%</strong> saved without a reference <strong>83%</strong> saved with a reference</p>
-        <p class="scope">One WGS sample, gzip -1. Excludes reference and index storage.</p>
+        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">STORAGE　·　WGS</div>
+        <h1>Lossless FASTQ and BAM compression</h1><h2>How much smaller can gzipped FASTQ get?</h2>
         <div class="actions"><a class="btn" href="#install">Get started →</a><a href="guide-en.svg">Visual guide</a><a href="wgs-en.html">WGS test</a></div></div>
         <img class="chart" width="640" height="368" src="wgs-en.svg" alt="FASTQ.gz savings of 65% without a reference and 83% with one"></div><details><summary>What if I keep BAM or both formats?</summary><div class="sizes"><table>
         <thead><tr><th>Space saved</th><th>No reference</th><th>With reference</th></tr></thead>
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
         <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
-        <p><strong>Supported tools can use the same commands and paths.</strong> After enabling Bash readers for this WGS pair, we read both FASTQ files with the original zcat command without manual extraction.</p>
-        <p>Speed varies by tool. For unsupported tools, restore FASTQ.gz or BAM first, then run your usual pipeline.</p>
-        <a href="lifecycle-en.html#views">Set up Bash readers →</a></section>
+        <p><strong>BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. Alignment records matched exactly in a WGS subset test.</p>
+        <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
+        <p>For unsupported tools or joint archives, restore the files first.</p>
+        <a href="lifecycle-en.html#bwa">Try BWA on archived reads →</a></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
-        <p><strong>This sample passed lossless recovery checks.</strong> Both FASTQ mates matched the original text byte for byte, including names, sequences, quality scores and order. Decompressed BAM bytes matched too. Compressed file checksums may change.</p>
+        <p><strong>Restored content matched byte for byte.</strong> We compared both FASTQ mates and the BAM after decompression. Keep the originals if delivery requires identical compressed file checksums.</p>
         <p><strong>Test recovery periodically.</strong> Keep a separate backup and the matching reader. Reference-based archives also need the exact reference.</p>
-        <a href="recovery-en.html">Verify your sample →</a></section></div>
+        <a href="lifecycle-en.html#handoff">Review the handoff checklist →</a></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
-<p>One static executable for sampling, migration and recovery. No system glibc, Python or sudo required.</p>
+<p>Default installation leaves Bash settings unchanged. To use BWA directly on archived reads, follow the path access instructions below instead.</p>
 <div class="command"><code id="command">bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' &amp;&amp; export PATH="$HOME/.local/bin:$PATH"</code><button type="button" id="copy">Copy command</button></div>
-<a href="lifecycle-en.html#views">Read FASTQ at existing paths</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
+<a href="lifecycle-en.html#bwa">Install with path access</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
 <details><summary>Read at existing paths and migrate in batches</summary><section id="view-speed">
 <h2>Keep your paths and skip manual extraction</h2>
-<p>Once Bash is configured, supported commands can read archived FASTQ files at their original paths. Speed varies by tool. <a href="lifecycle-en.html#view-measurements">Examples and limits →</a></p></section>
+<p>With path access enabled, supported commands can read archived FASTQ files at their original paths. Speed varies by tool. <a href="lifecycle-en.html#view-measurements">Examples and limits →</a></p></section>
 <section id="philosophy"><h2>Batch migration</h2><div class="journey">
 <div><b>01　Plan the move</b><p>Sample reads locally for an HTML size and cost estimate.</p></div>
 <div><b>Audit every batch</b><p>Pair files, retry jobs and find gaps. Migration keeps originals by default.</p></div>
