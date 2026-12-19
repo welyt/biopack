@@ -193,6 +193,9 @@ biopack reference add --help</pre></section>
 biopack info project.bp --tree
 biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <p>目录默认生成单个归档。用 --split 按样本分别归档。-p 接受目录、文件或带引号的通配符。</p>
+    <details><summary>交付时需要原 gzip 文件的校验值</summary>
+    <p>默认无损恢复 FASTQ 内容，重建的 gzip 文件可能有不同的校验值。如需保留原文件字节，请使用下面的目录视图命令。单独加 --fast 无法保证这一点，保留原文件也可能几乎不省空间。</p>
+    <pre>biopack pack project/ --view-dir preview/ --fast -o delivery.bp -t 8</pre></details>
     <h2>在 Bash 中直接读取 FASTQ</h2>
     <p>可选安装会在 ~/.bashrc 中添加一行。当前 Bash 即刻生效。先用副本试用，目录内只放一对 FASTQ.gz，切换前停止读写。</p>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh

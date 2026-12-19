@@ -193,6 +193,9 @@ biopack reference add --help</pre></section>
 biopack info project.bp --tree
 biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <p>Directories produce one archive by default. Use --split for separate sample archives. Pass a folder, file or quoted pattern to -p.</p>
+    <details><summary>When delivery requires the original gzip checksum</summary>
+    <p>Default recovery reproduces FASTQ content. Rebuilt gzip files can have different checksums. Use this directory view command for byte-exact files. Using --fast alone does not guarantee this, and retaining original files may save little space.</p>
+    <pre>biopack pack project/ --view-dir preview/ --fast -o delivery.bp -t 8</pre></details>
     <h2>Read FASTQ directly from Bash</h2>
     <p>Optional setup adds one line to ~/.bashrc and works in this Bash immediately. Try a copy of one FASTQ.gz pair in a dedicated directory. Pause readers and writers before switching.</p>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
