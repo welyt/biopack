@@ -24,9 +24,10 @@
         <a href="lifecycle.html#handoff">查看交接与验收步骤 →</a></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>先用自己的文库试一次</h2>
-<p>普通安装不修改 Bash 配置。要让 BWA 直接读取归档，请改用下方的原路径读取安装步骤。</p>
-<div class="command"><code id="command">bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' &amp;&amp; export PATH="$HOME/.local/bin:$PATH"</code><button type="button" id="copy">复制命令</button></div>
-<a href="lifecycle.html#bwa">安装并启用原路径读取</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
+<p>在 Bash 中运行一次，安装 BioPack 并启用原路径读取。命令立即生效，并在 ~/.bashrc 中添加一行，供新终端自动加载。</p>
+<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh --views</code><button type="button" id="copy">复制命令</button></div>
+<details><summary>只安装命令行，不修改 Bash 配置</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh</pre><p>用 ~/.local/bin/biopack 运行。</p></details>
+<a href="lifecycle.html#bwa">用 BWA 试跑</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
 <details><summary>沿用原路径读取与批量迁移</summary><section id="view-speed">
 <h2>沿用原路径，省去手动解压</h2>
 <p>启用原路径读取后，支持的命令可以直接读取归档里的 FASTQ。读取速度因工具而异。 <a href="lifecycle.html#view-measurements">查看示例和限制 →</a></p></section>
@@ -97,7 +98,7 @@
 <h2>教学和研究免费</h2>
 <p>直接下载，在课题组自己的服务器上运行。交付给合作方时，可选择无需外部参考的归档。</p>
 <a href="#install">开始使用 →</a>
-<p class="terms">BioPack 适用 Apache 2.0，按该许可商用也无需另付授权费。</p></div>
+<p class="terms">BioPack 采用 Apache 2.0 许可，可免费商用。部署、迁移和技术支持服务可另行付费。</p></div>
 <div id="commercial"><div class="kicker">企业部署与支持</div>
 <h2>准备批量迁移测序数据？</h2>
 <p>从一批代表性样本开始，约定容量、耗时与无损恢复验收标准。提供数据规模、部署环境和交付期限，获取迁移与技术支持报价。</p>

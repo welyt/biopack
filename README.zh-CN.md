@@ -37,12 +37,10 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## 快速开始
 
-Linux x86-64。安装脚本核对程序的 SHA-256，默认不改 Bash 配置。如需沿用原路径运行 BWA，将下面的 `bash install.sh` 换成 `source ./install.sh --views`，再按[示例](https://welyt.github.io/biopack/lifecycle.html#bwa)归档。
+Linux x86-64。在 Bash 中运行一次即可安装并启用原路径读取。脚本会核对程序的 SHA-256，在 `~/.bashrc` 中添加一行，当前终端立即生效。
 
 ```bash
-curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
-bash install.sh
-export PATH="$HOME/.local/bin:$PATH"
+curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh --views
 ```
 
 先用一对 WGS 文件试压，核对后恢复到新目录。

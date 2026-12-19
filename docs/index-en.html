@@ -24,9 +24,10 @@
         <a href="lifecycle-en.html#handoff">Review the handoff checklist →</a></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
-<p>Default installation leaves Bash settings unchanged. To use BWA directly on archived reads, follow the path access instructions below instead.</p>
-<div class="command"><code id="command">bash -o pipefail -c 'curl -fsSL https://welyt.github.io/biopack/install.sh | bash' &amp;&amp; export PATH="$HOME/.local/bin:$PATH"</code><button type="button" id="copy">Copy command</button></div>
-<a href="lifecycle-en.html#bwa">Install with path access</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
+<p>Run once in Bash to install BioPack and enable access at the original paths. It works immediately and adds one line to ~/.bashrc for future sessions.</p>
+<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh --views</code><button type="button" id="copy">Copy command</button></div>
+<details><summary>Install the CLI without changing Bash settings</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh</pre><p>Run ~/.local/bin/biopack.</p></details>
+<a href="lifecycle-en.html#bwa">Try BWA</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
 <details><summary>Read at existing paths and migrate in batches</summary><section id="view-speed">
 <h2>Keep your paths and skip manual extraction</h2>
 <p>With path access enabled, supported commands can read archived FASTQ files at their original paths. Speed varies by tool. <a href="lifecycle-en.html#view-measurements">Examples and limits →</a></p></section>
@@ -97,7 +98,7 @@
 <h2>Free for research and teaching</h2>
 <p>Download directly and run BioPack on your lab’s servers. Choose self-contained archives when collaborators cannot share a reference.</p>
 <a href="#install">Get started →</a>
-<p class="terms">BioPack is available under Apache 2.0, including commercial use without a license fee.</p></div>
+<p class="terms">BioPack is available under Apache 2.0, with no license fee for commercial use. Deployment, migration and support are optional paid services.</p></div>
 <div id="commercial"><div class="kicker">DEPLOYMENT SERVICES</div>
 <h2>Planning a storage migration?</h2>
 <p>Start with a representative batch and agree on size, timing and recovery checks. Share your volume, environment and timeline for a deployment and support quote.</p>

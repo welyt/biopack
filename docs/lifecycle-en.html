@@ -277,8 +277,8 @@ biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <h2 id="bwa">Run BWA on archived FASTQ</h2>
     <p>Install BWA and index ref.fa with BWA first. Test with copies of R1.fastq.gz and R2.fastq.gz alone in raw.</p>
     <h3>Enable once at installation</h3>
-    <p>Skip this step if you installed with --views and the readers are loaded. A standard install leaves Bash settings unchanged.</p>
-    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
+    <p>Skip this step if you used the recommended installation command. A standard install leaves Bash settings unchanged.</p>
+    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp;
 source ./install.sh --views</pre>
     <h3>Pause access, archive the pair and run the same command</h3>
     <p>Skip packing if the view already exists. In Slurm jobs, load BWA first, then load the readers with this line. Skip it in the installation shell.</p>

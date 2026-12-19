@@ -277,8 +277,8 @@ biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <h2 id="bwa">用 BWA 直接读取归档的 FASTQ</h2>
     <p>先准备好 BWA 和已建好 BWA 索引的比对参考 ref.fa。用副本试跑，raw 目录中只放 R1.fastq.gz 和 R2.fastq.gz。</p>
     <h3>安装时启用一次</h3>
-    <p>已用 --views 安装并加载读取脚本的用户可跳过这一步。普通安装不会修改 Bash 配置。</p>
-    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
+    <p>已按首页推荐命令安装的用户可以跳过这一步。普通安装不会修改 Bash 配置。</p>
+    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp;
 source ./install.sh --views</pre>
     <h3>暂停读写，归档后运行原命令</h3>
     <p>使用已有原路径视图时，跳过打包步骤。Slurm 作业中请先加载 BWA，再运行下面这行加载读取脚本。当前安装终端可以跳过。</p>

@@ -37,12 +37,10 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## Quick start
 
-Linux x86-64. The installer checks SHA-256 and leaves Bash settings unchanged by default. To run BWA at the original paths, replace `bash install.sh` with `source ./install.sh --views` and follow the [archiving example](https://welyt.github.io/biopack/lifecycle-en.html#bwa).
+Linux x86-64. Run once in Bash to install BioPack and enable access at the original paths. The installer verifies SHA-256 and adds a line to `~/.bashrc`. The current shell is ready immediately.
 
 ```bash
-curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh
-bash install.sh
-export PATH="$HOME/.local/bin:$PATH"
+curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh --views
 ```
 
 Try a WGS pair, verify the archive and restore into a new directory.
