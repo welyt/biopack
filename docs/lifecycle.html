@@ -169,6 +169,51 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 .life #rate{max-width:15rem}
 @media(max-width:700px){.audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-grid div{padding:.7rem}.audit-grid strong{font-size:1.15rem}}
 @media print{body:has(#report:not([hidden])) :is(header,footer,.share,.life> :not(#review),.controls){display:none}.life,.life #review{padding:0;margin:0}}
+
+/* WGS walkthrough */
+.wgs-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:2.4rem 0 2rem}
+.wgs-intro h1{font-size:clamp(1.85rem,3.6vw,3rem);margin:.6rem 0;letter-spacing:-.035em}
+.wgs-intro p,.wgs-intro .actions{margin:0}
+.wgs-intro:has(>h1){display:block}
+.questions section{padding:2rem 0;line-height:1.75}
+.questions h2{font-size:clamp(1.28rem,2.4vw,1.85rem);line-height:1.4;margin:.4rem 0 .8rem;letter-spacing:-.02em}
+.questions p{max-width:52rem;margin:.55rem 0;text-wrap:pretty}
+.questions strong{color:var(--ink)}
+.questions .scope{font-size:.9rem}
+.questions pre{background:#082e37;padding:1rem;border-radius:9px;color:#dcf9ed;white-space:pre-wrap;overflow-wrap:anywhere}
+.storage-grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.capacities{padding:1.2rem 1.6rem;background:#0a3840;color:white;border-radius:16px}
+.capacity{position:relative;display:flex;justify-content:space-between;font-size:.95rem;padding-bottom:.65rem;font-variant-numeric:tabular-nums}
+.capacity+.capacity{margin-top:.65rem}
+.capacity:before,.capacity i{position:absolute;bottom:0;left:0;content:"";height:.4rem;width:100%;background:#ffffff20;border-radius:1em}
+.capacity i{background:var(--mint)}
+.capacity:first-child i{background:#a5c4c8}
+.questions summary{text-wrap:balance;border:0;padding:.8rem 0 0}
+.sizes{border:1px solid var(--line);overflow:hidden;border-radius:12px;margin:1rem 0}
+.sizes table{border-collapse:collapse;width:100%;text-align:right;background:white;font-variant-numeric:tabular-nums}
+.sizes thead{background:#e2f2ed}
+.sizes th,.sizes td{padding:.65rem 1rem}
+.sizes tbody tr{border-top:1px solid var(--line)}
+.sizes th:first-child{text-align:left}
+@media(max-width:800px){
+ .storage-grid{grid-template-columns:minmax(0,1fr);gap:.7rem}
+ .questions section,.wgs-intro{padding:1.45rem 0}
+ .capacities{padding:1rem 1.2rem}
+ .sizes th,.sizes td{padding:.6rem .3rem;font-size:.87rem}
+}
+@media(max-width:640px){
+ header:has(+ main .wgs-intro) nav a:not(:first-child,:last-child){display:none}
+ .sizes tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sizes th:first-child{grid-column:1/-1;padding:.5rem .7rem 0}
+ .sizes thead th:first-child{position:absolute;clip-path:inset(100%)}
+ .sizes th:not(:first-child),.sizes td{text-align:center}
+ .sizes td{white-space:normal;text-wrap:balance}
+ .questions h2{text-wrap:balance}
+ .wgs-intro .actions{font-size:.92rem;gap:.8rem}
+}
+
+.life #handoff{overflow-wrap:anywhere}
+:lang(zh-CN) .storage-grid strong{white-space:nowrap}
 </style></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>

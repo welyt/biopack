@@ -2,17 +2,33 @@
 
 [使用文档](https://welyt.github.io/biopack/) · [下载](https://github.com/welyt/biopack/releases/latest) · [English](README.md)
 
-BioPack 无损压缩 FASTQ 和 BAM。同一份 WGS 的原始读段和比对结果里有大量重复数据。用 `pack --bundle` 指定同一样本的三份文件，就能复用这些读段。
+BioPack 无损压缩 FASTQ 和 BAM。我们用一份人类 WGS 的 800 万对读段和对应的 BAM 做了测试。
 
-| 保存场景 | 无参节省 | 有参节省 | 分析时怎么用 | 恢复后保留什么 |
-|---|---:|---:|---|---|
-| FASTQ.gz | 65% | 83% | 配置 Bash 后，`zcat` 可沿用原路径 | 双端 FASTQ 原文 |
-| BAM | 48% | 80% | 恢复 BAM 供下游工具读取 | 文件头和全部记录 |
-| FASTQ.gz + BAM | 72% | 89% | 可单独取回 BAM | 双端 FASTQ 原文和 BAM 解压内容 |
+## 已经压缩的 FASTQ.gz 还能节省多少空间？
 
-[同一份人类 WGS 实测](https://welyt.github.io/biopack/wgs.html) · 800 万对读段（`gzip -1`）和由它们生成的 BAM。有参联合归档比分开压缩再省 **38%**，未计共享参考和索引。结果因数据而异。
+**1.28 GB 的 FASTQ.gz，无参压到 449 MB，有参压到 213 MB。**
 
-长期保存请备份配套恢复程序。有参归档还要保留匹配的参考。若需匹配原压缩文件的校验值，请保留原件。
+| 节省比例 | 无参 | 有参 |
+|---|---:|---:|
+| FASTQ.gz | 65% | 83% |
+| BAM | 48% | 80% |
+| 两者合存 | 72% | 89% |
+
+`pack --bundle` 可复用 FASTQ.gz + BAM 共有的读段。这份 WGS 有参联合归档比分开压缩再省 **38%**。
+
+[实测条件](https://welyt.github.io/biopack/wgs.html) · 输入由 `gzip -1` 生成，未计共享参考和索引。结果因样本而异。
+
+## 归档后能否继续使用现有分析流程？
+
+**支持的工具可以沿用原命令和文件路径。** 为这对 FASTQ [配置 Bash 读取](https://welyt.github.io/biopack/lifecycle.html#views) 后，我们用归档前的 `zcat` 命令读完了两端，无需手动解压。
+
+不支持直接读取的工具，可以先恢复 FASTQ.gz 或 BAM，再运行原流程。
+
+## 能否完整无损恢复，长期保存是否可靠？
+
+**这份 WGS 已通过无损恢复验证。** 两端 FASTQ 的读名、序列、质量值和顺序完全一致，BAM 解压后也逐字节一致。压缩文件本身的校验值可能变化。
+
+**长期保存要有独立备份。** 请保留配套恢复程序并定期试恢复。有参归档还需保留完全匹配的参考。
 
 ## 快速开始
 
@@ -33,7 +49,7 @@ biopack unpack wgs.bp -o restored/ -t 8
 ```
 
 [与其他压缩工具对比](https://welyt.github.io/biopack/#data) ·
-[联合归档示例](https://welyt.github.io/biopack/wgs.html) · [批量归档与恢复](https://welyt.github.io/biopack/lifecycle.html#views) ·
+[WGS 实测](https://welyt.github.io/biopack/wgs.html) · [批量归档与恢复](https://welyt.github.io/biopack/lifecycle.html#views) ·
 [发布记录](https://github.com/welyt/biopack/releases)
 
 ## 许可与支持

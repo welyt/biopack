@@ -1,25 +1,27 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一份 WGS 数据，三种归档方式 · BioPack</title><meta name="description" content="人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。节省比例以每行的实际输入文件大小为基准。">
-<meta property="og:title" content="一份 WGS 数据，三种归档方式 · BioPack"><meta property="og:description" content="人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。节省比例以每行的实际输入文件大小为基准。">
+<title>WGS 归档与恢复实测 · BioPack</title><meta name="description" content="人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。">
+<meta property="og:title" content="WGS 归档与恢复实测 · BioPack"><meta property="og:description" content="人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。">
 <link rel="canonical" href="https://welyt.github.io/biopack/wgs.html"><meta property="og:url" content="https://welyt.github.io/biopack/wgs.html"><meta property="og:type" content="website"><meta property="og:site_name" content="BioPack"><link rel="alternate" hreflang="x-default" href="https://welyt.github.io/biopack/wgs-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack/wgs.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack/wgs-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="wgs-en.html">English</a></nav></header>
-<main><article><div class="kicker">BIOPACK / 归档指南</div><h1>一份 WGS 数据，三种归档方式</h1>
-        <p>人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。节省比例以每行的实际输入文件大小为基准。</p><div class="scroll" tabindex="0"><table>
-    <thead><tr><th>文件</th><th>归档前</th><th>无参</th><th>有参</th></tr></thead><tbody>
-    <tr><th>FASTQ.gz</th><td>1.28 GB</td><td>449 MB (−65%)</td><td>213 MB (−83%)</td></tr><tr><th>BAM</th><td>1.36 GB</td><td>704 MB (−48%)</td><td>266 MB (−80%)</td></tr><tr><th>FASTQ.gz + BAM</th><td>2.64 GB</td><td>730 MB (−72%)</td><td>296 MB (−89%)</td></tr>
-
-
-    </tbody></table></div>
-    <p>无参便于独立恢复。有参需保留匹配的参考，未计共享参考和索引。同一份样本有参联合归档比分开压缩再省 38%。</p>
-            <p>8 CPU、L1、32 MiB。单独的 BAM 使用体积优先模式。有参测试使用同一份比对参考。联合压缩时请明确传入同一样本的 BAM 和双端 FASTQ，保留共同文件名前缀。普通目录归档保留原 BAM 文件字节，不适用本表的联合压缩结果。</p>
-            <a href="benchmarks.csv" download>下载原始字节数</a>
-            <h2>原来的命令还能用吗？</h2>
-            <p>单独保存双端 FASTQ 时，先配置 Bash 读取功能。我们用同一条 zcat 命令在归档前后读取原路径，两端内容一致。读取时间随工具而变。不支持的程序可先恢复文件。</p>
-            <pre>zcat raw/R1.fastq.gz | sha256sum</pre>
-            <a href="lifecycle.html#views">配置原路径读取 →</a>
-            <h2>只用比对结果，如何跳过 FASTQ？</h2>
-            <p>下面的命令生成无参联合归档，再只取回 BAM。如需有参归档，打包时加 -r 和已安装的匹配参考名称。</p>
-            <pre>biopack pack --bundle wgs.bam wgs_R1.fastq.gz wgs_R2.fastq.gz -l 1 -b 32 -t 8 -o study.bp
-biopack unpack study.bp -p wgs.bam -o picked.bam -t 8</pre><h2>如何验证</h2><p>恢复后逐端核对 FASTQ 的 SHA-256、字节数和记录数，并核对 BAM 解压后全部字节。无参 FASTQ 也用独立程序 biounpack 在同一节点恢复。请备份配套程序和所需参考，定期试恢复。若需匹配原压缩文件校验值，请保留原件。</p>
-        <div class="actions"><a class="btn" href="index.html#estimate">估算收益</a><a href="index.html#data">实测数据</a></div></article></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>
+<main><div class="wgs-intro"><div class="kicker">BIOPACK / WGS</div><h1>WGS 归档与恢复实测</h1>
+            <p>人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。</p></div><div class="questions">
+        <section id="storage"><div class="kicker">01　存储成本</div>
+        <h2>已经压缩的 FASTQ.gz 还能节省多少空间？</h2>
+        <div class="storage-grid"><div><p>两端共 1.28&nbsp;GB。无参<strong>节省 65%</strong>，有参<strong>节省 83%</strong>。</p>
+        <p class="scope">输入由 gzip -1 生成。未计共享参考和索引。实际节省因文库和压缩设置而异。</p></div>
+        <div class="capacities"><div class="capacity"><span>原 FASTQ.gz</span><b>1.28 GB</b><i style="width:100.00%"></i></div><div class="capacity"><span>无参归档</span><b>449 MB</b><i style="width:35.04%"></i></div><div class="capacity"><span>有参归档</span><b>213 MB</b><i style="width:16.59%"></i></div></div></div><div class="sizes"><table>
+        <thead><tr><th>保存内容</th><th>原文件</th><th>无参</th><th>有参</th></tr></thead>
+        <tbody><tr><th>FASTQ.gz</th><td>1.28 GB</td><td>449 MB (−65%)</td><td>213 MB (−83%)</td></tr><tr><th>BAM</th><td>1.36 GB</td><td>704 MB (−48%)</td><td>266 MB (−80%)</td></tr><tr><th>FASTQ.gz + BAM</th><td>2.64 GB</td><td>730 MB (−72%)</td><td>296 MB (−89%)</td></tr></tbody></table></div>
+        <p>同时保留 FASTQ.gz 和 BAM 时，联合归档可复用相同读段。这份 WGS 有参分开压缩合计 478 MB，联合归档为 296 MB，再省 38%。</p><p>单样本实测，8 CPU、L1、32 MiB。单独的 BAM 使用体积优先模式。每行按原文件大小计算。联合压缩需显式指定同一样本的三个文件，普通目录打包不适用。</p>
+        <pre>biopack pack --bundle wgs.bam wgs_R1.fastq.gz wgs_R2.fastq.gz -l 1 -b 32 -t 8 -o study.bp</pre>
+        <a href="benchmarks.csv" download>下载实测字节数 ↓</a></section>
+        <section id="workflow"><div class="kicker">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
+        <p><strong>支持的工具可以沿用原命令和文件路径。</strong> 为这对 FASTQ 文件配置 Bash 读取后，我们用归档前的 zcat 命令读完了两端 FASTQ，无需手动解压。</p><pre>zcat raw/R1.fastq.gz | sha256sum</pre>
+        <p>读取速度随工具而变。遇到不支持的工具，先恢复 FASTQ.gz 或 BAM，再运行原流程。</p>
+        <a href="lifecycle.html#views">配置原路径读取 →</a></section>
+        <section id="safety"><div class="kicker">03　数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
+        <p><strong>这份 WGS 已通过无损恢复验证。</strong> 恢复后的双端 FASTQ 与原文逐字节一致，读名、序列、质量值和顺序都保留了。BAM 解压内容也完全一致。重新生成的压缩文件校验值可能变化。</p>
+        <p><strong>长期保存还需要定期试恢复。</strong> 请保留独立备份和配套恢复程序。有参归档还需保留完全匹配的参考。</p>
+        <a href="recovery.html">验证自己的样本 →</a></section></div>
+            <details><summary>恢复验证方法</summary><p>恢复后逐端核对 FASTQ 的 SHA-256、字节数和记录数，并核对 BAM 解压后全部字节。无参 FASTQ 也用独立程序 biounpack 在同一节点恢复。请备份配套程序和所需参考，定期试恢复。若需匹配原压缩文件校验值，请保留原件。</p></details></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>
