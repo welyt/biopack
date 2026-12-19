@@ -7,6 +7,7 @@ BioPack is a lossless compression tool for FASTQ and BAM files.
 - **Save disk space.** Shrink FASTQ files even when they’re already gzipped.
 - **Keep every read.** Restore sequences, quality scores and read order exactly.
 - **Rerun one sample.** Retrieve its files without unpacking the entire project.
+- **Keep existing paths.** With Bash readers enabled, supported tools can read archived FASTQ directly.
 
 ## Quick start
 
@@ -28,7 +29,7 @@ biopack unpack project.bp -p S002 -o restored/ -t 8
 
 Replace `S002` with your sample directory name. Keep the originals until you’ve tested recovery.
 
-[Performance data](https://welyt.github.io/biopack/index-en.html#data) ·
+[Compare compression tools](https://welyt.github.io/biopack/index-en.html#data) ·
 [Batch workflows and recovery](https://welyt.github.io/biopack/lifecycle-en.html#views) ·
 [Release notes](https://github.com/welyt/biopack/releases)
 

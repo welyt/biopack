@@ -7,6 +7,7 @@ BioPack 是一款用于 FASTQ 和 BAM 的无损压缩工具。
 - **少占空间**。已经压缩过的 FASTQ.gz 也能进一步压缩。
 - **完整保留测序数据**。恢复后，读段、质量值和顺序都与原来一致。
 - **按样本取用**。重跑一个样本，无需解压整个项目。
+- **沿用原路径**。配置 Bash 后，支持的命令可直接读取归档中的 FASTQ，无需手动解压。
 
 ## 快速开始
 
@@ -28,7 +29,7 @@ biopack unpack project.bp -p S002 -o restored/ -t 8
 
 将 `S002` 换成你的样本目录名。确认恢复成功前请保留原件。
 
-[性能数据](https://welyt.github.io/biopack/#data) ·
+[与其他压缩工具对比](https://welyt.github.io/biopack/#data) ·
 [批量归档与恢复](https://welyt.github.io/biopack/lifecycle.html#views) ·
 [发布记录](https://github.com/welyt/biopack/releases)
 
