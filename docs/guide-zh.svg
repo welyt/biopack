@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1420" role="img"><title>BioPack 测序数据归档三问</title>
+<rect x="0" y="0" width="960" height="1420" rx="0" fill="#e8f2f1"/>
+<rect x="0" y="0" width="960" height="245" rx="0" fill="#112f3d"/>
+<rect x="60" y="38" width="39" height="39" rx="9" fill="#008575"/>
+<rect x="69" y="47" width="22" height="4" rx="1" fill="#c0f8df"/>
+<rect x="69" y="55" width="17" height="4" rx="1" fill="#c0f8df"/>
+<rect x="69" y="63" width="12" height="4" rx="1" fill="#c0f8df"/>
+<text x="112" y="70" font-family="system-ui,sans-serif" font-weight="750" font-size="32" fill="#ffffff" text-anchor="start">BioPack</text>
+<text x="60" y="143" font-family="system-ui,sans-serif" font-weight="760" font-size="50" fill="#ffffff" text-anchor="start">一份 WGS，三个归档问题</text>
+<text x="62" y="189" font-family="system-ui,sans-serif" font-weight="500" font-size="23" fill="#acf2de" text-anchor="start">人类全基因组测序   /   800 万对读段   /   FASTQ.gz + BAM</text>
+<path d="M626 54.00v0.00" stroke="#397580" stroke-width="2"/><circle cx="626" cy="54.00" r="2.1" fill="#9aefcd"/><circle cx="626" cy="54.00" r="2.1" fill="#ffe09a"/>
+<path d="M632 49.85v8.31" stroke="#397580" stroke-width="2"/><circle cx="632" cy="58.15" r="2.1" fill="#9aefcd"/><circle cx="632" cy="49.85" r="2.1" fill="#ffe09a"/>
+<path d="M638 45.84v16.32" stroke="#397580" stroke-width="2"/><circle cx="638" cy="62.16" r="2.1" fill="#9aefcd"/><circle cx="638" cy="45.84" r="2.1" fill="#ffe09a"/>
+<path d="M644 42.13v23.74" stroke="#397580" stroke-width="2"/><circle cx="644" cy="65.87" r="2.1" fill="#9aefcd"/><circle cx="644" cy="42.13" r="2.1" fill="#ffe09a"/>
+<path d="M650 38.84v30.31" stroke="#397580" stroke-width="2"/><circle cx="650" cy="69.16" r="2.1" fill="#9aefcd"/><circle cx="650" cy="38.84" r="2.1" fill="#ffe09a"/>
+<path d="M656 36.10v35.79" stroke="#397580" stroke-width="2"/><circle cx="656" cy="71.90" r="2.1" fill="#9aefcd"/><circle cx="656" cy="36.10" r="2.1" fill="#ffe09a"/>
+<path d="M662 34.01v39.98" stroke="#397580" stroke-width="2"/><circle cx="662" cy="73.99" r="2.1" fill="#9aefcd"/><circle cx="662" cy="34.01" r="2.1" fill="#ffe09a"/>
+<path d="M668 32.63v42.73" stroke="#397580" stroke-width="2"/><circle cx="668" cy="75.37" r="2.1" fill="#9aefcd"/><circle cx="668" cy="32.63" r="2.1" fill="#ffe09a"/>
+<path d="M674 32.03v43.94" stroke="#397580" stroke-width="2"/><circle cx="674" cy="75.97" r="2.1" fill="#9aefcd"/><circle cx="674" cy="32.03" r="2.1" fill="#ffe09a"/>
+<path d="M680 32.21v43.57" stroke="#397580" stroke-width="2"/><circle cx="680" cy="75.79" r="2.1" fill="#9aefcd"/><circle cx="680" cy="32.21" r="2.1" fill="#ffe09a"/>
+<path d="M686 33.18v41.64" stroke="#397580" stroke-width="2"/><circle cx="686" cy="74.82" r="2.1" fill="#9aefcd"/><circle cx="686" cy="33.18" r="2.1" fill="#ffe09a"/>
+<path d="M692 34.90v38.20" stroke="#397580" stroke-width="2"/><circle cx="692" cy="73.10" r="2.1" fill="#9aefcd"/><circle cx="692" cy="34.90" r="2.1" fill="#ffe09a"/>
+<path d="M698 37.30v33.39" stroke="#397580" stroke-width="2"/><circle cx="698" cy="70.70" r="2.1" fill="#9aefcd"/><circle cx="698" cy="37.30" r="2.1" fill="#ffe09a"/>
+<path d="M704 40.31v27.38" stroke="#397580" stroke-width="2"/><circle cx="704" cy="67.69" r="2.1" fill="#9aefcd"/><circle cx="704" cy="40.31" r="2.1" fill="#ffe09a"/>
+<path d="M710 43.81v20.38" stroke="#397580" stroke-width="2"/><circle cx="710" cy="64.19" r="2.1" fill="#9aefcd"/><circle cx="710" cy="43.81" r="2.1" fill="#ffe09a"/>
+<path d="M716 47.68v12.65" stroke="#397580" stroke-width="2"/><circle cx="716" cy="60.32" r="2.1" fill="#9aefcd"/><circle cx="716" cy="47.68" r="2.1" fill="#ffe09a"/>
+<path d="M722 51.77v4.46" stroke="#397580" stroke-width="2"/><circle cx="722" cy="56.23" r="2.1" fill="#9aefcd"/><circle cx="722" cy="51.77" r="2.1" fill="#ffe09a"/>
+<path d="M728 55.94v-3.88" stroke="#397580" stroke-width="2"/><circle cx="728" cy="52.06" r="2.1" fill="#9aefcd"/><circle cx="728" cy="55.94" r="2.1" fill="#ffe09a"/>
+<path d="M734 60.05v-12.09" stroke="#397580" stroke-width="2"/><circle cx="734" cy="47.95" r="2.1" fill="#9aefcd"/><circle cx="734" cy="60.05" r="2.1" fill="#ffe09a"/>
+<path d="M740 63.93v-19.86" stroke="#397580" stroke-width="2"/><circle cx="740" cy="44.07" r="2.1" fill="#9aefcd"/><circle cx="740" cy="63.93" r="2.1" fill="#ffe09a"/>
+<path d="M746 67.46v-26.92" stroke="#397580" stroke-width="2"/><circle cx="746" cy="40.54" r="2.1" fill="#9aefcd"/><circle cx="746" cy="67.46" r="2.1" fill="#ffe09a"/>
+<path d="M752 70.51v-33.01" stroke="#397580" stroke-width="2"/><circle cx="752" cy="37.49" r="2.1" fill="#9aefcd"/><circle cx="752" cy="70.51" r="2.1" fill="#ffe09a"/>
+<path d="M758 72.96v-37.91" stroke="#397580" stroke-width="2"/><circle cx="758" cy="35.04" r="2.1" fill="#9aefcd"/><circle cx="758" cy="72.96" r="2.1" fill="#ffe09a"/>
+<path d="M764 74.72v-41.45" stroke="#397580" stroke-width="2"/><circle cx="764" cy="33.28" r="2.1" fill="#9aefcd"/><circle cx="764" cy="74.72" r="2.1" fill="#ffe09a"/>
+<path d="M770 75.75v-43.49" stroke="#397580" stroke-width="2"/><circle cx="770" cy="32.25" r="2.1" fill="#9aefcd"/><circle cx="770" cy="75.75" r="2.1" fill="#ffe09a"/>
+<path d="M776 75.98v-43.97" stroke="#397580" stroke-width="2"/><circle cx="776" cy="32.02" r="2.1" fill="#9aefcd"/><circle cx="776" cy="75.98" r="2.1" fill="#ffe09a"/>
+<path d="M782 75.43v-42.87" stroke="#397580" stroke-width="2"/><circle cx="782" cy="32.57" r="2.1" fill="#9aefcd"/><circle cx="782" cy="75.43" r="2.1" fill="#ffe09a"/>
+<path d="M788 74.11v-40.22" stroke="#397580" stroke-width="2"/><circle cx="788" cy="33.89" r="2.1" fill="#9aefcd"/><circle cx="788" cy="74.11" r="2.1" fill="#ffe09a"/>
+<path d="M794 72.06v-36.12" stroke="#397580" stroke-width="2"/><circle cx="794" cy="35.94" r="2.1" fill="#9aefcd"/><circle cx="794" cy="72.06" r="2.1" fill="#ffe09a"/>
+<path d="M800 69.37v-30.73" stroke="#397580" stroke-width="2"/><circle cx="800" cy="38.63" r="2.1" fill="#9aefcd"/><circle cx="800" cy="69.37" r="2.1" fill="#ffe09a"/>
+<path d="M806 66.12v-24.23" stroke="#397580" stroke-width="2"/><circle cx="806" cy="41.88" r="2.1" fill="#9aefcd"/><circle cx="806" cy="66.12" r="2.1" fill="#ffe09a"/>
+<path d="M812 62.43v-16.86" stroke="#397580" stroke-width="2"/><circle cx="812" cy="45.57" r="2.1" fill="#9aefcd"/><circle cx="812" cy="62.43" r="2.1" fill="#ffe09a"/>
+<path d="M818 58.44v-8.88" stroke="#397580" stroke-width="2"/><circle cx="818" cy="49.56" r="2.1" fill="#9aefcd"/><circle cx="818" cy="58.44" r="2.1" fill="#ffe09a"/>
+<path d="M824 54.29v-0.58" stroke="#397580" stroke-width="2"/><circle cx="824" cy="53.71" r="2.1" fill="#9aefcd"/><circle cx="824" cy="54.29" r="2.1" fill="#ffe09a"/>
+<path d="M830 50.13v7.74" stroke="#397580" stroke-width="2"/><circle cx="830" cy="57.87" r="2.1" fill="#9aefcd"/><circle cx="830" cy="50.13" r="2.1" fill="#ffe09a"/>
+<path d="M836 46.11v15.78" stroke="#397580" stroke-width="2"/><circle cx="836" cy="61.89" r="2.1" fill="#9aefcd"/><circle cx="836" cy="46.11" r="2.1" fill="#ffe09a"/>
+<path d="M842 42.37v23.25" stroke="#397580" stroke-width="2"/><circle cx="842" cy="65.63" r="2.1" fill="#9aefcd"/><circle cx="842" cy="42.37" r="2.1" fill="#ffe09a"/>
+<path d="M848 39.06v29.89" stroke="#397580" stroke-width="2"/><circle cx="848" cy="68.94" r="2.1" fill="#9aefcd"/><circle cx="848" cy="39.06" r="2.1" fill="#ffe09a"/>
+<path d="M854 36.28v35.45" stroke="#397580" stroke-width="2"/><circle cx="854" cy="71.72" r="2.1" fill="#9aefcd"/><circle cx="854" cy="36.28" r="2.1" fill="#ffe09a"/>
+<path d="M860 34.13v39.73" stroke="#397580" stroke-width="2"/><circle cx="860" cy="73.87" r="2.1" fill="#9aefcd"/><circle cx="860" cy="34.13" r="2.1" fill="#ffe09a"/>
+<path d="M866 32.71v42.59" stroke="#397580" stroke-width="2"/><circle cx="866" cy="75.29" r="2.1" fill="#9aefcd"/><circle cx="866" cy="32.71" r="2.1" fill="#ffe09a"/>
+<path d="M872 32.05v43.91" stroke="#397580" stroke-width="2"/><circle cx="872" cy="75.95" r="2.1" fill="#9aefcd"/><circle cx="872" cy="32.05" r="2.1" fill="#ffe09a"/>
+<path d="M878 32.17v43.65" stroke="#397580" stroke-width="2"/><circle cx="878" cy="75.83" r="2.1" fill="#9aefcd"/><circle cx="878" cy="32.17" r="2.1" fill="#ffe09a"/>
+<path d="M884 33.09v41.82" stroke="#397580" stroke-width="2"/><circle cx="884" cy="74.91" r="2.1" fill="#9aefcd"/><circle cx="884" cy="33.09" r="2.1" fill="#ffe09a"/>
+<path d="M890 34.76v38.49" stroke="#397580" stroke-width="2"/><circle cx="890" cy="73.24" r="2.1" fill="#9aefcd"/><circle cx="890" cy="34.76" r="2.1" fill="#ffe09a"/>
+<path d="M896 37.12v33.77" stroke="#397580" stroke-width="2"/><circle cx="896" cy="70.88" r="2.1" fill="#9aefcd"/><circle cx="896" cy="37.12" r="2.1" fill="#ffe09a"/>
+<path d="M902 40.08v27.83" stroke="#397580" stroke-width="2"/><circle cx="902" cy="67.92" r="2.1" fill="#9aefcd"/><circle cx="902" cy="40.08" r="2.1" fill="#ffe09a"/>
+<path d="M908 43.55v20.89" stroke="#397580" stroke-width="2"/><circle cx="908" cy="64.45" r="2.1" fill="#9aefcd"/><circle cx="908" cy="43.55" r="2.1" fill="#ffe09a"/>
+<rect x="36" y="218" width="888" height="397" rx="26" fill="#ffffff"/>
+<g transform="translate(62 237) scale(1.18)">
+ <ellipse cx="40" cy="75" rx="26" ry="4" fill="#12364a" opacity=".10"/>
+ <g fill="#fff" stroke="#153645" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="12" y="29" width="56" height="41" rx="8" fill="#ffb039"/>
+ <rect x="12" y="29" width="56" height="35" rx="6" fill="#ffdb70" stroke="none"/>
+ <path d="M9 30l10-13q2-3 7-3h28q4 0 7 4l9 12" fill="#fff0aa"/>
+ <rect x="8" y="28" width="64" height="10" rx="4" fill="#ffb24c"/>
+ <path d="M35 14h10l3 14v15l-8-4-8 4V28Z" fill="#fff6da" stroke-width="2.6"/>
+ <path d="M40 8V3m-9 7-4-5m22 5 4-5" stroke-width="2.6"/><g transform="translate(0 51)">
+ <g fill="#153645" stroke="none"><ellipse cx="31" rx="2.7" ry="4"/><ellipse cx="49" rx="2.7" ry="4"/></g>
+ <path d="M36 4q4 6 8 0" fill="none" stroke-width="2.8"/>
+ <path d="M23 5h4m26 0h4" stroke="#fa857a" stroke-width="4"/></g>
+ <path d="M70 5l2.5 6.5L79 14l-6.5 2.5L70 23l-2.5-6.5L61 14l6.5-2.5Z" fill="#ffe55c" stroke-width="2.3"/>
+ <circle cx="10" cy="22" r="2.3" fill="#153645" stroke="none"/></g></g>
+<text x="183" y="267" font-family="system-ui,sans-serif" font-weight="750" font-size="20" fill="#006e65" text-anchor="start">01   /   存储成本</text>
+<text x="183" y="311" font-family="system-ui,sans-serif" font-weight="750" font-size="32" fill="#112f3d" text-anchor="start">已经压过的 FASTQ.gz，还能省多少？</text>
+<text x="78" y="388" font-family="system-ui,sans-serif" font-weight="650" font-size="22" fill="#112f3d" text-anchor="start">无参归档</text>
+<rect x="284" y="364" width="379" height="28" rx="7" fill="#e4efef"/>
+<rect x="284" y="364" width="246.35" height="28" rx="7" fill="#0d9d88"/>
+<text x="878" y="388" font-family="system-ui,sans-serif" font-weight="760" font-size="30" fill="#006e65" text-anchor="end">节省 65%</text>
+<text x="78" y="469" font-family="system-ui,sans-serif" font-weight="650" font-size="22" fill="#112f3d" text-anchor="start">有参归档</text>
+<rect x="284" y="445" width="379" height="28" rx="7" fill="#e4efef"/>
+<rect x="284" y="445" width="314.57" height="28" rx="7" fill="#00675c"/>
+<text x="878" y="469" font-family="system-ui,sans-serif" font-weight="760" font-size="30" fill="#006e65" text-anchor="end">节省 83%</text>
+<text x="78" y="550" font-family="system-ui,sans-serif" font-weight="650" font-size="20" fill="#112f3d" text-anchor="start">还要保留 BAM？有参联合归档比两种文件分开压缩再省 38%。</text>
+<text x="78" y="588" font-family="system-ui,sans-serif" font-weight="470" font-size="20" fill="#40616b" text-anchor="start">单样本实测，输入由 gzip -1 生成，参考和索引另计。</text>
+<rect x="36" y="635" width="888" height="333" rx="26" fill="#ffffff"/>
+<g transform="translate(62 654) scale(1.18)">
+ <ellipse cx="40" cy="75" rx="26" ry="4" fill="#12364a" opacity=".10"/>
+ <g fill="#fff" stroke="#153645" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="9" y="18" width="62" height="50" rx="10" fill="#29b39d"/>
+ <rect x="9" y="14" width="62" height="48" rx="9" fill="#99f2d6"/>
+ <path d="M10 29h60M18 22h1m7 0h1m7 0h1"/>
+ <path d="M16 37l5 4-5 4m5 4h4" stroke-width="2.7" fill="none"/>
+ <path d="M56 38h6" stroke="white" stroke-width="4"/>
+ <path d="M26 69l-4 5m32-5 4 5"/><g transform="translate(0 44)">
+ <g fill="#153645" stroke="none"><ellipse cx="31" rx="2.7" ry="4"/><ellipse cx="49" rx="2.7" ry="4"/></g>
+ <path d="M36 4q4 6 8 0" fill="none" stroke-width="2.8"/>
+ <path d="M23 5h4m26 0h4" stroke="#fa857a" stroke-width="4"/></g>
+ <path d="M70 5l2.5 6.5L79 14l-6.5 2.5L70 23l-2.5-6.5L61 14l6.5-2.5Z" fill="#ffe55c" stroke-width="2.3"/>
+ <circle cx="10" cy="22" r="2.3" fill="#153645" stroke="none"/></g></g>
+<text x="183" y="684" font-family="system-ui,sans-serif" font-weight="750" font-size="20" fill="#006e65" text-anchor="start">02   /   使用体验</text>
+<text x="183" y="728" font-family="system-ui,sans-serif" font-weight="750" font-size="32" fill="#112f3d" text-anchor="start">归档后，原来的分析流程还能用吗？</text>
+<rect x="78" y="759" width="804" height="103" rx="15" fill="#112f3d"/>
+<text x="101" y="799" font-family="system-ui,sans-serif" font-weight="620" font-size="22" fill="#9dedcf" text-anchor="start">归档前</text>
+<text x="239" y="799" font-family="monospace" font-weight="550" font-size="24" fill="#ffffff" text-anchor="start">$ zcat raw/R1.fastq.gz</text>
+<text x="101" y="839" font-family="system-ui,sans-serif" font-weight="620" font-size="22" fill="#9dedcf" text-anchor="start">归档后</text>
+<text x="239" y="839" font-family="monospace" font-weight="550" font-size="24" fill="#ffffff" text-anchor="start">$ zcat raw/R1.fastq.gz</text>
+<text x="78" y="904" font-family="system-ui,sans-serif" font-weight="600" font-size="22" fill="#112f3d" text-anchor="start">单独归档双端 FASTQ 并配置 Bash 后，同一条命令能读原路径。</text>
+<text x="78" y="940" font-family="system-ui,sans-serif" font-weight="450" font-size="21" fill="#40616b" text-anchor="start">不支持直接读取的工具，先恢复文件再运行。</text>
+<rect x="36" y="988" width="888" height="350" rx="26" fill="#ffffff"/>
+<g transform="translate(62 1007) scale(1.18)">
+ <ellipse cx="40" cy="75" rx="26" ry="4" fill="#12364a" opacity=".10"/>
+ <g fill="#fff" stroke="#153645" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M40 9Q54 19 69 20v17q0 24-29 37Q11 61 11 37V20Q26 19 40 9Z" fill="#62acee"/>
+ <path d="M40 16q13 8 22 9v12q0 20-22 30-22-10-22-30V25q12-2 22-9Z" fill="#b4e6ff" stroke="none"/>
+ <path d="M33 28l5 5 10-11" stroke="#16788a" stroke-width="4.3" fill="none"/>
+ <path d="M20 31v6" stroke-width="4" stroke="#fff"/><g transform="translate(0 44)">
+ <g fill="#153645" stroke="none"><ellipse cx="31" rx="2.7" ry="4"/><ellipse cx="49" rx="2.7" ry="4"/></g>
+ <path d="M36 4q4 6 8 0" fill="none" stroke-width="2.8"/>
+ <path d="M23 5h4m26 0h4" stroke="#fa857a" stroke-width="4"/></g>
+ <path d="M70 5l2.5 6.5L79 14l-6.5 2.5L70 23l-2.5-6.5L61 14l6.5-2.5Z" fill="#ffe55c" stroke-width="2.3"/>
+ <circle cx="10" cy="22" r="2.3" fill="#153645" stroke="none"/></g></g>
+<text x="183" y="1037" font-family="system-ui,sans-serif" font-weight="750" font-size="20" fill="#006e65" text-anchor="start">03   /   数据安全</text>
+<text x="183" y="1081" font-family="system-ui,sans-serif" font-weight="750" font-size="32" fill="#112f3d" text-anchor="start">数据能完整恢复吗？长期保存要留什么？</text>
+<rect x="78" y="1111" width="391" height="89" rx="12" fill="#eef7f4"/>
+<text x="98" y="1146" font-family="system-ui,sans-serif" font-weight="750" font-size="23" fill="#112f3d" text-anchor="start">FASTQ</text>
+<text x="98" y="1180" font-family="system-ui,sans-serif" font-weight="570" font-size="22" fill="#006e65" text-anchor="start">双端原文一致</text>
+<circle cx="424" cy="1155" r="23" fill="#087765"/><path d="M413 1155l8 8 15-17" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<rect x="490" y="1111" width="391" height="89" rx="12" fill="#eef7f4"/>
+<text x="510" y="1146" font-family="system-ui,sans-serif" font-weight="750" font-size="23" fill="#112f3d" text-anchor="start">BAM</text>
+<text x="510" y="1180" font-family="system-ui,sans-serif" font-weight="570" font-size="22" fill="#006e65" text-anchor="start">解压字节一致</text>
+<circle cx="836" cy="1155" r="23" fill="#087765"/><path d="M825 1155l8 8 15-17" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="78" y="1243" font-family="system-ui,sans-serif" font-weight="680" font-size="23" fill="#112f3d" text-anchor="start">另存备份，保留恢复程序，定期试恢复。</text>
+<text x="78" y="1280" font-family="system-ui,sans-serif" font-weight="500" font-size="22" fill="#112f3d" text-anchor="start">有参归档还需保留完全匹配的参考。</text>
+<text x="78" y="1314" font-family="system-ui,sans-serif" font-weight="470" font-size="20" fill="#40616b" text-anchor="start">若交付要求原压缩文件的校验值，请保留原件。</text>
+<text x="54" y="1390" font-family="system-ui,sans-serif" font-weight="760" font-size="20" fill="#006e65" text-anchor="start">BioPack    /    WGS</text>
+<text x="902" y="1390" font-family="system-ui,sans-serif" font-weight="550" font-size="20" fill="#40616b" text-anchor="end">welyt.github.io/biopack</text>
+</svg>

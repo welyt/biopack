@@ -203,7 +203,7 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 }
 @media(max-width:640px){
  header:has(+ main .wgs-intro) nav a:not(:first-child,:last-child){display:none}
- .sizes tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sizes tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .sizes th:first-child{grid-column:1/-1;padding:.5rem .7rem 0}
  .sizes thead th:first-child{position:absolute;clip-path:inset(100%)}
  .sizes th:not(:first-child),.sizes td{text-align:center}
@@ -214,6 +214,39 @@ body{background:linear-gradient(#edf8f3,transparent 38rem),var(--paper)}
 
 .life #handoff{overflow-wrap:anywhere}
 :lang(zh-CN) .storage-grid strong{white-space:nowrap}
+body:has(.questions){background:#f6f8f7}
+header:has(+ main .questions){padding:1rem 0}
+.questions{display:grid;grid-template-columns:1fr 1fr;gap:1.35rem;margin:0 0 2.5rem}
+.questions #storage{grid-column:1/-1;border:none;padding:3rem 0 .4rem}
+.questions #storage h1{font-size:clamp(2rem,3.9vw,3.4rem);letter-spacing:-.045em;line-height:1.15;margin:.85rem 0}
+.questions #storage h2{font-weight:500;font-size:1.23rem;color:#415965}
+.questions #storage .storage-grid{gap:4%;grid-template-columns:1fr 1fr}
+.questions #storage .chart{display:block;width:100%;height:auto}
+.questions .savings{display:flex;align-items:baseline;gap:.55rem;line-height:1.35;font-size:.92rem}
+.questions .savings strong{font-size:clamp(1.8rem,3.3vw,3rem);color:#006e63;letter-spacing:-.05em}
+.questions .savings strong+strong{margin-left:1rem}
+.questions #storage summary{font-size:.94rem}
+.questions #workflow,.questions #safety{display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid #d6e4e0;padding:1.65rem 1.9rem}
+.questions #workflow h2,.questions #safety h2{font-size:clamp(1.15rem,1.68vw,1.45rem);margin:.5rem 0}
+.questions section>a{margin-top:auto;padding-top:.8rem;font-weight:600;text-decoration:none}
+.questions .kicker{font-size:.82rem}
+@media(max-width:940px){
+ .questions #storage .storage-grid,.questions{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .questions #storage .chart{max-width:600px}
+ .questions #storage{padding-top:1.4rem}
+ .questions #storage h2{font-size:1.02rem}
+ .questions #workflow,.questions #safety{padding:1.2rem}
+ .questions .savings{font-size:.8rem;gap:.4rem}
+ .questions .savings strong+strong{margin-left:.3rem}
+ .questions .actions{margin-top:1.1rem;font-size:.92rem;gap:1rem}
+ header:has(+ main .questions) nav a:not(:first-child,:last-child){display:none}
+}
+.questions .kicker{display:flex;align-items:center;gap:.7rem;letter-spacing:.12em}
+.questions .mascot{width:54px;height:54px;flex:none}
+.questions #storage .kicker{margin-bottom:.5rem}
+.questions #storage h1{margin-top:.35rem}
+.questions #storage h2{margin-top:.8rem}
+@media(max-width:560px){.questions .mascot{width:43px;height:43px}}
 </style></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>

@@ -5,24 +5,22 @@
 <link rel="canonical" href="https://welyt.github.io/biopack/index-en.html"><meta property="og:url" content="https://welyt.github.io/biopack/index-en.html"><meta property="og:type" content="website"><meta property="og:site_name" content="BioPack"><link rel="alternate" hreflang="x-default" href="https://welyt.github.io/biopack/index-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack/index.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack/index-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="index.html">中文</a></nav></header>
 <main>
-<div class="wgs-intro"><div><div class="kicker">BIOPACK　/　FASTQ + BAM</div>
-<h1>Lossless WGS archiving</h1>
-<p>One human genome, 8 million read pairs and the BAM generated from those reads.</p></div>
-<div class="actions"><a class="btn" href="#install">Get started →</a><a href="wgs-en.html">Test details</a><a href="https://github.com/welyt/biopack#readme">GitHub</a></div></div>
 <div class="questions">
-        <section id="storage"><div class="kicker">01　STORAGE COST</div>
-        <h2>How much smaller can gzipped FASTQ get?</h2>
-        <div class="storage-grid"><div><p>The two FASTQ.gz files totaled 1.28 GB. Archiving without a reference took <strong>449 MB (65% less)</strong>. With a matching reference, the archive took <strong>213 MB (83% less)</strong>.</p>
-        <p class="scope">Inputs used gzip -1. Shared references and indexes are excluded. Savings vary by library and gzip settings.</p></div>
-        <div class="capacities"><div class="capacity"><span>Original FASTQ.gz</span><b>1.28 GB</b><i style="width:100.00%"></i></div><div class="capacity"><span>No reference</span><b>449 MB</b><i style="width:35.04%"></i></div><div class="capacity"><span>With reference</span><b>213 MB</b><i style="width:16.59%"></i></div></div></div><details><summary>What if I keep BAM or both formats?</summary><div class="sizes"><table>
-        <thead><tr><th>Files</th><th>Input</th><th>No reference</th><th>With reference</th></tr></thead>
-        <tbody><tr><th>FASTQ.gz</th><td>1.28 GB</td><td>449 MB (−65%)</td><td>213 MB (−83%)</td></tr><tr><th>BAM</th><td>1.36 GB</td><td>704 MB (−48%)</td><td>266 MB (−80%)</td></tr><tr><th>FASTQ.gz + BAM</th><td>2.64 GB</td><td>730 MB (−72%)</td><td>296 MB (−89%)</td></tr></tbody></table></div>
-        <p>Keeping both formats? A joint archive reuses shared reads. With a reference, the separate archives totaled 478 MB and the joint archive took 296 MB, saving another 38%.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
-        <section id="workflow"><div class="kicker">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
+        <section id="storage"><div class="storage-grid"><div>
+        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">HUMAN WGS　 /　 8 MILLION PAIRS</div>
+        <h1>Lossless sequencing data compression</h1><h2>How much smaller can gzipped FASTQ get?</h2>
+        <p class="savings"><strong>65%</strong> saved without a reference <strong>83%</strong> saved with a reference</p>
+        <p class="scope">One WGS sample, gzip -1. Excludes reference and index storage.</p>
+        <div class="actions"><a class="btn" href="#install">Get started →</a><a href="guide-en.svg">Visual guide</a><a href="wgs-en.html">WGS test</a></div></div>
+        <img class="chart" width="640" height="368" src="wgs-en.svg" alt="FASTQ.gz savings of 65% without a reference and 83% with one"></div><details><summary>What if I keep BAM or both formats?</summary><div class="sizes"><table>
+        <thead><tr><th>Space saved</th><th>No reference</th><th>With reference</th></tr></thead>
+        <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
+        <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
+        <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
         <p><strong>Supported tools can use the same commands and paths.</strong> After enabling Bash readers for this WGS pair, we read both FASTQ files with the original zcat command without manual extraction.</p>
         <p>Speed varies by tool. For unsupported tools, restore FASTQ.gz or BAM first, then run your usual pipeline.</p>
         <a href="lifecycle-en.html#views">Set up Bash readers →</a></section>
-        <section id="safety"><div class="kicker">03　DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
+        <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>This sample passed lossless recovery checks.</strong> Both FASTQ mates matched the original text byte for byte, including names, sequences, quality scores and order. Decompressed BAM bytes matched too. Compressed file checksums may change.</p>
         <p><strong>Test recovery periodically.</strong> Keep a separate backup and the matching reader. Reference-based archives also need the exact reference.</p>
         <a href="recovery-en.html">Verify your sample →</a></section></div>
@@ -36,8 +34,8 @@
 <p>Once Bash is configured, supported commands can read archived FASTQ files at their original paths. Speed varies by tool. <a href="lifecycle-en.html#view-measurements">Examples and limits →</a></p></section>
 <section id="philosophy"><h2>Batch migration</h2><div class="journey">
 <div><b>01　Plan the move</b><p>Sample reads locally for an HTML size and cost estimate.</p></div>
-<div><b>02　Audit every batch</b><p>Pair files, retry jobs and find gaps. Migration keeps originals by default.</p></div>
-<div><b>03　Verify the handoff</b><p>Export an offline kit for independent checks against a trusted digest.</p></div>
+<div><b>Audit every batch</b><p>Pair files, retry jobs and find gaps. Migration keeps originals by default.</p></div>
+<div><b>Verify the handoff</b><p>Export an offline kit for independent checks against a trusted digest.</p></div>
 </div>
 <div class="actions" style="margin:0 0 2rem"><a href="lifecycle-en.html#batch">Batch guide →</a><a href="lifecycle-en.html#review">Inspect a report →</a><a href="lifecycle-en.html#handoff">Recovery guide →</a></div></section>
 </details>

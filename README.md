@@ -1,12 +1,15 @@
 # BioPack
 
-[Documentation](https://welyt.github.io/biopack/index-en.html) · [Downloads](https://github.com/welyt/biopack/releases/latest) · [简体中文](README.zh-CN.md)
+[Visual guide](https://welyt.github.io/biopack/guide-en.svg) · [Documentation](https://welyt.github.io/biopack/index-en.html) · [Downloads](https://github.com/welyt/biopack/releases/latest) · [简体中文](README.zh-CN.md)
 
 BioPack compresses FASTQ and BAM losslessly. We tested one human whole-genome sequencing (WGS) sample with 8 million read pairs and the BAM generated from those reads.
 
-## How much smaller can gzipped FASTQ get?
+## <img src="docs/archive.svg" width="38" height="38" align="absmiddle" alt=""> How much smaller can gzipped FASTQ get?
 
-**1.28 GB of FASTQ.gz took 449 MB without a reference or 213 MB with one.**
+![FASTQ.gz savings of 65% without a reference and 83% with one](docs/wgs-en.svg)
+
+<details>
+<summary>See savings for BAM and joint archives</summary>
 
 | Space saved | No ref. | With ref. |
 |---|---:|---:|
@@ -16,15 +19,17 @@ BioPack compresses FASTQ and BAM losslessly. We tested one human whole-genome se
 
 Keeping FASTQ.gz + BAM together? `pack --bundle` reuses shared reads. With a reference, this saved **38%** over separate archives for this sample.
 
+</details>
+
 [Test conditions](https://welyt.github.io/biopack/wgs-en.html) · Inputs used `gzip -1`. Sizes exclude shared references and indexes. Savings vary by library and gzip settings.
 
-## Can I keep using my analysis pipeline?
+## <img src="docs/shell.svg" width="38" height="38" align="absmiddle" alt=""> Can I keep using my analysis pipeline?
 
 **Supported tools can keep the same commands and paths.** After [enabling Bash readers](https://welyt.github.io/biopack/lifecycle-en.html#views) for this FASTQ pair, we read both mates with the original `zcat` command without manual extraction.
 
 For unsupported tools, restore FASTQ.gz or BAM first, then run your usual pipeline.
 
-## Can I recover everything, even years later?
+## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> Can I recover everything, even years later?
 
 **We verified lossless recovery on this sample.** Read names, sequences, qualities and order matched. The decompressed BAM matched byte for byte. Compressed file checksums can change.
 
