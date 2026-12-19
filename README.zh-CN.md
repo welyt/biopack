@@ -2,7 +2,7 @@
 
 [一图看懂](https://welyt.github.io/biopack/guide-zh.svg) · [使用文档](https://welyt.github.io/biopack/) · [下载](https://github.com/welyt/biopack/releases/latest) · [English](README.md)
 
-BioPack 无损压缩 FASTQ 和 BAM。下面用一份 WGS 数据演示归档、分析和恢复。
+BioPack 是一款无损压缩 FASTQ 和 BAM 的商业软件。**学术使用免费**，企业可[免费试用 30 天](https://welyt.github.io/biopack/#commercial)。
 
 ## <img src="docs/archive.svg" width="38" height="38" align="absmiddle" alt=""> 已经压缩的 FASTQ.gz 还能节省多少空间？
 
@@ -55,4 +55,6 @@ biopack unpack wgs.bp -o restored/ -t 8
 
 ## 许可与支持
 
-[Apache 2.0](LICENSE) · [问题反馈](https://github.com/welyt/biopack/issues) · [部署支持](mailto:weliuyuting@qq.com)
+[企业试用与授权咨询](mailto:weliuyuting@qq.com) · [问题反馈](https://github.com/welyt/biopack/issues)
+
+已按 [Apache 2.0](LICENSE) 发布的软件仍适用原许可。

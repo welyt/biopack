@@ -2,7 +2,7 @@
 
 [Visual guide](https://welyt.github.io/biopack/guide-en.svg) · [Documentation](https://welyt.github.io/biopack/index-en.html) · [Downloads](https://github.com/welyt/biopack/releases/latest) · [简体中文](README.zh-CN.md)
 
-BioPack compresses FASTQ and BAM losslessly. Follow one WGS sample from archiving through analysis and recovery.
+BioPack is commercial software for lossless FASTQ and BAM compression. **Free for academic use.** Businesses can [request a free 30-day trial](https://welyt.github.io/biopack/index-en.html#commercial).
 
 ## <img src="docs/archive.svg" width="38" height="38" align="absmiddle" alt=""> How much smaller can gzipped FASTQ get?
 
@@ -55,4 +55,6 @@ biopack unpack wgs.bp -o restored/ -t 8
 
 ## License and support
 
-[Apache 2.0](LICENSE) · [Issues](https://github.com/welyt/biopack/issues) · [Deployment support](mailto:weliuyuting@qq.com)
+[Trials and commercial licensing](mailto:weliuyuting@qq.com) · [Issues](https://github.com/welyt/biopack/issues)
+
+Software released under [Apache 2.0](LICENSE) remains under that license.
