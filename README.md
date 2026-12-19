@@ -2,9 +2,14 @@
 
 [Documentation](https://welyt.github.io/biopack/index-en.html) · [Downloads](https://github.com/welyt/biopack/releases/latest) · [简体中文](README.zh-CN.md)
 
-BioPack is a command-line tool for compressing FASTQ files and archiving BAM files
-on Linux x86-64. It runs locally. You can restore a single sample from a project
-or read archived FASTQ files through familiar paths with an optional Bash integration.
+BioPack compresses FASTQ and archives BAM locally on Linux x86-64.
+
+- **Running out of disk space?** In a test of 14 paired FASTQ datasets, 15.80 GB of gzip files fit into 5.07 GB of self-contained archives.
+- **Rerunning one sample?** Restore just its directory instead of unpacking the whole project.
+- **Scripts expect the original paths?** Optional Bash readers let supported tools read archived FASTQ at those paths.
+- **Ready to remove the originals?** Verify both mates byte for byte against the decompressed originals first.
+
+Most test inputs used fast gzip compression (`gzip -1`). [Check the benchmark](https://welyt.github.io/biopack/index-en.html#data) and test a representative sample from your own project.
 
 ## Quick start
 
@@ -35,15 +40,8 @@ installed the human reference separately. BioPack samples the input to decide
 whether to use it. Check `biopack info reads.bp --json` and keep the exact
 reference if recovery requires it.
 
-| Paired FASTQ benchmark | Result |
-| --- | ---: |
-| Inputs where automatic selection matched the smaller archive | 9 of 9 |
-| Self-contained archives | 4 |
-| Archives requiring the reference | 5 |
-
-We compared complete archives using both reference-free and forced-reference modes on the same
-inputs, using eight CPUs. Automatic selection takes extra time and can choose
-differently on other libraries. Reference storage and indexes are excluded.
+In 9 of 9 tests, automatic selection matched the smaller of the reference-free
+and forced-reference archives. Sampling adds time and results vary by library.
 
 [Performance data](https://welyt.github.io/biopack/index-en.html#data) ·
 [Batch workflows and recovery](https://welyt.github.io/biopack/lifecycle-en.html) ·

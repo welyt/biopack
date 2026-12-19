@@ -2,9 +2,14 @@
 
 [使用文档](https://welyt.github.io/biopack/) · [下载](https://github.com/welyt/biopack/releases/latest) · [English](README.md)
 
-BioPack 是在 Linux x86-64 上本地运行的 FASTQ 压缩与 BAM 归档工具。
-可以从项目归档中单独恢复一个样本，也可以启用 Bash 集成，
-沿用熟悉的文件路径读取归档里的 FASTQ。
+BioPack 在 Linux x86-64 服务器上就地压缩 FASTQ、归档 BAM。
+
+- **磁盘快满了？** 14 组双端 FASTQ.gz 从 15.80 GB 压到 5.07 GB，无需参考基因组。
+- **只重跑一个样本？** 按路径取回样本目录，省去解压整个项目的时间和临时空间。
+- **不想改分析脚本？** 启用 Bash 透明读取后，支持的工具可沿原路径读取归档中的 FASTQ。
+- **删原件前不放心？** 先将归档中的两端 FASTQ 与原文件解压后的内容逐字节核对。
+
+多数测试输入用 `gzip -1` 生成。可先看[测试条件](https://welyt.github.io/biopack/#data)，再用自己的样本试压。
 
 ## 快速开始
 
@@ -35,14 +40,8 @@ biopack unpack reads.bp -o restored/ -t 8
 `biopack info reads.bp --json` 查看恢复依赖。
 如果归档需要参考，请保留内容完全一致的参考序列。
 
-| 双端 FASTQ 实测 | 结果 |
-| --- | ---: |
-| 自动选择与较小归档一致 | 9 / 9 组 |
-| 可独立恢复 | 4 组 |
-| 恢复需要参考 | 5 组 |
-
-在相同输入和 8 CPU 下，分别进行无参打包和强制有参打包，再比较完整归档。
-自动选择需要额外试压，其他文库的结果可能不同。体积未计入参考和索引。
+实测 9 组，自动选择均与无参和强制有参中较小的归档一致。
+试压需要额外时间，结果因文库而异。
 
 [性能数据](https://welyt.github.io/biopack/#data) ·
 [批量归档与恢复](https://welyt.github.io/biopack/lifecycle.html) ·
