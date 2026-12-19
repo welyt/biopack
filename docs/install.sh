@@ -7,8 +7,8 @@ install_biopack() (
     views=no
     if [[ ${1:-} == --views ]]; then views=yes; shift; fi
     (( $# <= 1 )) || fail 'Usage: source install.sh [--views] [local-binary]'
-    version=6.2.0
-    digest=849f63998d28f86038deabc49028449c2a4346c8e95f07fc4fb0d2e8623e1aa7
+    version=6.3.0
+    digest=015a1e036f4d883a109f21fde91cfd2f0b006c86aaa7f5c4241609d034c2b947
     if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
