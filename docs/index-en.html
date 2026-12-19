@@ -15,9 +15,8 @@
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
         <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
-        <p><strong>BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. Alignment records matched exactly in a WGS subset test.</p>
+        <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
-        <p>For unsupported tools or joint archives, restore the files first.</p>
         <a href="lifecycle-en.html#bwa">Try BWA on archived reads →</a></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>Restored content matched byte for byte.</strong> We compared both FASTQ mates and the BAM after decompression. Keep the originals if delivery requires identical compressed file checksums.</p>

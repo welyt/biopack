@@ -17,9 +17,8 @@
         <pre>biopack pack --bundle wgs.bam wgs_R1.fastq.gz wgs_R2.fastq.gz -l 1 -b 32 -t 8 -o study.bp</pre>
         <a href="benchmarks.csv" download>Download measured sizes ↓</a></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
-        <p><strong>BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. Alignment records matched exactly in a WGS subset test.</p>
+        <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>We tested access with the first 20,000 read pairs and a segment from the start of the human reference. Alignment records matched byte for byte. Only the BWA executable path in the SAM @PG header differed.</p>
-        <p>For unsupported tools or joint archives, restore the files first.</p>
         <a href="lifecycle-en.html#bwa">Try BWA on archived reads →</a></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>Restored content matched byte for byte.</strong> We compared both FASTQ mates and the BAM after decompression. Keep the originals if delivery requires identical compressed file checksums.</p>

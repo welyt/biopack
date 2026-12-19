@@ -23,13 +23,11 @@ BioPack 无损压缩 FASTQ 和 BAM。下面用一份 WGS 数据演示归档、�
 
 ## <img src="docs/shell.svg" width="38" height="38" align="absmiddle" alt=""> 归档后能否继续使用现有分析流程？
 
-**BWA 可以沿用原命令和文件路径。** [启用原路径读取](https://welyt.github.io/biopack/lifecycle.html#bwa)后，无需手动解压双端 FASTQ。WGS 抽样测试中，归档前后的比对记录完全一致。
+**BWA 等分析工具可以沿用原命令和文件路径。** [启用原路径读取](https://welyt.github.io/biopack/lifecycle.html#bwa)后，无需手动解压双端 FASTQ。在 WGS 抽样测试中，归档前后 BWA 输出的比对记录完全一致。
 
 ```bash
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
-
-使用联合归档或不支持直接读取的工具时，请先恢复所需文件。
 
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> 能否完整无损恢复，长期保存是否可靠？
 

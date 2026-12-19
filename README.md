@@ -23,13 +23,11 @@ Keeping FASTQ.gz + BAM together? `pack --bundle` reuses shared reads. With a ref
 
 ## <img src="docs/shell.svg" width="38" height="38" align="absmiddle" alt=""> Can I keep using my analysis pipeline?
 
-**BWA can use the same command and paths.** [Enable access at the original paths](https://welyt.github.io/biopack/lifecycle-en.html#bwa) to read paired FASTQ without manual extraction. In a WGS subset test, the alignment records matched exactly.
+**Analysis tools such as BWA can use the same command and paths.** [Enable access at the original paths](https://welyt.github.io/biopack/lifecycle-en.html#bwa) to read paired FASTQ without manual extraction. In a WGS subset test, BWA alignment records matched exactly.
 
 ```bash
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
-
-For unsupported tools or joint archives, restore the files first.
 
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> Can I recover everything, even years later?
 

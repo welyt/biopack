@@ -105,8 +105,8 @@
 <text x="218" y="799" font-family="monospace" font-weight="550" font-size="19" fill="#ffffff" text-anchor="start">bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</text>
 <text x="101" y="839" font-family="system-ui,sans-serif" font-weight="620" font-size="22" fill="#9dedcf" text-anchor="start">After</text>
 <text x="218" y="839" font-family="monospace" font-weight="550" font-size="19" fill="#ffffff" text-anchor="start">bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</text>
-<text x="78" y="904" font-family="system-ui,sans-serif" font-weight="600" font-size="19" fill="#112f3d" text-anchor="start">With path access enabled, BWA returned the same alignments on a subset.</text>
-<text x="78" y="940" font-family="system-ui,sans-serif" font-weight="450" font-size="21" fill="#40616b" text-anchor="start">For unsupported tools, restore the files first.</text>
+<text x="78" y="904" font-family="system-ui,sans-serif" font-weight="600" font-size="18" fill="#112f3d" text-anchor="start">With path access enabled, tools like BWA can keep the same command and paths.</text>
+<text x="78" y="940" font-family="system-ui,sans-serif" font-weight="450" font-size="20" fill="#40616b" text-anchor="start">BWA alignment records matched exactly in a WGS subset test.</text>
 <rect x="36" y="988" width="888" height="350" rx="26" fill="#ffffff"/>
 <g transform="translate(62 1007) scale(1.18)">
  <ellipse cx="40" cy="75" rx="26" ry="4" fill="#12364a" opacity=".10"/>
