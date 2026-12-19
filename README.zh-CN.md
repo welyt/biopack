@@ -2,7 +2,7 @@
 
 [一图看懂](https://welyt.github.io/biopack/guide-zh.svg) · [使用文档](https://welyt.github.io/biopack/) · [下载](https://github.com/welyt/biopack/releases/latest) · [English](README.md)
 
-BioPack 是一款无损压缩 FASTQ 和 BAM 的商业软件。**学术使用免费**，企业可[免费试用 30 天](https://welyt.github.io/biopack/#commercial)。
+BioPack 是一款无损压缩 FASTQ 和 BAM 的商业软件。**学术使用免费**，企业可[免费试用 30 天](https://welyt.github.io/biopack/#trial)。
 
 ## <img src="docs/archive.svg" width="38" height="38" align="absmiddle" alt=""> 已经压缩的 FASTQ.gz 还能节省多少空间？
 
@@ -29,18 +29,22 @@ BioPack 是一款无损压缩 FASTQ 和 BAM 的商业软件。**学术使用免�
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
 
+[联合归档与其他工具](https://welyt.github.io/biopack/lifecycle.html#run) · 用 `biopack-run` 自动准备所选输入，运行结束后清理临时副本。
+
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> 能否完整无损恢复，长期保存是否可靠？
 
-**恢复后的数据与原始内容逐字节一致。** 本次核对覆盖双端 FASTQ 和 BAM 的完整解压内容。若交付要求原压缩文件的校验值也一致，请保留原件。
+**日常分析，数据无损。** 常规归档恢复后，双端 FASTQ 和 BAM 的完整解压内容逐字节一致。
 
-**长期保存**请另存备份，保留恢复程序并定期试恢复。有参归档还要保留完全匹配的参考。[查看交接与验收步骤](https://welyt.github.io/biopack/lifecycle.html#handoff)
+**原件交付，校验值不变。** 选择[原件归档](https://welyt.github.io/biopack/lifecycle.html#exact)，可逐字节还原 FASTQ.gz 和 BAM 文件本身。WGS 抽样实测，三个文件离线恢复后的 SHA-256 全部一致。
+
+**长期保存，可离线恢复。** [独立恢复程序](https://welyt.github.io/biopack/lifecycle.html#handoff)可随归档交付。有参归档请一并保存匹配的参考。
 
 ## 快速开始
 
 Linux x86-64。在 Bash 中运行一次即可安装并启用原路径读取。脚本会核对程序的 SHA-256，在 `~/.bashrc` 中添加一行，当前终端立即生效。
 
 ```bash
-curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh --views
+curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh
 ```
 
 先用一对 WGS 文件试压，核对后恢复到新目录。
@@ -55,6 +59,4 @@ biopack unpack wgs.bp -o restored/ -t 8
 
 ## 许可与支持
 
-[企业试用与授权咨询](mailto:weliuyuting@qq.com) · [问题反馈](https://github.com/welyt/biopack/issues)
-
-已按 [Apache 2.0](LICENSE) 发布的软件仍适用原许可。
+[企业授权询价](mailto:weliuyuting@qq.com) · [问题反馈](https://github.com/welyt/biopack/issues) · [许可](LICENSE)

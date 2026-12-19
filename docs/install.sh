@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Default installation leaves shell profiles alone. Use source install.sh --views for Bash readers.
+# Source this file in Bash for immediate access. --cli-only leaves shell profiles unchanged.
 install_biopack() (
     set -euo pipefail
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
-    views=no
-    if [[ ${1:-} == --views ]]; then views=yes; shift; fi
-    (( $# <= 1 )) || fail 'Usage: source install.sh [--views] [local-binary]'
+    views=yes
+    case ${1:-} in --views) shift;; --cli-only) views=no; shift;; esac
+    (( $# <= 1 )) || fail "Usage: source install.sh [--cli-only|--views] [local-binary]"
     version=6.3.0
     digest=015a1e036f4d883a109f21fde91cfd2f0b006c86aaa7f5c4241609d034c2b947
     if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
@@ -21,6 +21,8 @@ install_biopack() (
         installed=$(sha256sum < "$dest")
         [[ ${installed%% *} == "$digest" ]] || fail "Modified binary at $dest. Nothing removed."
         biopack_configure_readers disable
+        runner=$root/bin/biopack-run
+        if [[ -f $runner && ! -L $runner && -O $runner ]] && grep -Fxq "# BioPack managed analysis launcher v1" "$runner"; then unlink "$runner"; fi
         unlink "$link"
         unlink "$dest"
         rmdir "$dir/bin" "$dir" 2>/dev/null || true
@@ -43,6 +45,124 @@ install_biopack() (
     fi
     tmp=$(mktemp -d "$root/share/biopack/.install.XXXXXXXX")
     trap 'rm -rf -- "$tmp"' EXIT
+    runner=$root/bin/biopack-run
+    runner_tag='# BioPack managed analysis launcher v1'
+    if [[ -L $runner || ( -e $runner && ( ! -f $runner || ! -O $runner ) ) ]] ||
+       { [[ -f $runner ]] && ! grep -Fxq "$runner_tag" "$runner"; }; then
+        fail "Refusing to replace an unmanaged $runner"
+    fi
+    cat > "$tmp/biopack-run" <<'LAUNCH'
+#!/usr/bin/env bash
+# BioPack managed analysis launcher v1
+set -euo pipefail
+bp=${HOME:?}/.local/bin/biopack
+usage() {
+    echo 'Usage: biopack-run [-r REF] [-t N] [--view ARCHIVE] [--] PROGRAM [ARGS...]
+  biopack-run samtools view -c study.bp::wgs.bam
+  biopack-run bwa mem ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz
+  biopack-run --view project.bp -- python3 analyze.py
+Selected archive inputs are temporary files under TMPDIR. Write results outside them.'
+}
+die(){ echo "biopack-run: $*" >&2; exit 2; }
+view= ref= threads=8
+while (( $# )); do
+    case $1 in
+        --help|-h) usage; exit 0;;
+        --) shift; break;;
+        -r|--reference|--view|-t|--threads)
+            [[ -n ${2:-} ]] || die "missing value for $1"
+            case $1 in
+                --view) view=$2;;
+                -r|--reference) ref=$2;;
+                *) threads=$2;;
+            esac
+            shift 2;;
+        *) break;;
+    esac
+done
+(( $# )) || { usage >&2; exit 2; }
+[[ $threads =~ ^[1-9][0-9]*$ ]] || die 'invalid thread count'
+tool=$1; shift
+argv=("$@")
+members=()
+indices=()
+names=()
+prefixes=()
+archive=
+for i in "${!argv[@]}"; do
+    path=${argv[i]}; prefix=
+    if [[ $path == --*=* ]]; then prefix=${path%%=*}=; path=${path#*=}; fi
+    [[ $path == *.bp::* && ! -e $path && ! -L $path ]] || continue
+    file=${path%%.bp::*}.bp
+    name=${path#*.bp::}
+    [[ -f $file ]] || die "archive not found: $file"
+    [[ -z $archive || $archive == "$file" ]] || die 'use one archive per invocation'
+    archive=$file
+    case /$name/ in
+        *//*|*/../*|*/./*|*\**|*\?*|*\[*|*$'\n'*|*/-*) die "expected an exact relative input path: $name";;
+    esac
+    # Resolve a unique basename to the actual member before restoring several files.
+    exact=$("$bp" info "$archive" -p "$name")
+    [[ $exact == "$name" || ( $name != */* && $exact == */"$name" ) ]] ||
+        die "specify a single input file (see biopack info $archive --tree)"
+    case /$exact/ in
+        *//*|*/../*|*/./*|*\**|*\?*|*\[*|*$'\n'*|*/-*) die 'invalid archive input';;
+    esac
+    name=$exact
+    found=no
+    for item in "${members[@]}"; do
+        if [[ $item == "$name" ]]; then found=yes; break; fi
+    done
+    if [[ $found == no ]]; then members+=("$name"); fi
+    indices+=("$i"); names+=("$name"); prefixes+=("$prefix")
+done
+if [[ -n $view ]]; then
+    [[ -z $archive && -z $ref ]] || die 'use --view only for published views'
+    exec "$bp" activate "$view" -- "$tool" "${argv[@]}"
+fi
+if [[ -z $archive ]]; then
+    [[ -z $ref ]] || die 'use -r with archive.bp::input'
+    exec "$bp" activate --auto -- "$tool" "${argv[@]}"
+fi
+base=$(cd -P -- "${TMPDIR:-/tmp}" && pwd -P)
+scratch=$(mktemp -d -- "$base/biopack-run.XXXXXXXX")
+trap 'rm -rf -- "$scratch"' EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+opts=(-t "$threads")
+if [[ -n $ref ]]; then opts+=(-r "$ref"); fi
+if (( ${#members[@]} == 1 )); then
+    output=$scratch/${members[0]##*/}
+else
+    output=$scratch
+fi
+echo "BioPack: preparing ${#members[@]} temporary input(s) from $archive in $scratch" >&2
+"$bp" unpack "$archive" "${opts[@]}" -o "$output" -p "${members[@]}" >&2
+prepared=()
+for j in "${!indices[@]}"; do
+    input=$output
+    if (( ${#members[@]} > 1 )); then input=$scratch/${names[j]}; fi
+    [[ -f $input && ! -L $input ]] || die "not a regular archive input: ${names[j]}"
+    prepared+=("$input")
+    argv[${indices[j]}]=${prefixes[j]}$input
+done
+# Remove only restored inputs once the tool may have written sidecar files.
+cleanup_inputs() {
+    local file
+    for file in "${prepared[@]}"; do
+        if [[ $(realpath -e -- "$file" 2>/dev/null || :) == "$file" ]]; then
+            rm -f -- "$file" || :
+        fi
+    done
+    find -P "$scratch" -depth -type d -empty -delete 2>/dev/null || :
+    if [[ -d $scratch ]]; then echo "BioPack: additional tool output retained in $scratch" >&2; fi
+}
+trap cleanup_inputs EXIT
+"$bp" activate --auto -- "$tool" "${argv[@]}"
+LAUNCH
+    bash -n "$tmp/biopack-run"
+    chmod 755 "$tmp/biopack-run"
     mkdir -p "$tmp/app/bin"
     file="$tmp/app/bin/biopack"
     url="https://github.com/welyt/biopack/releases/download/v$version/biopack"
@@ -77,6 +197,7 @@ install_biopack() (
         mv -T "$tmp/link" "$link"
         echo "Previous reader retained at $previous"
     fi
+    mv -T "$tmp/biopack-run" "$runner"
     if [[ $views == yes ]]; then
         "$dest" activate --help | grep -F -- '--auto' >/dev/null || fail 'Missing automatic reader support.'
         "$dest" doctor --view
@@ -121,15 +242,20 @@ biopack_configure_readers() (
 # BioPack managed Bash readers v1
 if [[ :$PATH: != *":$HOME/.local/bin:"* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
 function __biopack_read_fastq {
-    local tool=${FUNCNAME[1]} arg path
+    local tool=${FUNCNAME[1]} arg path use_view=no
     for arg in "$@"; do
         path=$arg
         if [[ $arg == --*=* ]]; then path=${arg#*=}; fi
-        if [[ -L $path && ( $path == *.fq.gz || $path == *.fastq.gz || ! -e $path ) ]]; then
-            "$HOME/.local/bin/biopack" activate --auto -- "$tool" "$@"
+        if [[ $path == *.bp::* && ! -e $path && ! -L $path ]]; then
+            "$HOME/.local/bin/biopack-run" "$tool" "$@"
             return $?
         fi
+        if [[ -L $path && ( $path == *.fq.gz || $path == *.fastq.gz || ! -e $path ) ]]; then use_view=yes; fi
     done
+    if [[ $use_view == yes ]]; then
+        "$HOME/.local/bin/biopack" activate --auto -- "$tool" "$@"
+        return $?
+    fi
     command "$tool" "$@"
 }
 READERS
@@ -159,12 +285,12 @@ READERS
 if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
     # Execute installation with its own errexit context, even if sourced in an if.
     bash "${BASH_SOURCE[0]}" "$@" || return 1
-    if [[ ${1:-} == --views ]]; then
+    if [[ ${1:-} != --cli-only && ${1:-} != --disable-views && ${1:-} != --uninstall ]]; then
         source "$HOME/.local/share/biopack/readers.bash"
     elif [[ ${1:-} == --disable-views || ${1:-} == --uninstall ]]; then
         biopack_unload_readers() {
             local tool
-            for tool in zcat gzip gunzip cat seqkit seqtk samtools tabix bcftools fastqc fastp bwa minimap2 cutadapt "${__biopack_bound_readers[@]}"; do
+            for tool in "${__biopack_bound_readers[@]}"; do
                 if [[ $(declare -f "$tool") == *'__biopack_read_fastq "$@"'* ]]; then unset -f "$tool"; fi
             done
             unset __biopack_bound_readers
@@ -180,7 +306,7 @@ elif [[ ${1:-} == --disable-views ]]; then
 else
     set -e
     install_biopack "$@"
-    if [[ ${1:-} == --views ]]; then
+    if [[ ${1:-} != --cli-only && ${1:-} != --uninstall ]]; then
         echo 'For other open terminals run: source "$HOME/.local/share/biopack/readers.bash"'
     fi
 fi

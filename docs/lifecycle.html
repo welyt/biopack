@@ -282,6 +282,17 @@ header:has(+ main .questions){padding:1rem 0}
  #commercial .btn:hover{background:#c1ffe8}
  #licensing .terms a{white-space:nowrap}
 }
+.questions .walkthrough{margin-top:auto;display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;padding-top:.7rem}
+.walkthrough a{font-weight:650;text-decoration:none}
+.walkthrough a:hover{text-decoration:underline}
+#trial{scroll-margin-top:1rem}
+.trial-panel{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:2rem 3%;margin-bottom:1.75rem;background:white;border:1px solid var(--line);border-radius:18px}
+.trial-panel h2{font-size:2rem}
+.trial-panel .wide{grid-column:1/-1}
+.trial-panel select{display:block;width:100%;background:white;color:inherit;font:inherit;padding:.72rem;border:1px solid #9badb3;border-radius:8px;margin-top:.32rem}
+.trial-panel .actions{margin-top:.4rem}
+.trial-panel button[type=reset]{background:transparent;border:0;color:var(--a);cursor:pointer;font:inherit}
+#trial-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff8f5;padding:1rem;border-radius:10px;color:var(--ink)}
 </style></head>
 <body><header><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle.html">使用中心</a><a href="index.html#features">主要功能</a><a href="index.html#data">实测数据</a><a href="index.html#compare">功能对比</a><a href="index.html#licensing">授权</a><a href="index.html#guides">归档指南</a><a href="lifecycle-en.html">English</a></nav></header>
 <main>
@@ -306,15 +317,19 @@ biopack reference add --help</pre></section>
 biopack info project.bp --tree
 biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <p>目录默认生成单个归档。用 --split 按样本分别归档。-p 接受目录、文件或带引号的通配符。</p>
-    <details><summary>交付时需要原 gzip 文件的校验值</summary>
-    <p>默认无损恢复 FASTQ 内容，重建的 gzip 文件可能有不同的校验值。如需保留原文件字节，请使用下面的目录视图命令。单独加 --fast 无法保证这一点，保留原文件也可能几乎不省空间。</p>
-    <pre>biopack pack project/ --view-dir preview/ --fast -o delivery.bp -t 8</pre></details>
+    <h2 id="exact">按原件交付 FASTQ.gz 和 BAM</h2>
+    <p>接收方可以直接使用原来的 SHA-256 清单验收。将文件放在 delivery 目录中，清单保存在目录外。下例用原件归档，在新目录离线恢复后逐项验收。</p>
+    <pre>(cd delivery &amp;&amp; sha256sum R1.fastq.gz R2.fastq.gz sample.bam) &gt; containers.sha
+biopack pack delivery --fast --view-dir preview -o delivery.bp -t 8 -l 1 -b 32
+biounpack delivery.bp -o restored -t 8
+(cd restored &amp;&amp; sha256sum -c ../containers.sha)</pre>
+    <p>原件归档需同时使用目录输入、--fast 和 --view-dir。preview 是单独的读取目录。此模式保留原始压缩字节，节省比例与首页的常规压缩不同。独立恢复只需归档和配套 biounpack，接收方应通过可信渠道获取清单。</p>
     <h2 id="bwa">用 BWA 直接读取归档的 FASTQ</h2>
     <p>先准备好 BWA 和已建好 BWA 索引的比对参考 ref.fa。用副本试跑，raw 目录中只放 R1.fastq.gz 和 R2.fastq.gz。</p>
     <h3>安装时启用一次</h3>
-    <p>已按首页推荐命令安装的用户可以跳过这一步。普通安装不会修改 Bash 配置。</p>
+    <p>已按首页安装可跳过。默认启用原路径读取，选择 --cli-only 可跳过 Bash 配置。</p>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp;
-source ./install.sh --views</pre>
+source ./install.sh</pre>
     <h3>暂停读写，归档后运行原命令</h3>
     <p>使用已有原路径视图时，跳过打包步骤。Slurm 作业中请先加载 BWA，再运行下面这行加载读取脚本。当前安装终端可以跳过。</p>
     <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
@@ -324,8 +339,18 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
     <p>需要切回普通文件时，先停止读写，再运行以下命令。</p>
     <pre>biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">归档后还能像原来一样用吗？</h3>
-    <p>安装时选择 --views 会自动启用当前 Bash，并在 ~/.bashrc 中添加一行。归档时使用 --view 保留原路径。示例默认保留原件，试用期间不会释放原件占用的空间。</p>
+    <p>默认安装会自动启用当前 Bash，并在 ~/.bashrc 中添加一行。归档时使用 --view 保留原路径。示例默认保留原件，试用期间不会释放原件占用的空间。</p>
     <p>读取耗时会随工具和存储环境变化。新作业需要加载读取脚本。先用副本试跑实际流程，遇到不支持的程序就先恢复普通文件。</p>
+    <h2 id="run">直接指定联合归档中的文件</h2>
+    <p>用新版安装脚本安装后，命令里可以写 归档.bp::文件名。若文件重名，请填包内完整路径。先查看文件列表，再把示例里的文件名换成自己的。</p>
+    <pre>biopack info study.bp --tree
+bwa mem -t 8 ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz &gt; aligned.sam
+samtools view -c study.bp::sample.bam</pre>
+    <p>一次使用一个归档。启动器会先把指定输入完整恢复到 TMPDIR 下的私有临时目录，默认使用 /tmp，工具退出后清理输入。请预留空间，将输出写到工作目录。以上节省比例不包含临时副本。</p>
+    <h3>Slurm、绝对路径和自定义脚本</h3>
+    <p>不需要改工具或加载 Bash 函数。在命令前加 biopack-run 即可。有参归档可在工具名前加 -r human。脚本内部自行打开已发布视图时，用 --view 指定对应归档。</p>
+    <pre>~/.local/bin/biopack-run samtools view -c study.bp::sample.bam
+~/.local/bin/biopack-run --view project.bp -- python3 analyze.py</pre>
     <h3>已有配对归档？跳过重新压缩</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
 biopack doctor --view existing.bp
@@ -509,7 +534,7 @@ function measured(line){
 if (typeof module !== 'undefined') module.exports=Object.assign(estimate,{measured});
 if (typeof document !== 'undefined') {
   const zh=document.documentElement.lang==='zh-CN';
-  const form=document.querySelector('form');
+  const form=document.querySelector('#estimate form');
   if(form){
     const n=new Intl.NumberFormat(zh?'zh-CN':'en-US',{maximumFractionDigits:2});
     function render(){
@@ -593,5 +618,38 @@ if (typeof document !== 'undefined') {
     window.addEventListener('hashchange',openEstimate);
     openEstimate();
   }
+}
+
+if (typeof document !== 'undefined' && document.getElementById('trial')) {
+  const byId=id=>document.getElementById(id);
+  const zh=document.documentElement.lang==='zh-CN';
+  const request=byId('trial-form'), panel=byId('trial'), draft=byId('trial-preview');
+  const open=()=>{
+    if(location.hash==='#trial'){
+      panel.open=true;
+      panel.scrollIntoView({block:'start'});
+    }
+  };
+  window.addEventListener('hashchange',open);
+  document.querySelectorAll('a[href="#trial"]').forEach(link=>link.addEventListener('click',()=>{panel.open=true;}));
+  open();
+  const invalidate=()=>{
+    draft.hidden=true;
+    byId('trial-text').textContent='';
+    byId('trial-send').removeAttribute('href');
+  };
+  request.addEventListener('input',invalidate);
+  request.addEventListener('reset',invalidate);
+  request.addEventListener('submit',event=>{
+    event.preventDefault();
+    const subject=zh?'BioPack 企业 30 天免费试用申请':'BioPack 30-day business trial request';
+    const fields=zh?['姓名','单位','工作邮箱','试用需求']:['Name','Organization','Work email','Trial goal'];
+    const lines=['applicant','organization','work-email','goal'].map((id,i)=>fields[i]+(zh?'：':': ')+byId(id).value.trim());
+    const message=[subject,'',...lines].join('\r\n');
+    byId('trial-text').textContent=message;
+    byId('trial-send').href='mailto:'+byId('trial-recipient').textContent+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+    draft.hidden=false;
+    byId('trial-text').focus();
+  });
 }
 </script></body></html>

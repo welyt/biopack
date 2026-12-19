@@ -282,6 +282,17 @@ header:has(+ main .questions){padding:1rem 0}
  #commercial .btn:hover{background:#c1ffe8}
  #licensing .terms a{white-space:nowrap}
 }
+.questions .walkthrough{margin-top:auto;display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;padding-top:.7rem}
+.walkthrough a{font-weight:650;text-decoration:none}
+.walkthrough a:hover{text-decoration:underline}
+#trial{scroll-margin-top:1rem}
+.trial-panel{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:2rem 3%;margin-bottom:1.75rem;background:white;border:1px solid var(--line);border-radius:18px}
+.trial-panel h2{font-size:2rem}
+.trial-panel .wide{grid-column:1/-1}
+.trial-panel select{display:block;width:100%;background:white;color:inherit;font:inherit;padding:.72rem;border:1px solid #9badb3;border-radius:8px;margin-top:.32rem}
+.trial-panel .actions{margin-top:.4rem}
+.trial-panel button[type=reset]{background:transparent;border:0;color:var(--a);cursor:pointer;font:inherit}
+#trial-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff8f5;padding:1rem;border-radius:10px;color:var(--ink)}
 </style></head>
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="lifecycle.html">中文</a></nav></header>
 <main>
@@ -306,15 +317,19 @@ biopack reference add --help</pre></section>
 biopack info project.bp --tree
 biopack unpack project.bp -p S001 -o restored -t 8</pre>
     <p>Directories produce one archive by default. Use --split for separate sample archives. Pass a folder, file or quoted pattern to -p.</p>
-    <details><summary>When delivery requires the original gzip checksum</summary>
-    <p>Default recovery reproduces FASTQ content. Rebuilt gzip files can have different checksums. Use this directory view command for byte-exact files. Using --fast alone does not guarantee this, and retaining original files may save little space.</p>
-    <pre>biopack pack project/ --view-dir preview/ --fast -o delivery.bp -t 8</pre></details>
+    <h2 id="exact">Deliver byte-identical FASTQ.gz and BAM files</h2>
+    <p>Recipients can verify files against the original SHA-256 manifest. Put the files in delivery and keep the manifest outside it. Restore into a new directory and check each file offline.</p>
+    <pre>(cd delivery &amp;&amp; sha256sum R1.fastq.gz R2.fastq.gz sample.bam) &gt; containers.sha
+biopack pack delivery --fast --view-dir preview -o delivery.bp -t 8 -l 1 -b 32
+biounpack delivery.bp -o restored -t 8
+(cd restored &amp;&amp; sha256sum -c ../containers.sha)</pre>
+    <p>Use a directory with both --fast and --view-dir. The preview directory is a separate view. This mode preserves the compressed bytes, so the storage figures on the homepage do not apply. Recovery requires the archive and matching biounpack. Obtain the manifest through a trusted channel.</p>
     <h2 id="bwa">Run BWA on archived FASTQ</h2>
     <p>Install BWA and index ref.fa with BWA first. Test with copies of R1.fastq.gz and R2.fastq.gz alone in raw.</p>
     <h3>Enable once at installation</h3>
-    <p>Skip this step if you used the recommended installation command. A standard install leaves Bash settings unchanged.</p>
+    <p>Skip this step if you used the recommended installation command. Use --cli-only to skip Bash integration.</p>
     <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp;
-source ./install.sh --views</pre>
+source ./install.sh</pre>
     <h3>Pause access, archive the pair and run the same command</h3>
     <p>Skip packing if the view already exists. In Slurm jobs, load BWA first, then load the readers with this line. Skip it in the installation shell.</p>
     <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
@@ -324,8 +339,18 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
     <p>To switch back to regular files, pause access and run this command.</p>
     <pre>biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">Can I keep using the same commands?</h3>
-    <p>Installing with --views enables readers in this Bash session and adds a line to ~/.bashrc. Packing with --view keeps the original paths. The example retains the originals, so it does not free their disk space.</p>
+    <p>Default installation enables readers in this Bash session and adds a line to ~/.bashrc. Packing with --view keeps the original paths. The example retains the originals, so it does not free their disk space.</p>
     <p>Timing varies by tool and storage system. Load the reader script in new jobs. Test your workflow on a copy and restore ordinary files for unsupported programs.</p>
+    <h2 id="run">Use files from a joint archive</h2>
+    <p>Run the updated installer, then use archive.bp::filename in the command. List the files first. Use the full member path if basenames repeat.</p>
+    <pre>biopack info study.bp --tree
+bwa mem -t 8 ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz &gt; aligned.sam
+samtools view -c study.bp::sample.bam</pre>
+    <p>Use one archive per command. The launcher restores selected inputs into a private directory under TMPDIR (default /tmp) before starting the tool and cleans them up on exit. Allow space for these copies and write output to your working directory.</p>
+    <h3>Slurm jobs, absolute paths and custom scripts</h3>
+    <p>Prefix the command with biopack-run without loading shell functions. For a reference archive, add -r human before the tool name. Use --view when a script opens a published view internally.</p>
+    <pre>~/.local/bin/biopack-run samtools view -c study.bp::sample.bam
+~/.local/bin/biopack-run --view project.bp -- python3 analyze.py</pre>
     <h3>Already packed the pair? Skip repacking</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
 biopack doctor --view existing.bp
@@ -509,7 +534,7 @@ function measured(line){
 if (typeof module !== 'undefined') module.exports=Object.assign(estimate,{measured});
 if (typeof document !== 'undefined') {
   const zh=document.documentElement.lang==='zh-CN';
-  const form=document.querySelector('form');
+  const form=document.querySelector('#estimate form');
   if(form){
     const n=new Intl.NumberFormat(zh?'zh-CN':'en-US',{maximumFractionDigits:2});
     function render(){
@@ -593,5 +618,38 @@ if (typeof document !== 'undefined') {
     window.addEventListener('hashchange',openEstimate);
     openEstimate();
   }
+}
+
+if (typeof document !== 'undefined' && document.getElementById('trial')) {
+  const byId=id=>document.getElementById(id);
+  const zh=document.documentElement.lang==='zh-CN';
+  const request=byId('trial-form'), panel=byId('trial'), draft=byId('trial-preview');
+  const open=()=>{
+    if(location.hash==='#trial'){
+      panel.open=true;
+      panel.scrollIntoView({block:'start'});
+    }
+  };
+  window.addEventListener('hashchange',open);
+  document.querySelectorAll('a[href="#trial"]').forEach(link=>link.addEventListener('click',()=>{panel.open=true;}));
+  open();
+  const invalidate=()=>{
+    draft.hidden=true;
+    byId('trial-text').textContent='';
+    byId('trial-send').removeAttribute('href');
+  };
+  request.addEventListener('input',invalidate);
+  request.addEventListener('reset',invalidate);
+  request.addEventListener('submit',event=>{
+    event.preventDefault();
+    const subject=zh?'BioPack 企业 30 天免费试用申请':'BioPack 30-day business trial request';
+    const fields=zh?['姓名','单位','工作邮箱','试用需求']:['Name','Organization','Work email','Trial goal'];
+    const lines=['applicant','organization','work-email','goal'].map((id,i)=>fields[i]+(zh?'：':': ')+byId(id).value.trim());
+    const message=[subject,'',...lines].join('\r\n');
+    byId('trial-text').textContent=message;
+    byId('trial-send').href='mailto:'+byId('trial-recipient').textContent+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+    draft.hidden=false;
+    byId('trial-text').focus();
+  });
 }
 </script></body></html>

@@ -19,9 +19,9 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
         <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>从这份 WGS 取前 2 万对读段，用人类参考开头的片段做读取测试。比对记录逐字节一致。SAM 文件头仅 @PG 中的 BWA 程序路径不同。</p>
-        <a href="lifecycle.html#bwa">用 BWA 试跑 →</a></section>
+        <div class="walkthrough"><a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
-        <p><strong>恢复后的内容逐字节一致。</strong> 本次核对覆盖双端 FASTQ 和 BAM 的完整解压内容。若交付要求原压缩文件的校验值也一致，请保留原件。</p>
-        <p><strong>长期保存还需要定期试恢复。</strong> 请保留独立备份和配套恢复程序。有参归档还需保留完全匹配的参考。</p>
-        <a href="lifecycle.html#handoff">查看交接与验收步骤 →</a></section></div>
-            <details><summary>恢复验证方法</summary><p>恢复后逐端核对 FASTQ 的 SHA-256、字节数和记录数，并核对 BAM 解压后全部字节。无参 FASTQ 也用独立程序 biounpack 在同一节点恢复。请备份配套程序和所需参考，定期试恢复。若需匹配原压缩文件校验值，请保留原件。</p></details></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>
+        <p><strong>日常分析，数据无损。</strong> 常规归档恢复后，双端 FASTQ 和 BAM 的解压内容逐字节一致。</p>
+        <p><strong>原件交付，校验值不变。</strong> 选择原件归档，连压缩文件本身也能逐字节还原。WGS 抽样实测，三个文件离线恢复后 SHA-256 全部一致。</p>
+        <div class="walkthrough"><a href="lifecycle.html#exact">按原件归档 →</a><a href="lifecycle.html#handoff">离线恢复与交接 →</a></div></section></div>
+            <details><summary>恢复验证方法</summary><p>常规归档逐端核对 FASTQ 原文和 BAM 解压字节。另取前 2 万对读段和对应 BAM 做原件归档，使用独立程序 biounpack 恢复，三个文件与输入逐字节相同。上方节省比例来自常规压缩测试，不适用于原件归档。</p></details></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer></body></html>

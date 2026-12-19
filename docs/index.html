@@ -9,7 +9,7 @@
         <section id="storage"><div class="storage-grid"><div>
         <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">01　存储成本　·　WGS 实测</div>
         <h1>FASTQ 和 BAM<br>无损压缩</h1><h2>已经压缩的 FASTQ.gz 还能节省多少空间？</h2>
-        <div class="actions"><a class="btn" href="#install">学术免费使用 →</a><a class="trial" href="#commercial">企业免费试用 30 天</a><a href="guide-zh.svg">一图看懂</a></div></div>
+        <div class="actions"><a class="btn" href="#install">学术免费使用 →</a><a class="trial" href="#trial">企业免费试用 30 天</a><a href="guide-zh.svg">一图看懂</a></div></div>
         <img class="chart" width="640" height="368" src="wgs-zh.svg" alt="FASTQ.gz 无参节省 65%，有参节省 83%"></div><details><summary>查看 BAM 和联合归档的节省比例</summary><div class="sizes"><table>
         <thead><tr><th>节省比例</th><th>无参</th><th>有参</th></tr></thead>
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
@@ -17,16 +17,16 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
         <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
-        <a href="lifecycle.html#bwa">用 BWA 试跑 →</a></section>
+        <div class="walkthrough"><a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
-        <p><strong>恢复后的内容逐字节一致。</strong> 本次核对覆盖双端 FASTQ 和 BAM 的完整解压内容。若交付要求原压缩文件的校验值也一致，请保留原件。</p>
-        <p><strong>长期保存还需要定期试恢复。</strong> 请保留独立备份和配套恢复程序。有参归档还需保留完全匹配的参考。</p>
-        <a href="lifecycle.html#handoff">查看交接与验收步骤 →</a></section></div>
+        <p><strong>日常分析，数据无损。</strong> 常规归档恢复后，双端 FASTQ 和 BAM 的解压内容逐字节一致。</p>
+        <p><strong>原件交付，校验值不变。</strong> 选择原件归档，连压缩文件本身也能逐字节还原。WGS 抽样实测，三个文件离线恢复后 SHA-256 全部一致。</p>
+        <div class="walkthrough"><a href="lifecycle.html#exact">按原件归档 →</a><a href="lifecycle.html#handoff">离线恢复与交接 →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>先用自己的文库试一次</h2>
 <p>在 Bash 中运行一次，安装 BioPack 并启用原路径读取。命令立即生效，并在 ~/.bashrc 中添加一行，供新终端自动加载。</p>
-<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh --views</code><button type="button" id="copy">复制命令</button></div>
-<details><summary>只安装命令行，不修改 Bash 配置</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh</pre><p>用 ~/.local/bin/biopack 运行。</p></details>
+<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh</code><button type="button" id="copy">复制命令</button></div>
+<details><summary>只安装命令行，不修改 Bash 配置</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh --cli-only</pre><p>用 ~/.local/bin/biopack 运行。</p></details>
 <a href="lifecycle.html#bwa">用 BWA 试跑</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
 <details><summary>沿用原路径读取与批量迁移</summary><section id="view-speed">
 <h2>沿用原路径，省去手动解压</h2>
@@ -77,7 +77,7 @@
     <div class="actions"><a class="btn" href="#commercial">咨询迁移与验收方案 →</a>
     <a href="#install">先试一个样本</a></div></section></details>
 <details><summary>恢复验证</summary>
-<div class="proof"><div><div class="kicker">完整恢复已验证</div><h2>归档后，如何确认数据完整？</h2></div><div><p>两端 FASTQ 恢复后，解压内容的 SHA-256、字节数和记录数逐端一致。BAM 解压后的内容也逐字节一致。重建的 gzip 或 BGZF 容器字节可能变化。</p><a href="recovery.html">按步骤验证自己的样本 →</a></div></div>
+<div class="proof"><div><div class="kicker">完整恢复已验证</div><h2>归档后，如何确认数据完整？</h2></div><div><p>常规归档核对 FASTQ 和 BAM 的完整解压内容。原件归档直接核对压缩文件本身。WGS 抽样实测中，独立恢复程序还原了三个文件，SHA-256 全部一致。</p><a href="recovery.html">按步骤验证自己的样本 →</a></div></div>
 </details>
 <details><summary>全部功能</summary><section id="features"><div class="kicker">主要功能</div>
 <h2>从归档到下游分析</h2>
@@ -98,12 +98,37 @@
 <h2>学术使用免费</h2>
 <p>BioPack 是商业软件，目前面向学术研究和教学免费开放。可在实验室服务器上安装，直接用自己的样本试压。</p>
 <div class="actions"><a class="btn" href="#install">安装 BioPack →</a><a href="wgs.html">查看 WGS 实测</a></div>
-<p class="terms">已按 Apache 2.0 发布的软件仍适用原许可。 <a href="https://github.com/welyt/biopack/blob/main/LICENSE">查看许可</a></p></div>
+</div>
 <div id="commercial"><div class="kicker">企业授权</div>
 <h2>企业可免费试用 30 天</h2>
 <p>用实际项目评估存储收益、分析流程和无损恢复。可申请试用，或咨询企业授权、部署和技术支持报价。</p>
-<div class="actions"><a class="btn" href="mailto:weliuyuting@qq.com?subject=BioPack%20%E4%BC%81%E4%B8%9A%E8%AF%95%E7%94%A8%E4%B8%8E%E6%8E%88%E6%9D%83%E5%92%A8%E8%AF%A2&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%20BioPack%20%E4%BC%81%E4%B8%9A%2030%20%E5%A4%A9%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E6%88%96%E5%95%86%E4%B8%9A%E6%8E%88%E6%9D%83%E6%8A%A5%E4%BB%B7%E3%80%82%0D%0A%0D%0A%E5%8D%95%E4%BD%8D%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%81%94%E7%B3%BB%E4%BA%BA%EF%BC%9A%0D%0A%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F%E4%B8%8E%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0D%0A%E9%83%A8%E7%BD%B2%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%A7%84%E6%A8%A1%EF%BC%9A%0D%0A%E6%81%A2%E5%A4%8D%E9%AA%8C%E6%94%B6%E8%A6%81%E6%B1%82%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E6%95%B0%E6%8D%AE%E9%87%8F%E5%92%8C%E4%BA%A4%E4%BB%98%E6%97%B6%E9%97%B4%EF%BC%9A">申请试用或询价 ↗</a><a href="#estimate">先估算存储收益</a></div>
-<p class="terms">weliuyuting@qq.com · 请勿发送样本或敏感信息</p></div></section>
+<div class="actions"><a class="btn" href="#trial">申请免费试用 →</a><a href="mailto:weliuyuting@qq.com?subject=BioPack%20%E4%BC%81%E4%B8%9A%E6%8E%88%E6%9D%83%E8%AF%A2%E4%BB%B7&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%20BioPack%20%E4%BC%81%E4%B8%9A%E6%8E%88%E6%9D%83%E5%8F%8A%E9%83%A8%E7%BD%B2%E6%8A%A5%E4%BB%B7%E3%80%82%0D%0A%0D%0A%E5%8D%95%E4%BD%8D%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%81%94%E7%B3%BB%E4%BA%BA%EF%BC%9A%0D%0A%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F%E4%B8%8E%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0D%0A%E9%83%A8%E7%BD%B2%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%A7%84%E6%A8%A1%EF%BC%9A%0D%0A%E6%81%A2%E5%A4%8D%E9%AA%8C%E6%94%B6%E8%A6%81%E6%B1%82%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E6%95%B0%E6%8D%AE%E9%87%8F%E5%92%8C%E4%BA%A4%E4%BB%98%E6%97%B6%E9%97%B4%EF%BC%9A">咨询报价 ↗</a></div></div></section>
+<details id="trial"><summary>申请企业免费试用</summary>
+    <div class="trial-panel">
+      <div><div class="kicker">BIOPACK　/　30 DAYS</div>
+      <h2>免费试用 30 天</h2>
+      <p>填写基本信息，预览后用自己的邮箱发送申请。试用安排通过邮件确认。</p>
+      <p class="terms">信息只在本页生成草稿。无需上传样本或提供文件路径。</p></div>
+      <div><form id="trial-form" autocomplete="off">
+      <label>姓名<input required id="applicant" maxlength="48" pattern=".*\S.*"></label>
+      <label>单位<input required id="organization" maxlength="90" pattern=".*\S.*"></label>
+      <label class="wide">工作邮箱<input required id="work-email" type="email" maxlength="125"></label>
+      <label class="wide">最想验证什么？<select id="goal" required>
+      <option value="">请选择</option>
+      <option>FASTQ.gz 存储收益</option>
+      <option>BAM 或联合归档</option>
+      <option>现有分析流程兼容性</option>
+      <option>原件交付与离线恢复</option>
+      <option>批量迁移或其他需求</option></select></label>
+      <div class="actions wide"><button class="btn" type="submit">预览试用申请 →</button><button type="reset">清空</button></div>
+      </form>
+      <div id="trial-preview" hidden>
+      <p>收件人　<span id="trial-recipient">weliuyuting@qq.com</span></p>
+      <pre id="trial-text" tabindex="0"></pre>
+      <a class="btn" id="trial-send">打开邮件草稿 ↗</a>
+      <p class="terms">请在邮箱中确认发送。如未打开邮箱，可复制上方内容自行发送。</p></div>
+      <noscript>请启用 JavaScript 预览，或邮件联系 weliuyuting@qq.com</noscript></div>
+    </div></details>
 <details id="estimate"><summary>估算收益</summary><section class="pair"><div><div class="kicker">估算收益</div><h2>估算首年净节省</h2>
 <p>假设迁移前后存储单价相同，金额使用你输入的币种。额外占用包含参考、索引和副本。新增费用应计入计算、取回和服务费。默认值仅作演示。</p>
 <div class="results"><output id="net" aria-live="polite">—</output><p id="released"></p></div>

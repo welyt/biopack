@@ -2,7 +2,7 @@
 
 [Visual guide](https://welyt.github.io/biopack/guide-en.svg) · [Documentation](https://welyt.github.io/biopack/index-en.html) · [Downloads](https://github.com/welyt/biopack/releases/latest) · [简体中文](README.zh-CN.md)
 
-BioPack is commercial software for lossless FASTQ and BAM compression. **Free for academic use.** Businesses can [request a free 30-day trial](https://welyt.github.io/biopack/index-en.html#commercial).
+BioPack is commercial software for lossless FASTQ and BAM compression. **Free for academic use.** Businesses can [request a free 30-day trial](https://welyt.github.io/biopack/index-en.html#trial).
 
 ## <img src="docs/archive.svg" width="38" height="38" align="absmiddle" alt=""> How much smaller can gzipped FASTQ get?
 
@@ -29,18 +29,22 @@ Keeping FASTQ.gz + BAM together? `pack --bundle` reuses shared reads. With a ref
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
 
+[Joint archives and other tools](https://welyt.github.io/biopack/lifecycle-en.html#run) · `biopack-run` prepares selected inputs and removes temporary copies after the command exits.
+
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> Can I recover everything, even years later?
 
-**Restored data matched byte for byte.** We compared both FASTQ mates and the BAM after decompression. Keep the originals if delivery requires identical compressed file checksums.
+**For analysis, every read is preserved.** Both FASTQ mates and the BAM matched byte for byte after decompression.
 
-**For long-term storage**, keep a separate backup and the reader. Test recovery periodically. Reference-based archives need the exact reference. [See the handoff checklist](https://welyt.github.io/biopack/lifecycle-en.html#handoff)
+**For delivery, original checksums match.** [Byte-exact archiving](https://welyt.github.io/biopack/lifecycle-en.html#exact) preserves the FASTQ.gz and BAM files themselves. In our WGS subset test, all three SHA-256 checksums matched after offline recovery.
+
+**For long-term storage, restore offline.** Include the [standalone reader](https://welyt.github.io/biopack/lifecycle-en.html#handoff) with the archive and keep the exact reference when required.
 
 ## Quick start
 
 Linux x86-64. Run once in Bash to install BioPack and enable access at the original paths. The installer verifies SHA-256 and adds a line to `~/.bashrc`. The current shell is ready immediately.
 
 ```bash
-curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh --views
+curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh
 ```
 
 Try a WGS pair, verify the archive and restore into a new directory.
@@ -55,6 +59,4 @@ biopack unpack wgs.bp -o restored/ -t 8
 
 ## License and support
 
-[Trials and commercial licensing](mailto:weliuyuting@qq.com) · [Issues](https://github.com/welyt/biopack/issues)
-
-Software released under [Apache 2.0](LICENSE) remains under that license.
+[Commercial licensing](mailto:weliuyuting@qq.com) · [Issues](https://github.com/welyt/biopack/issues) · [License](LICENSE)

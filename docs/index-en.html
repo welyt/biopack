@@ -9,7 +9,7 @@
         <section id="storage"><div class="storage-grid"><div>
         <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">01　STORAGE　·　WGS</div>
         <h1>Lossless FASTQ and BAM compression</h1><h2>How much smaller can gzipped FASTQ get?</h2>
-        <div class="actions"><a class="btn" href="#install">Academic download →</a><a class="trial" href="#commercial">Free 30-day trial</a><a href="guide-en.svg">Visual guide</a></div></div>
+        <div class="actions"><a class="btn" href="#install">Academic download →</a><a class="trial" href="#trial">Free 30-day trial</a><a href="guide-en.svg">Visual guide</a></div></div>
         <img class="chart" width="640" height="368" src="wgs-en.svg" alt="FASTQ.gz savings of 65% without a reference and 83% with one"></div><details><summary>What if I keep BAM or both formats?</summary><div class="sizes"><table>
         <thead><tr><th>Space saved</th><th>No reference</th><th>With reference</th></tr></thead>
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
@@ -17,16 +17,16 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
         <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
-        <a href="lifecycle-en.html#bwa">Try BWA on archived reads →</a></section>
+        <div class="walkthrough"><a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
-        <p><strong>Restored content matched byte for byte.</strong> We compared both FASTQ mates and the BAM after decompression. Keep the originals if delivery requires identical compressed file checksums.</p>
-        <p><strong>Test recovery periodically.</strong> Keep a separate backup and the matching reader. Reference-based archives also need the exact reference.</p>
-        <a href="lifecycle-en.html#handoff">Review the handoff checklist →</a></section></div>
+        <p><strong>For analysis, every read is preserved.</strong> Both FASTQ mates and the BAM matched byte for byte after decompression.</p>
+        <p><strong>For delivery, original checksums match.</strong> Byte-exact mode preserves the compressed files themselves. All three SHA-256 checksums matched after offline recovery in our WGS subset test.</p>
+        <div class="walkthrough"><a href="lifecycle-en.html#exact">Preserve original files →</a><a href="lifecycle-en.html#handoff">Offline recovery →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
 <p>Run once in Bash to install BioPack and enable access at the original paths. It works immediately and adds one line to ~/.bashrc for future sessions.</p>
-<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh --views</code><button type="button" id="copy">Copy command</button></div>
-<details><summary>Install the CLI without changing Bash settings</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh</pre><p>Run ~/.local/bin/biopack.</p></details>
+<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh</code><button type="button" id="copy">Copy command</button></div>
+<details><summary>Install the CLI without changing Bash settings</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh --cli-only</pre><p>Run ~/.local/bin/biopack.</p></details>
 <a href="lifecycle-en.html#bwa">Try BWA</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
 <details><summary>Read at existing paths and migrate in batches</summary><section id="view-speed">
 <h2>Keep your paths and skip manual extraction</h2>
@@ -77,7 +77,7 @@
     <div class="actions"><a class="btn" href="#commercial">Discuss a migration plan →</a>
     <a href="#install">Try a sample</a></div></section></details>
 <details><summary>Verifying recovery</summary>
-<div class="proof"><div><div class="kicker">VERIFIED RECOVERY</div><h2>Can you recover every read?</h2></div><div><p>After recovery, both FASTQ mates matched their original SHA-256, byte count and record count. Decompressed BAM content matched byte for byte. Rebuilt gzip and BGZF containers may differ.</p><a href="recovery-en.html">Verify your own sample →</a></div></div>
+<div class="proof"><div><div class="kicker">VERIFIED RECOVERY</div><h2>Can you recover every read?</h2></div><div><p>Standard archives preserve decoded FASTQ and BAM content. Byte-exact archives also preserve the compressed files. In our WGS subset test, the standalone reader restored all three files with matching SHA-256 checksums.</p><a href="recovery-en.html">Verify your own sample →</a></div></div>
 </details>
 <details><summary>All features</summary><section id="features"><div class="kicker">FEATURES</div>
 <h2>From archive to analysis</h2>
@@ -98,12 +98,37 @@
 <h2>Free for academic use</h2>
 <p>BioPack is commercial software, currently free for academic research and teaching. Install it on your lab servers and test your own samples.</p>
 <div class="actions"><a class="btn" href="#install">Install BioPack →</a><a href="wgs-en.html">View WGS results</a></div>
-<p class="terms">Software released under Apache 2.0 remains under that license. <a href="https://github.com/welyt/biopack/blob/main/LICENSE">View license</a></p></div>
+</div>
 <div id="commercial"><div class="kicker">COMMERCIAL LICENSING</div>
 <h2>Free 30-day trial for businesses</h2>
 <p>Test storage savings, pipeline compatibility and recovery on your own project. Request a trial or a quote for licensing, deployment and support.</p>
-<div class="actions"><a class="btn" href="mailto:weliuyuting@qq.com?subject=BioPack%20enterprise%20trial%20and%20licensing&amp;body=I%20am%20interested%20in%20a%20free%2030-day%20BioPack%20trial%20or%20a%20commercial%20licensing%20quote.%0D%0A%0D%0AOrganization%3A%0D%0AContact%3A%0D%0AFormats%20and%20use%20case%3A%0D%0ADeployment%20environment%20and%20size%3A%0D%0ARecovery%20requirements%3A%0D%0AData%20volume%20and%20timeline%3A">Request a trial or quote ↗</a><a href="#estimate">Estimate savings</a></div>
-<p class="terms">weliuyuting@qq.com · Please omit sample data and sensitive details</p></div></section>
+<div class="actions"><a class="btn" href="#trial">Request a trial →</a><a href="mailto:weliuyuting@qq.com?subject=BioPack%20commercial%20licensing%20quote&amp;body=Please%20send%20a%20quote%20for%20BioPack%20licensing%20and%20deployment.%0D%0A%0D%0AOrganization%3A%0D%0AContact%3A%0D%0AFormats%20and%20use%20case%3A%0D%0ADeployment%20environment%20and%20size%3A%0D%0ARecovery%20requirements%3A%0D%0AData%20volume%20and%20timeline%3A">Contact sales ↗</a></div></div></section>
+<details id="trial"><summary>Start a business trial request</summary>
+    <div class="trial-panel">
+      <div><div class="kicker">BIOPACK　/　30 DAYS</div>
+      <h2>Free 30-day trial</h2>
+      <p>Fill in your details and preview the request. Send it from your email app to arrange the trial.</p>
+      <p class="terms">The draft stays in your browser. No samples or file paths are needed.</p></div>
+      <div><form id="trial-form" autocomplete="off">
+      <label>Name<input required id="applicant" maxlength="48" pattern=".*\S.*"></label>
+      <label>Organization<input required id="organization" maxlength="90" pattern=".*\S.*"></label>
+      <label class="wide">Work email<input required id="work-email" type="email" maxlength="125"></label>
+      <label class="wide">What would you like to test?<select id="goal" required>
+      <option value="">Choose one</option>
+      <option>FASTQ.gz storage savings</option>
+      <option>BAM or joint archiving</option>
+      <option>Pipeline compatibility</option>
+      <option>Byte-exact delivery and offline recovery</option>
+      <option>Batch migration or other needs</option></select></label>
+      <div class="actions wide"><button class="btn" type="submit">Preview request →</button><button type="reset">Clear</button></div>
+      </form>
+      <div id="trial-preview" hidden>
+      <p>To　<span id="trial-recipient">weliuyuting@qq.com</span></p>
+      <pre id="trial-text" tabindex="0"></pre>
+      <a class="btn" id="trial-send">Open email draft ↗</a>
+      <p class="terms">Confirm sending in your mail app. If it does not open, copy the text and recipient above.</p></div>
+      <noscript>Enable JavaScript or email weliuyuting@qq.com</noscript></div>
+    </div></details>
 <details id="estimate"><summary>Estimate savings</summary><section class="pair"><div><div class="kicker">Estimate savings</div><h2>First-year savings</h2>
 <p>Use one currency and the same storage rate before and after. Include reference, indexes and replicas in overhead, plus compute, retrieval and service fees in extras. Defaults are illustrative.</p>
 <div class="results"><output id="net" aria-live="polite">—</output><p id="released"></p></div>

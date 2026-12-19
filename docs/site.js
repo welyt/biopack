@@ -16,7 +16,7 @@ function measured(line){
 if (typeof module !== 'undefined') module.exports=Object.assign(estimate,{measured});
 if (typeof document !== 'undefined') {
   const zh=document.documentElement.lang==='zh-CN';
-  const form=document.querySelector('form');
+  const form=document.querySelector('#estimate form');
   if(form){
     const n=new Intl.NumberFormat(zh?'zh-CN':'en-US',{maximumFractionDigits:2});
     function render(){
@@ -100,4 +100,37 @@ if (typeof document !== 'undefined') {
     window.addEventListener('hashchange',openEstimate);
     openEstimate();
   }
+}
+
+if (typeof document !== 'undefined' && document.getElementById('trial')) {
+  const byId=id=>document.getElementById(id);
+  const zh=document.documentElement.lang==='zh-CN';
+  const request=byId('trial-form'), panel=byId('trial'), draft=byId('trial-preview');
+  const open=()=>{
+    if(location.hash==='#trial'){
+      panel.open=true;
+      panel.scrollIntoView({block:'start'});
+    }
+  };
+  window.addEventListener('hashchange',open);
+  document.querySelectorAll('a[href="#trial"]').forEach(link=>link.addEventListener('click',()=>{panel.open=true;}));
+  open();
+  const invalidate=()=>{
+    draft.hidden=true;
+    byId('trial-text').textContent='';
+    byId('trial-send').removeAttribute('href');
+  };
+  request.addEventListener('input',invalidate);
+  request.addEventListener('reset',invalidate);
+  request.addEventListener('submit',event=>{
+    event.preventDefault();
+    const subject=zh?'BioPack 企业 30 天免费试用申请':'BioPack 30-day business trial request';
+    const fields=zh?['姓名','单位','工作邮箱','试用需求']:['Name','Organization','Work email','Trial goal'];
+    const lines=['applicant','organization','work-email','goal'].map((id,i)=>fields[i]+(zh?'：':': ')+byId(id).value.trim());
+    const message=[subject,'',...lines].join('\r\n');
+    byId('trial-text').textContent=message;
+    byId('trial-send').href='mailto:'+byId('trial-recipient').textContent+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+    draft.hidden=false;
+    byId('trial-text').focus();
+  });
 }
