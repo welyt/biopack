@@ -7,7 +7,7 @@
 <main><div class="wgs-intro"><div class="kicker">BIOPACK / WGS</div><h1>WGS 归档与恢复实测</h1>
             <p>人类 WGS 双端 800 万对读段，FASTQ.gz 由 gzip -1 生成。BAM 由这批读段比对生成。</p></div><div class="questions">
         <section id="storage"><div class="storage-grid"><div>
-        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">存储成本　·　WGS 实测</div>
+        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">01　存储成本　·　WGS 实测</div>
         <h2>已经压缩的 FASTQ.gz 还能节省多少空间？</h2>
         </div>
         <img class="chart" width="640" height="368" src="wgs-zh.svg" alt="FASTQ.gz 无参节省 65%，有参节省 83%"></div><div class="sizes"><table>
@@ -16,8 +16,8 @@
         <p>同时保留 FASTQ.gz 和 BAM 时，有参联合归档比分开归档再省 38%。</p><p>单样本实测，8 CPU、L1、32 MiB。单独的 BAM 使用体积优先模式。每行按原文件大小计算，不含参考和索引。联合压缩需显式指定同一样本的三个文件，普通目录打包不适用。</p>
         <pre>biopack pack --bundle wgs.bam wgs_R1.fastq.gz wgs_R2.fastq.gz -l 1 -b 32 -t 8 -o study.bp</pre>
         <a href="benchmarks.csv" download>下载实测字节数 ↓</a></section>
-        <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
-        <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。在 WGS 抽样测试中，归档前后 BWA 输出的比对记录完全一致。</p>
+        <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
+        <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>从这份 WGS 取前 2 万对读段，用人类参考开头的片段做读取测试。比对记录逐字节一致。SAM 文件头仅 @PG 中的 BWA 程序路径不同。</p>
         <a href="lifecycle.html#bwa">用 BWA 试跑 →</a></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>

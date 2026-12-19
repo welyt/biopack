@@ -7,15 +7,15 @@
 <main>
 <div class="questions">
         <section id="storage"><div class="storage-grid"><div>
-        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">存储成本　·　WGS 实测</div>
+        <div class="kicker"><img class="mascot" src="archive.svg" width="54" height="54" alt="">01　存储成本　·　WGS 实测</div>
         <h1>FASTQ 和 BAM<br>无损压缩</h1><h2>已经压缩的 FASTQ.gz 还能节省多少空间？</h2>
-        <div class="actions"><a class="btn" href="#install">开始试用 →</a><a href="guide-zh.svg">一图看懂</a><a href="wgs.html">查看实测</a></div></div>
+        <div class="actions"><a class="btn" href="#install">学术免费使用 →</a><a class="trial" href="#commercial">企业免费试用 30 天</a><a href="guide-zh.svg">一图看懂</a></div></div>
         <img class="chart" width="640" height="368" src="wgs-zh.svg" alt="FASTQ.gz 无参节省 65%，有参节省 83%"></div><details><summary>查看 BAM 和联合归档的节省比例</summary><div class="sizes"><table>
         <thead><tr><th>节省比例</th><th>无参</th><th>有参</th></tr></thead>
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
         <p>同时保留 FASTQ.gz 和 BAM 时，有参联合归档比分开归档再省 38%。</p><a href="wgs.html#storage">测试条件和打包命令 →</a></details></section>
-        <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
-        <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。在 WGS 抽样测试中，归档前后 BWA 输出的比对记录完全一致。</p>
+        <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
+        <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
         <a href="lifecycle.html#bwa">用 BWA 试跑 →</a></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
@@ -94,14 +94,14 @@
 </ul></section>
 </details>
 <section class="pair" id="licensing">
-<div class="academic"><div class="kicker">学术使用</div>
+<div class="academic"><div class="kicker">高校与科研团队</div>
 <h2>学术使用免费</h2>
-<p>BioPack 是用于 FASTQ 和 BAM 无损压缩的商业软件。目前，科研和教学用户可在学术项目中免费使用。</p>
-<a href="#install">开始使用 →</a>
+<p>BioPack 是商业软件，目前面向学术研究和教学免费开放。可在实验室服务器上安装，直接用自己的样本试压。</p>
+<div class="actions"><a class="btn" href="#install">安装 BioPack →</a><a href="wgs.html">查看 WGS 实测</a></div>
 <p class="terms">已按 Apache 2.0 发布的软件仍适用原许可。 <a href="https://github.com/welyt/biopack/blob/main/LICENSE">查看许可</a></p></div>
 <div id="commercial"><div class="kicker">企业授权</div>
 <h2>企业可免费试用 30 天</h2>
-<p>用自己的样本评估存储收益，试跑现有分析流程，验证数据能否完整恢复。请通过邮件申请试用或咨询企业授权、部署和技术支持报价。</p>
+<p>用实际项目评估存储收益、分析流程和无损恢复。可申请试用，或咨询企业授权、部署和技术支持报价。</p>
 <div class="actions"><a class="btn" href="mailto:weliuyuting@qq.com?subject=BioPack%20%E4%BC%81%E4%B8%9A%E8%AF%95%E7%94%A8%E4%B8%8E%E6%8E%88%E6%9D%83%E5%92%A8%E8%AF%A2&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%20BioPack%20%E4%BC%81%E4%B8%9A%2030%20%E5%A4%A9%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E6%88%96%E5%95%86%E4%B8%9A%E6%8E%88%E6%9D%83%E6%8A%A5%E4%BB%B7%E3%80%82%0D%0A%0D%0A%E5%8D%95%E4%BD%8D%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%81%94%E7%B3%BB%E4%BA%BA%EF%BC%9A%0D%0A%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F%E4%B8%8E%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0D%0A%E9%83%A8%E7%BD%B2%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%A7%84%E6%A8%A1%EF%BC%9A%0D%0A%E6%81%A2%E5%A4%8D%E9%AA%8C%E6%94%B6%E8%A6%81%E6%B1%82%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E6%95%B0%E6%8D%AE%E9%87%8F%E5%92%8C%E4%BA%A4%E4%BB%98%E6%97%B6%E9%97%B4%EF%BC%9A">申请试用或询价 ↗</a><a href="#estimate">先估算存储收益</a></div>
 <p class="terms">weliuyuting@qq.com · 请勿发送样本或敏感信息</p></div></section>
 <details id="estimate"><summary>估算收益</summary><section class="pair"><div><div class="kicker">估算收益</div><h2>估算首年净节省</h2>
