@@ -2,12 +2,17 @@
 
 [Documentation](https://welyt.github.io/biopack/index-en.html) · [Downloads](https://github.com/welyt/biopack/releases/latest) · [简体中文](README.zh-CN.md)
 
-BioPack is a lossless compression tool for FASTQ and BAM files.
+BioPack compresses FASTQ and BAM losslessly. Pass the three matching WGS files to `pack --bundle` to reuse reads shared by FASTQ and BAM. Retrieve just the file you need for reanalysis.
 
-- **Save disk space.** Shrink FASTQ files even when they’re already gzipped.
-- **Keep every read.** Restore sequences, quality scores and read order exactly.
-- **Rerun one sample.** Retrieve its files without unpacking the entire project.
-- **Keep existing paths.** With Bash readers enabled, supported tools can read archived FASTQ directly.
+| Files | Saved without a reference | Saved with a reference | How to reuse them | What you recover |
+|---|---:|---:|---|---|
+| FASTQ.gz | 65% | 83% | Keep the same paths with `zcat` after Bash setup | Both FASTQ files after decompression |
+| BAM | 48% | 80% | Restore a BAM for downstream tools | Header and all records |
+| FASTQ.gz + BAM | 72% | 89% | Extract the BAM on its own | Both FASTQ mates and the decompressed BAM content |
+
+[One human WGS sample](https://welyt.github.io/biopack/wgs-en.html) · 8 million gzipped read pairs (`gzip -1`) and the BAM derived from them. With a reference, joint packing used **38% less space** than separate archives. Excludes shared references and indexes. Results vary.
+
+Keep the matching reader and any required reference. Retain original compressed files if you need their exact checksums.
 
 ## Quick start
 
@@ -19,18 +24,16 @@ bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Archive a project, verify it against the originals and restore one sample directory.
+Try a WGS pair, verify the archive and restore into a new directory.
 
 ```bash
-biopack pack project/ --self-contained -o project.bp -t 8
-biopack verify project.bp --against project/ -t 8
-biopack unpack project.bp -p S002 -o restored/ -t 8
+biopack pack R1.fastq.gz R2.fastq.gz -l 1 -b 32 -o wgs.bp -t 8
+biopack verify wgs.bp --against R1.fastq.gz --against R2.fastq.gz -t 8
+biopack unpack wgs.bp -o restored/ -t 8
 ```
 
-Replace `S002` with your sample directory name. Keep the originals until you’ve tested recovery.
-
 [Compare compression tools](https://welyt.github.io/biopack/index-en.html#data) ·
-[Batch workflows and recovery](https://welyt.github.io/biopack/lifecycle-en.html#views) ·
+[Joint archive example](https://welyt.github.io/biopack/wgs-en.html) · [Batch workflows and recovery](https://welyt.github.io/biopack/lifecycle-en.html#views) ·
 [Release notes](https://github.com/welyt/biopack/releases)
 
 ## License and support

@@ -1,4 +1,4 @@
-mode,compression_ratio
-Reference-free FASTQ,14.96
-Reference-based FASTQ,34.14
-Reference-based BAM,4.42
+files,input_bytes,reference_free_bytes,reference_based_bytes
+FASTQ.gz,1281255412,449007916,212515587
+BAM,1356215237,703727354,265981768
+FASTQ.gz + BAM,2637470649,730350041,295522103

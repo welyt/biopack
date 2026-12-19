@@ -1,9 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How should I archive whole-genome data? · BioPack</title><meta name="description" content="Choose a self-contained archive for independent recovery. To use a shared reference, try a pair of FASTQ files locally first.">
-<meta property="og:title" content="How should I archive whole-genome data? · BioPack"><meta property="og:description" content="Choose a self-contained archive for independent recovery. To use a shared reference, try a pair of FASTQ files locally first.">
+<title>One WGS sample, three ways to archive it · BioPack</title><meta name="description" content="One human WGS sample with 8 million read pairs compressed using gzip -1. We aligned the same reads to produce the BAM. Savings use the actual input file sizes in each row.">
+<meta property="og:title" content="One WGS sample, three ways to archive it · BioPack"><meta property="og:description" content="One human WGS sample with 8 million read pairs compressed using gzip -1. We aligned the same reads to produce the BAM. Savings use the actual input file sizes in each row.">
 <link rel="canonical" href="https://welyt.github.io/biopack/wgs-en.html"><meta property="og:url" content="https://welyt.github.io/biopack/wgs-en.html"><meta property="og:type" content="website"><meta property="og:site_name" content="BioPack"><link rel="alternate" hreflang="x-default" href="https://welyt.github.io/biopack/wgs-en.html"><link rel="alternate" hreflang="zh-CN" href="https://welyt.github.io/biopack/wgs.html"><link rel="alternate" hreflang="en" href="https://welyt.github.io/biopack/wgs-en.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body><header><a class="brand" href="index-en.html"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#006e63" rx="9"/><path d="M8 10h18M8 17h13M8 24h8" stroke="#86edc1" stroke-width="4"/></svg> BioPack</a><nav><a href="lifecycle-en.html">Start here</a><a href="index-en.html#features">Features</a><a href="index-en.html#data">Benchmarks</a><a href="index-en.html#compare">Compare</a><a href="index-en.html#licensing">Licensing</a><a href="index-en.html#guides">Guides</a><a href="wgs.html">中文</a></nav></header>
-<main><article><div class="kicker">BIOPACK / Guides</div><h1>How should I archive whole-genome data?</h1>
-        <p>Choose a self-contained archive for independent recovery. To use a shared reference, try a pair of FASTQ files locally first.</p><h2>What to verify</h2><p>Test recovery on the destination server. Keep an exact copy of any required reference.</p>
+<main><article><div class="kicker">BIOPACK / Guides</div><h1>One WGS sample, three ways to archive it</h1>
+        <p>One human WGS sample with 8 million read pairs compressed using gzip -1. We aligned the same reads to produce the BAM. Savings use the actual input file sizes in each row.</p><div class="scroll" tabindex="0"><table>
+    <thead><tr><th>Files</th><th>Input</th><th>No reference</th><th>With reference</th></tr></thead><tbody>
+    <tr><th>FASTQ.gz</th><td>1.28 GB</td><td>449 MB (−65%)</td><td>213 MB (−83%)</td></tr><tr><th>BAM</th><td>1.36 GB</td><td>704 MB (−48%)</td><td>266 MB (−80%)</td></tr><tr><th>FASTQ.gz + BAM</th><td>2.64 GB</td><td>730 MB (−72%)</td><td>296 MB (−89%)</td></tr>
+
+
+    </tbody></table></div>
+    <p>Reference-free archives stand alone. Keep the matching reference for reference-based archives. Excluding shared references and indexes, the joint archive with a reference saved another 38% over separate archives for this sample.</p>
+            <p>8 CPUs, L1, 32 MiB blocks. BAM alone used size-first mode. Reference-based runs used the same alignment reference. For joint coding, pass matching BAM and paired FASTQ files explicitly with a common sample prefix. Ordinary directory archives preserve the original BAM file bytes and do not use this joint route.</p>
+            <a href="benchmarks.csv" download>Download byte counts</a>
+            <h2>Can I use the same command?</h2>
+            <p>For a standalone FASTQ pair, configure Bash readers. The same zcat command worked at the original paths before and after archiving. Both mates matched. Timing varies by tool. Restore files first for unsupported programs.</p>
+            <pre>zcat raw/R1.fastq.gz | sha256sum</pre>
+            <a href="lifecycle-en.html#views">Set up existing paths →</a>
+            <h2>How do I retrieve just the alignments?</h2>
+            <p>Create a reference-free joint archive and retrieve only the BAM. For reference-based packing, add -r followed by the installed name of the matching reference.</p>
+            <pre>biopack pack --bundle wgs.bam wgs_R1.fastq.gz wgs_R2.fastq.gz -l 1 -b 32 -t 8 -o study.bp
+biopack unpack study.bp -p wgs.bam -o picked.bam -t 8</pre><h2>What to verify</h2><p>We checked SHA-256, byte counts and record counts per FASTQ mate and all decompressed BAM bytes. We also restored the reference-free FASTQ pair with standalone biounpack on the same node. Back up the matching reader and any required reference and test recovery periodically. Retain originals if compressed checksums matter.</p>
         <div class="actions"><a class="btn" href="index-en.html#estimate">Estimate savings</a><a href="index-en.html#data">Benchmarks</a></div></article></main><div class="share"><button class="btn" type="button" id="share">Share this page</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>Project benchmarks · No sample or calculator inputs collected</small></footer></body></html>
