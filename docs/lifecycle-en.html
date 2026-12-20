@@ -317,7 +317,11 @@ biopack reference add --help</pre></section>
 biopack verify project.bp.d -t 8
 biopack info --view project.bp.d
 biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
-    <p>Here project contains sample directories S001 and S002. BioPack detects the samples and archives each separately. Add --slurm within an allocation, --single-archive for one archive or --no-view to keep the source writable.</p>
+    <p>S001 and S002 each get an archive. The space summary in info accounts for retained originals. Use --no-view to keep the source writable.</p>
+    <h3 id="cluster">Schedule samples with Slurm</h3>
+    <pre>biopack pack project/ --slurm --max-jobs 20 -t 8</pre>
+    <p>From a login node, BioPack submits an sbatch array with 8 CPUs and 64 GiB per sample. Keep the command running for the final report. Omit --max-jobs 20 to let Slurm set concurrency. Inside an allocation, BioPack uses srun with one sample per node. Share the same program, data and reference paths across nodes.</p>
+    <p>With human installed, eligible FASTQ and BAM archives can use T2T for compression even when the alignment reference differs. Original alignments are preserved. Check biopack info and back up the exact reference if required. Pack with --self-contained for independent recovery.</p>
     <h2 id="exact">Verify data and rehearse rollback</h2>
     <p>Back up this single-sample archive independently under /backup first. The dry run leaves originals in place.</p>
     <pre>biopack verify --view wgs.bp -t 8

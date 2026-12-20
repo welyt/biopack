@@ -55,6 +55,8 @@ biopack verify wgs.bp --against R1.fastq.gz --against R2.fastq.gz -t 8
 biopack unpack wgs.bp -o restored/ -t 8
 ```
 
+多样本项目可用 `biopack pack project/ --slurm` 交给集群调度。[查看并发设置与参考要求](https://welyt.github.io/biopack/lifecycle.html#cluster)
+
 [与其他压缩工具对比](https://welyt.github.io/biopack/#data) · [WGS 实测](https://welyt.github.io/biopack/wgs.html) · [批量归档与恢复](https://welyt.github.io/biopack/lifecycle.html#views) · [发布记录](https://github.com/welyt/biopack/releases)
 
 ## 许可与支持

@@ -55,6 +55,8 @@ biopack verify wgs.bp --against R1.fastq.gz --against R2.fastq.gz -t 8
 biopack unpack wgs.bp -o restored/ -t 8
 ```
 
+Run `biopack pack project/ --slurm` to schedule samples on a cluster. [Concurrency and reference requirements](https://welyt.github.io/biopack/lifecycle-en.html#cluster)
+
 [Compare compression tools](https://welyt.github.io/biopack/index-en.html#data) · [WGS test](https://welyt.github.io/biopack/wgs-en.html) · [Batch workflows and recovery](https://welyt.github.io/biopack/lifecycle-en.html#views) · [Release notes](https://github.com/welyt/biopack/releases)
 
 ## License and support

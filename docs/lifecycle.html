@@ -317,7 +317,11 @@ biopack reference add --help</pre></section>
 biopack verify project.bp.d -t 8
 biopack info --view project.bp.d
 biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
-    <p>本例中，project 下有 S001、S002 两个样本目录。识别出多个样本后，每个样本独立归档。已有 Slurm 分配时可加 --slurm。需要单包用 --single-archive，需要继续写源目录用 --no-view。</p>
+    <p>project 下的 S001 和 S002 各自归档。info 汇总可核算的空间收益，保留的原件仍占磁盘。需要继续写源目录时加 --no-view。</p>
+    <h3 id="cluster">把多样本项目交给 Slurm</h3>
+    <pre>biopack pack project/ --slurm --max-jobs 20 -t 8</pre>
+    <p>在登录节点执行，BioPack 用 sbatch 提交数组，每个样本申请 8 CPU 和 64 GiB 内存。保持终端运行直到汇总完成。示例最多同时处理 20 个样本，去掉 --max-jobs 20 则由集群调度。已有分配时使用 srun，每个节点同时处理一个样本。程序、数据和参考须在各节点使用相同路径。</p>
+    <p>若已安装 human，即使 BAM 比对用的是另一份参考，符合条件的 FASTQ 与 BAM 联合归档也可借助 T2T 压缩。原比对信息保留。用 biopack info 检查恢复依赖，单独备份所需的精确参考。希望归档独立恢复时，打包加 --self-contained。</p>
     <h2 id="exact">核对内容并演练回滚</h2>
     <p>以下命令检查单样本归档及其备份。先将归档独立备份到 /backup。预演不会删除原件。</p>
     <pre>biopack verify --view wgs.bp -t 8
