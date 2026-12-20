@@ -313,17 +313,18 @@ biopack pack --help
 biopack reference add --help</pre></section>
     <section id="views">
     <h2>项目归档和按路径恢复</h2>
-    <pre>biopack pack project -o project.bp --verify -t 8
-biopack info project.bp --tree
-biopack unpack project.bp -p S001 -o restored -t 8</pre>
-    <p>目录默认生成单个归档。用 --split 按样本分别归档。-p 接受目录、文件或带引号的通配符。</p>
-    <h2 id="exact">按原件交付 FASTQ.gz 和 BAM</h2>
-    <p>接收方可以直接使用原来的 SHA-256 清单验收。将文件放在 delivery 目录中，清单保存在目录外。下例用原件归档，在新目录离线恢复后逐项验收。</p>
-    <pre>(cd delivery &amp;&amp; sha256sum R1.fastq.gz R2.fastq.gz sample.bam) &gt; containers.sha
-biopack pack delivery --fast --view-dir preview -o delivery.bp -t 8 -l 1 -b 32
-biounpack delivery.bp -o restored -t 8
-(cd restored &amp;&amp; sha256sum -c ../containers.sha)</pre>
-    <p>原件归档需同时使用目录输入、--fast 和 --view-dir。preview 是单独的读取目录。此模式保留原始压缩字节，节省比例与首页的常规压缩不同。独立恢复只需归档和配套 biounpack，接收方应通过可信渠道获取清单。</p>
+    <pre>biopack pack project/ -t 8
+biopack verify project.bp.d -t 8
+biopack info --view project.bp.d
+biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
+    <p>本例中，project 下有 S001、S002 两个样本目录。识别出多个样本后，每个样本独立归档。已有 Slurm 分配时可加 --slurm。需要单包用 --single-archive，需要继续写源目录用 --no-view。</p>
+    <h2 id="exact">核对内容并演练回滚</h2>
+    <p>以下命令检查单样本归档及其备份。先将归档独立备份到 /backup。预演不会删除原件。</p>
+    <pre>biopack verify --view wgs.bp -t 8
+biopack release-originals wgs.bp --backup /backup/wgs.bp --dry-run -t 8
+biopack unpack wgs.bp --restore -t 8</pre>
+    <p>最后一步会退出视图，执行前请暂停读写。需要释放原件空间时，保留视图，核对预演结果后去掉 --dry-run 并重新运行第二条命令。</p>
+
     <h2 id="bwa">用 BWA 直接读取归档的 FASTQ</h2>
     <p>先准备好 BWA 和已建好 BWA 索引的比对参考 ref.fa。用副本试跑，raw 目录中只放 R1.fastq.gz 和 R2.fastq.gz。</p>
     <h3>安装时启用一次</h3>
@@ -333,20 +334,20 @@ source ./install.sh</pre>
     <h3>暂停读写，归档后运行原命令</h3>
     <p>使用已有原路径视图时，跳过打包步骤。Slurm 作业中请先加载 BWA，再运行下面这行加载读取脚本。当前安装终端可以跳过。</p>
     <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
-    <pre>biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
+    <pre>biopack pack raw -t 8 -l 1 -b 32 -o wgs.bp
 biopack doctor --view wgs.bp
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
     <p>需要切回普通文件时，先停止读写，再运行以下命令。</p>
     <pre>biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">归档后还能像原来一样用吗？</h3>
-    <p>默认安装会自动启用当前 Bash，并在 ~/.bashrc 中添加一行。归档时使用 --view 保留原路径。示例默认保留原件，试用期间不会释放原件占用的空间。</p>
+    <p>默认安装会启用当前 Bash，并在 ~/.bashrc 中添加一行。目录归档默认保留原件并启用原路径读取。</p>
     <p>读取耗时会随工具和存储环境变化。新作业需要加载读取脚本。先用副本试跑实际流程，遇到不支持的程序就先恢复普通文件。</p>
     <h2 id="run">直接指定联合归档中的文件</h2>
     <p>用新版安装脚本安装后，命令里可以写 归档.bp::文件名。若文件重名，请填包内完整路径。先查看文件列表，再把示例里的文件名换成自己的。</p>
     <pre>biopack info study.bp --tree
 bwa mem -t 8 ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz &gt; aligned.sam
 samtools view -c study.bp::sample.bam</pre>
-    <p>一次使用一个归档。启动器会先把指定输入完整恢复到 TMPDIR 下的私有临时目录，默认使用 /tmp，工具退出后清理输入。请预留空间，将输出写到工作目录。以上节省比例不包含临时副本。</p>
+    <p>每次使用一个归档。符合条件的 bwa mem 和 samtools view 命令自动流式读取。需要随机访问时，启动器会在 TMPDIR 下准备临时文件，退出时清理。请将输出写到工作目录。</p>
     <h3>Slurm、绝对路径和自定义脚本</h3>
     <p>不需要改工具或加载 Bash 函数。在命令前加 biopack-run 即可。有参归档可在工具名前加 -r human。脚本内部自行打开已发布视图时，用 --view 指定对应归档。</p>
     <pre>~/.local/bin/biopack-run samtools view -c study.bp::sample.bam
@@ -358,7 +359,7 @@ biounpack existing.bp --check -t 8</pre>
     <p>仅用于成员名和内容匹配的普通配对归档，不支持分桶归档。独立视图目录与原件须在同一文件系统。中断后保留状态并重试原命令。doctor 仅读取两端开头，离线完整校验使用 biounpack --check，有参归档加 -r 指定精确参考。</p>
     <p>新视图按需生成 Stored gzip，虚拟字节流可能更大。常规解包仍生成压缩 gzip。使用自定义程序时，可在安装前设置 BIOPACK_READERS，程序名以空格分隔。</p>
     <p>回滚前暂停并发读写。若原件已显式删除，unpack --restore 会为缺失端重新生成压缩 gzip，仍在的原件保持不变。请为恢复预留磁盘空间。</p>
-    <p>默认保留原件，不释放原件空间。保留归档、.view 链接和状态目录。只有显式指定 --remove-source 才会在核验后删除原件。请先独立备份。恢复保证解压内容，gzip 字节可能不同。</p>
+    <p>请保留归档、视图链接和状态目录。有参归档还需要匹配的参考。</p>
     <p>自动读取仅适用于加载时已安装的受支持命令和显式文件路径，已有别名和函数优先。请逐一验证下游工具。也可显式指定归档运行 BWA。请在恢复原件之前运行。</p>
     <pre>biopack doctor --view wgs.bp
 biopack activate wgs.bp -- bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</pre>

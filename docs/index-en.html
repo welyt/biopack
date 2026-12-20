@@ -15,13 +15,13 @@
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
         <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
-        <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Enable access at the original paths to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
+        <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Directory archives enable access at the original paths by default to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
         <div class="walkthrough"><a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>For analysis, every read is preserved.</strong> Both FASTQ mates and the BAM matched byte for byte after decompression.</p>
-        <p><strong>For delivery, original checksums match.</strong> Byte-exact mode preserves the compressed files themselves. All three SHA-256 checksums matched after offline recovery in our WGS subset test.</p>
-        <div class="walkthrough"><a href="lifecycle-en.html#exact">Preserve original files →</a><a href="lifecycle-en.html#handoff">Offline recovery →</a></div></section></div>
+        <p><strong>Verify before freeing space.</strong> Directory archives retain originals for rollback. Check an independent backup before releasing originals.</p>
+        <div class="walkthrough"><a href="lifecycle-en.html#exact">Verify and roll back →</a><a href="lifecycle-en.html#handoff">Offline recovery →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
 <p>Run once in Bash to install BioPack and enable access at the original paths. It works immediately and adds one line to ~/.bashrc for future sessions.</p>
@@ -77,7 +77,7 @@
     <div class="actions"><a class="btn" href="#commercial">Discuss a migration plan →</a>
     <a href="#install">Try a sample</a></div></section></details>
 <details><summary>Verifying recovery</summary>
-<div class="proof"><div><div class="kicker">VERIFIED RECOVERY</div><h2>Can you recover every read?</h2></div><div><p>Standard archives preserve decoded FASTQ and BAM content. Byte-exact archives also preserve the compressed files. In our WGS subset test, the standalone reader restored all three files with matching SHA-256 checksums.</p><a href="recovery-en.html">Verify your own sample →</a></div></div>
+<div class="proof"><div><div class="kicker">VERIFIED RECOVERY</div><h2>Can you recover every read?</h2></div><div><p>Verify decoded content for both FASTQ mates and the BAM. Directory archives retain originals for rollback by default.</p><a href="recovery-en.html">Verify your own sample →</a></div></div>
 </details>
 <details><summary>All features</summary><section id="features"><div class="kicker">FEATURES</div>
 <h2>From archive to analysis</h2>

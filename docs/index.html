@@ -15,13 +15,13 @@
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
         <p>同时保留 FASTQ.gz 和 BAM 时，有参联合归档比分开归档再省 38%。</p><a href="wgs.html#storage">测试条件和打包命令 →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
-        <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 启用原路径读取后，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
+        <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 目录归档默认启用原路径读取，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
         <div class="walkthrough"><a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
         <p><strong>日常分析，数据无损。</strong> 常规归档恢复后，双端 FASTQ 和 BAM 的解压内容逐字节一致。</p>
-        <p><strong>原件交付，校验值不变。</strong> 选择原件归档，连压缩文件本身也能逐字节还原。WGS 抽样实测，三个文件离线恢复后 SHA-256 全部一致。</p>
-        <div class="walkthrough"><a href="lifecycle.html#exact">按原件归档 →</a><a href="lifecycle.html#handoff">离线恢复与交接 →</a></div></section></div>
+        <p><strong>先验证，再释放空间。</strong> 目录归档默认保留原件，可随时回滚。确认独立备份可用后，再释放原件空间。</p>
+        <div class="walkthrough"><a href="lifecycle.html#exact">验证与回滚 →</a><a href="lifecycle.html#handoff">离线恢复与交接 →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>先用自己的文库试一次</h2>
 <p>在 Bash 中运行一次，安装 BioPack 并启用原路径读取。命令立即生效，并在 ~/.bashrc 中添加一行，供新终端自动加载。</p>
@@ -30,7 +30,7 @@
 <a href="lifecycle.html#bwa">用 BWA 试跑</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
 <details><summary>沿用原路径读取与批量迁移</summary><section id="view-speed">
 <h2>沿用原路径，省去手动解压</h2>
-<p>启用原路径读取后，支持的命令可以直接读取归档里的 FASTQ。读取速度因工具而异。 <a href="lifecycle.html#view-measurements">查看示例和限制 →</a></p></section>
+<p>目录归档默认启用原路径读取，支持的命令可以直接读取归档里的 FASTQ。读取速度因工具而异。 <a href="lifecycle.html#view-measurements">查看示例和限制 →</a></p></section>
 <section id="philosophy"><h2>批量迁移</h2><div class="journey">
 <div><b>01　迁移前先算账</b><p>本地试压前缀，生成 HTML 容量与成本估算。</p></div>
 <div><b>整批迁移有记录</b><p>自动配对，失败重试，复查缺失项。迁移默认保留原件。</p></div>
@@ -77,7 +77,7 @@
     <div class="actions"><a class="btn" href="#commercial">咨询迁移与验收方案 →</a>
     <a href="#install">先试一个样本</a></div></section></details>
 <details><summary>恢复验证</summary>
-<div class="proof"><div><div class="kicker">完整恢复已验证</div><h2>归档后，如何确认数据完整？</h2></div><div><p>常规归档核对 FASTQ 和 BAM 的完整解压内容。原件归档直接核对压缩文件本身。WGS 抽样实测中，独立恢复程序还原了三个文件，SHA-256 全部一致。</p><a href="recovery.html">按步骤验证自己的样本 →</a></div></div>
+<div class="proof"><div><div class="kicker">完整恢复已验证</div><h2>归档后，如何确认数据完整？</h2></div><div><p>核对双端 FASTQ 和 BAM 的完整解压内容。目录归档默认保留原件，支持回滚。</p><a href="recovery.html">按步骤验证自己的样本 →</a></div></div>
 </details>
 <details><summary>全部功能</summary><section id="features"><div class="kicker">主要功能</div>
 <h2>从归档到下游分析</h2>

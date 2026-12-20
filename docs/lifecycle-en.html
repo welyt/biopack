@@ -313,17 +313,18 @@ biopack pack --help
 biopack reference add --help</pre></section>
     <section id="views">
     <h2>Archive a project and restore selected paths</h2>
-    <pre>biopack pack project -o project.bp --verify -t 8
-biopack info project.bp --tree
-biopack unpack project.bp -p S001 -o restored -t 8</pre>
-    <p>Directories produce one archive by default. Use --split for separate sample archives. Pass a folder, file or quoted pattern to -p.</p>
-    <h2 id="exact">Deliver byte-identical FASTQ.gz and BAM files</h2>
-    <p>Recipients can verify files against the original SHA-256 manifest. Put the files in delivery and keep the manifest outside it. Restore into a new directory and check each file offline.</p>
-    <pre>(cd delivery &amp;&amp; sha256sum R1.fastq.gz R2.fastq.gz sample.bam) &gt; containers.sha
-biopack pack delivery --fast --view-dir preview -o delivery.bp -t 8 -l 1 -b 32
-biounpack delivery.bp -o restored -t 8
-(cd restored &amp;&amp; sha256sum -c ../containers.sha)</pre>
-    <p>Use a directory with both --fast and --view-dir. The preview directory is a separate view. This mode preserves the compressed bytes, so the storage figures on the homepage do not apply. Recovery requires the archive and matching biounpack. Obtain the manifest through a trusted channel.</p>
+    <pre>biopack pack project/ -t 8
+biopack verify project.bp.d -t 8
+biopack info --view project.bp.d
+biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
+    <p>Here project contains sample directories S001 and S002. BioPack detects the samples and archives each separately. Add --slurm within an allocation, --single-archive for one archive or --no-view to keep the source writable.</p>
+    <h2 id="exact">Verify data and rehearse rollback</h2>
+    <p>Back up this single-sample archive independently under /backup first. The dry run leaves originals in place.</p>
+    <pre>biopack verify --view wgs.bp -t 8
+biopack release-originals wgs.bp --backup /backup/wgs.bp --dry-run -t 8
+biopack unpack wgs.bp --restore -t 8</pre>
+    <p>Pause access before the final command, which rolls back the view. To reclaim space instead, keep the view and repeat the second command without --dry-run after reviewing its output.</p>
+
     <h2 id="bwa">Run BWA on archived FASTQ</h2>
     <p>Install BWA and index ref.fa with BWA first. Test with copies of R1.fastq.gz and R2.fastq.gz alone in raw.</p>
     <h3>Enable once at installation</h3>
@@ -333,20 +334,20 @@ source ./install.sh</pre>
     <h3>Pause access, archive the pair and run the same command</h3>
     <p>Skip packing if the view already exists. In Slurm jobs, load BWA first, then load the readers with this line. Skip it in the installation shell.</p>
     <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
-    <pre>biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
+    <pre>biopack pack raw -t 8 -l 1 -b 32 -o wgs.bp
 biopack doctor --view wgs.bp
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
     <p>To switch back to regular files, pause access and run this command.</p>
     <pre>biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">Can I keep using the same commands?</h3>
-    <p>Default installation enables readers in this Bash session and adds a line to ~/.bashrc. Packing with --view keeps the original paths. The example retains the originals, so it does not free their disk space.</p>
+    <p>The default install enables readers in this Bash session and adds a line to ~/.bashrc. Directory packing keeps originals and enables access at the original paths by default.</p>
     <p>Timing varies by tool and storage system. Load the reader script in new jobs. Test your workflow on a copy and restore ordinary files for unsupported programs.</p>
     <h2 id="run">Use files from a joint archive</h2>
     <p>Run the updated installer, then use archive.bp::filename in the command. List the files first. Use the full member path if basenames repeat.</p>
     <pre>biopack info study.bp --tree
 bwa mem -t 8 ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz &gt; aligned.sam
 samtools view -c study.bp::sample.bam</pre>
-    <p>Use one archive per command. The launcher restores selected inputs into a private directory under TMPDIR (default /tmp) before starting the tool and cleans them up on exit. Allow space for these copies and write output to your working directory.</p>
+    <p>Use one archive per command. Supported bwa mem and samtools view commands stream automatically. For random access, the launcher prepares temporary files under TMPDIR and cleans them up on exit. Write outputs to your working directory.</p>
     <h3>Slurm jobs, absolute paths and custom scripts</h3>
     <p>Prefix the command with biopack-run without loading shell functions. For a reference archive, add -r human before the tool name. Use --view when a script opens a published view internally.</p>
     <pre>~/.local/bin/biopack-run samtools view -c study.bp::sample.bam
@@ -358,7 +359,7 @@ biounpack existing.bp --check -t 8</pre>
     <p>Use a regular paired archive with matching names and content. Bucket archives are excluded. Keep the view directory on the input filesystem. Retry an interrupted publication with the same command and state. Doctor probes both prefixes only. For a full offline check use biounpack --check and add -r with the exact reference when required.</p>
     <p>New views generate Stored gzip on demand. The virtual stream may grow. Regular unpack still produces compressed gzip. To add Bash readers, set BIOPACK_READERS to a space-separated list of command names before setup.</p>
     <p>Pause readers and writers during rollback. After explicit source removal, unpack --restore regenerates compressed gzip for missing mates and preserves surviving originals. Reserve disk space for recovery.</p>
-    <p>Originals still occupy space by default. Keep the archive, .view link and state directory. Only --remove-source deletes originals after verification. Back up independently first. Restored gzip containers can differ while preserving decompressed content.</p>
+    <p>Keep the archive, view links and state directory. Reference-based archives also require their matching reference.</p>
     <p>Automatic access covers supported commands available at setup with explicit file paths. Existing aliases and functions take priority. Test each tool. To select the archive explicitly, run this before restoring the originals.</p>
     <pre>biopack doctor --view wgs.bp
 biopack activate wgs.bp -- bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</pre>

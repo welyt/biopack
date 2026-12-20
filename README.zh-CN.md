@@ -23,19 +23,19 @@ BioPack 是一款无损压缩 FASTQ 和 BAM 的商业软件。**学术使用免�
 
 ## <img src="docs/shell.svg" width="38" height="38" align="absmiddle" alt=""> 归档后能否继续使用现有分析流程？
 
-**BWA 等分析工具可以沿用原命令和文件路径。** [启用原路径读取](https://welyt.github.io/biopack/lifecycle.html#bwa)后，无需手动解压双端 FASTQ。在 WGS 抽样测试中，归档前后 BWA 输出的比对记录完全一致。
+**BWA 等分析工具可以沿用原命令和文件路径。** 默认安装后，运行 [`biopack pack raw/`](https://welyt.github.io/biopack/lifecycle.html#bwa) 即可从原路径读取双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。
 
 ```bash
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
 
-[联合归档与其他工具](https://welyt.github.io/biopack/lifecycle.html#run) · 用 `biopack-run` 自动准备所选输入，运行结束后清理临时副本。
+[联合归档与其他工具](https://welyt.github.io/biopack/lifecycle.html#run) · `biopack-run` 可按需流式读取或自动准备临时文件。
 
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> 能否完整无损恢复，长期保存是否可靠？
 
 **日常分析，数据无损。** 常规归档恢复后，双端 FASTQ 和 BAM 的完整解压内容逐字节一致。
 
-**原件交付，校验值不变。** 选择[原件归档](https://welyt.github.io/biopack/lifecycle.html#exact)，可逐字节还原 FASTQ.gz 和 BAM 文件本身。WGS 抽样实测，三个文件离线恢复后的 SHA-256 全部一致。
+**先验证，再释放空间。** 目录归档默认保留原件，可[用一条命令回滚](https://welyt.github.io/biopack/lifecycle.html#exact)。确认独立备份可用后，再用 `release-originals` 释放原件空间。
 
 **长期保存，可离线恢复。** [独立恢复程序](https://welyt.github.io/biopack/lifecycle.html#handoff)可随归档交付。有参归档请一并保存匹配的参考。
 
