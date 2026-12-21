@@ -55,7 +55,36 @@ biopack_install_reference() (
         case $name in worm|yeast) src=chromFa.tar.gz;; esac
         url="https://hgdownload.soe.ucsc.edu/goldenPath/$build/bigZips/$src"
         if command -v curl >/dev/null; then
-            curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 30 --max-time 3600 --max-filesize 1500000000 -o source.gz "$url"
+            local -a transfer=(curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 30)
+            if ! "${transfer[@]}" --max-time 3600 --max-filesize 1500000000 -o source.gz "$url"; then
+                [[ $build == hs1 ]] || fail "Download failed for $name"
+                # Some proxies reject large responses. Keep the same URL and pins.
+                echo 'Retrying human T2T in smaller pieces.' >&2
+                local start end code size=974842401 width=16777216 pid part failed
+                local -a pending=() parts=()
+                : >source.gz
+                for ((start=0; start<size; start+=width)); do
+                    end=$((start+width-1))
+                    if ((end>=size)); then end=$((size-1)); fi
+                    part=part-$start
+                    (
+                        code=$("${transfer[@]}" --max-time 300 --max-filesize "$width" \
+                            --range "$start-$end" -w '%{http_code}' -o "$part" "$url") || exit 1
+                        [[ $code == 206 && $(wc -c <"$part") -eq $((end-start+1)) ]]
+                    ) &
+                    pending+=("$!")
+                    parts+=("$part")
+                    if ((${#pending[@]} == 4 || end+1 == size)); then
+                        failed=0
+                        for pid in "${pending[@]}"; do wait "$pid" || failed=1; done
+                        ((failed == 0)) || fail 'T2T download interrupted. Retry or install with --no-human.'
+                        cat "${parts[@]}" >>source.gz
+                        rm -f -- "${parts[@]}"
+                        pending=()
+                        parts=()
+                    fi
+                done
+            fi
         else
             wget --https-only --tries=3 -O source.gz "$url"
         fi
