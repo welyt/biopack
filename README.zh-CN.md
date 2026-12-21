@@ -41,7 +41,7 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## 快速开始
 
-Linux x86-64。在 Bash 中运行一次即可安装并启用原路径读取。脚本会核对程序的 SHA-256，在 `~/.bashrc` 中添加一行，当前终端立即生效。
+Linux x86-64。默认安装[按物种自动选择参考。默认安装人类 T2T，其他物种可能按需下载。](https://welyt.github.io/biopack/lifecycle.html#genomes)。在 Bash 中运行一次即可安装并启用原路径读取。脚本会核对程序的 SHA-256，在 `~/.bashrc` 中添加一行，当前终端立即生效。
 
 ```bash
 curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh

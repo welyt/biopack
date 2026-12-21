@@ -41,7 +41,7 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## Quick start
 
-Linux x86-64. Run once in Bash to install BioPack and enable access at the original paths. The installer verifies SHA-256 and adds a line to `~/.bashrc`. The current shell is ready immediately.
+Linux x86-64. [BioPack selects references automatically. Human T2T is installed by default. Other references may download on demand.](https://welyt.github.io/biopack/lifecycle-en.html#genomes) Run once in Bash to install BioPack and enable access at the original paths. The installer verifies SHA-256 and adds a line to `~/.bashrc`. The current shell is ready immediately.
 
 ```bash
 curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh && source ./install.sh

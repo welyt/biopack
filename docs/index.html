@@ -17,17 +17,17 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
         <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 目录归档默认启用原路径读取，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
-        <div class="walkthrough"><a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
+        <div class="walkthrough"><a href="lifecycle.html#genomes">配置参考物种</a> · <a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
         <p><strong>日常分析，数据无损。</strong> 常规归档恢复后，双端 FASTQ 和 BAM 的解压内容逐字节一致。</p>
         <p><strong>先验证，再释放空间。</strong> 目录归档默认保留原件，可随时回滚。确认独立备份可用后，再释放原件空间。</p>
         <div class="walkthrough"><a href="lifecycle.html#exact">验证与回滚 →</a><a href="lifecycle.html#handoff">离线恢复与交接 →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>先用自己的文库试一次</h2>
-<p>在 Bash 中运行一次，安装 BioPack 并启用原路径读取。命令立即生效，并在 ~/.bashrc 中添加一行，供新终端自动加载。</p>
+<p>在 Bash 中运行一次，安装 BioPack 和人类 T2T 参考并启用原路径读取。命令立即生效，并在 ~/.bashrc 中添加一行，供新终端自动加载。</p>
 <div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh</code><button type="button" id="copy">复制命令</button></div>
 <details><summary>只安装命令行，不修改 Bash 配置</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh --cli-only</pre><p>用 ~/.local/bin/biopack 运行。</p></details>
-<a href="lifecycle.html#bwa">用 BWA 试跑</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
+<a href="lifecycle.html#genomes">配置参考物种</a> · <a href="lifecycle.html#bwa">用 BWA 试跑</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
 <details><summary>沿用原路径读取与批量迁移</summary><section id="view-speed">
 <h2>沿用原路径，省去手动解压</h2>
 <p>目录归档默认启用原路径读取，支持的命令可以直接读取归档里的 FASTQ。读取速度因工具而异。 <a href="lifecycle.html#view-measurements">查看示例和限制 →</a></p></section>

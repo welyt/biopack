@@ -19,7 +19,7 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
         <p><strong>BWA 等分析工具可以沿用原命令和文件路径。</strong> 目录归档默认启用原路径读取，无需手动解压双端 FASTQ。WGS 抽样实测，归档前后 BWA 比对记录完全一致。</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>从这份 WGS 取前 2 万对读段，用人类参考开头的片段做读取测试。比对记录逐字节一致。SAM 文件头仅 @PG 中的 BWA 程序路径不同。</p>
-        <div class="walkthrough"><a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
+        <div class="walkthrough"><a href="lifecycle.html#genomes">配置参考物种</a> · <a href="lifecycle.html#bwa">用 BWA 试跑 →</a><a href="lifecycle.html#run">联合归档与其他工具 →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">数据安全</div><h2>能否完整无损恢复，长期保存是否可靠？</h2>
         <p><strong>日常分析，数据无损。</strong> 常规归档恢复后，双端 FASTQ 和 BAM 的解压内容逐字节一致。</p>
         <p><strong>先验证，再释放空间。</strong> 目录归档默认保留原件，可随时回滚。确认独立备份可用后，再释放原件空间。</p>

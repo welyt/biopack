@@ -318,6 +318,16 @@ biopack verify project.bp.d -t 8
 biopack info --view project.bp.d
 biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
     <p>S001 and S002 each get an archive. The space summary in info accounts for retained originals. Use --no-view to keep the source writable.</p>
+    <h3 id="genomes">Install the human reference and add other species</h3>
+    <p>Human T2T-CHM13v2.0 (human) is the default. The offline kit includes it. The web installer downloads it from UCSC. A verified installation is reused. To install only mouse, append --no-human to the install command below.</p>
+    <pre>bash install.sh --list-references
+source ./install.sh --with-reference mouse
+biopack reference check mouse
+biopack pack project/ -r mouse -t 8</pre>
+    <p>Optional names are mouse, rat, zebrafish, dog, cow, fly, worm and yeast. Repeat --with-reference for multiple species. Offline, put the selected bundles in share/biopack/references first. Keep a reliable backup of every reference needed for recovery.</p>
+    <p>Unsure which reference to use? Pack normally. BioPack checks eligible samples automatically. Preview a pair without downloading a reference.</p>
+    <pre>biopack reference identify R1.fastq.gz R2.fastq.gz --json</pre>
+    <p>Packing may download a reference for large inputs with strong species evidence. Set BIOPACK_OFFLINE=1 for local references only. To restore without any external reference, pack with --self-contained.</p>
     <h3 id="cluster">Schedule samples with Slurm</h3>
     <pre>biopack pack project/ --slurm --max-jobs 20 -t 8</pre>
     <p>From a login node, BioPack submits an sbatch array with 8 CPUs and 64 GiB per sample. Keep the command running for the final report. Omit --max-jobs 20 to let Slurm set concurrency. Inside an allocation, BioPack uses srun with one sample per node. Share the same program, data and reference paths across nodes.</p>

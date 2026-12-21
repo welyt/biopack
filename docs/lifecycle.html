@@ -318,6 +318,16 @@ biopack verify project.bp.d -t 8
 biopack info --view project.bp.d
 biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
     <p>project 下的 S001 和 S002 各自归档。info 汇总可核算的空间收益，保留的原件仍占磁盘。需要继续写源目录时加 --no-view。</p>
+    <h3 id="genomes">安装人类参考，按需添加其他物种</h3>
+    <p>默认安装人类 T2T-CHM13v2.0（human）。完整离线包自带该参考，在线脚本从 UCSC 下载。已安装且校验一致时直接复用。只想装小鼠可在命令末尾加 --no-human。</p>
+    <pre>bash install.sh --list-references
+source ./install.sh --with-reference mouse
+biopack reference check mouse
+biopack pack project/ -r mouse -t 8</pre>
+    <p>可选 mouse、rat、zebrafish、dog、cow、fly、worm、yeast。多个物种请重复 --with-reference。离线安装需先将所选包放入 share/biopack/references 目录。请为每个有参归档单独保留所需参考的可靠副本。</p>
+    <p>不确定用哪个参考？直接打包即可。符合条件的样本会自动识别物种。需要先查看结果时，运行下面的命令，预览不会下载参考。</p>
+    <pre>biopack reference identify R1.fastq.gz R2.fastq.gz --json</pre>
+    <p>物种证据充分且数据量足够时，打包可能按需下载参考。设置 BIOPACK_OFFLINE=1 可限制为本地参考。需要独立恢复的归档，请在打包时加 --self-contained。</p>
     <h3 id="cluster">把多样本项目交给 Slurm</h3>
     <pre>biopack pack project/ --slurm --max-jobs 20 -t 8</pre>
     <p>在登录节点执行，BioPack 用 sbatch 提交数组，每个样本申请 8 CPU 和 64 GiB 内存。保持终端运行直到汇总完成。示例最多同时处理 20 个样本，去掉 --max-jobs 20 则由集群调度。已有分配时使用 srun，每个节点同时处理一个样本。程序、数据和参考须在各节点使用相同路径。</p>

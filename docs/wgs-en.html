@@ -19,7 +19,7 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
         <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Directory archives enable access at the original paths by default to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>We tested access with the first 20,000 read pairs and a segment from the start of the human reference. Alignment records matched byte for byte. Only the BWA executable path in the SAM @PG header differed.</p>
-        <div class="walkthrough"><a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
+        <div class="walkthrough"><a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>For analysis, every read is preserved.</strong> Both FASTQ mates and the BAM matched byte for byte after decompression.</p>
         <p><strong>Verify before freeing space.</strong> Directory archives retain originals for rollback. Check an independent backup before releasing originals.</p>

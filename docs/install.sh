@@ -9,25 +9,121 @@ biopack_has_service() (
     "$1" service --help </dev/null 2>/dev/null | grep -w enable >/dev/null
 )
 
+# NAME UCSC_ASSEMBLY GENOME_DIGEST BUNDLE_SHA256 DOWNLOAD_SHA256 FASTA_SHA256
+biopack_official_references() {
+    cat <<'PINS'
+cow bosTau9 c10d1e5037343611 c1b94d8604e6b6a6a7f309dee7e6de0eab2adf71820310f6448db397aec3afc7 e2aeb7618184d06b1c798dac095cc711912adf59f642deaeba8a17a584236d29 a96a799e7d51a4212ae296ca45c75a2f7e74fdc6faaa493811e5ed62fb632e3f
+dog canFam6 c845d94f98432d1b 4e7844b10986b339d60afd7b679559375054d4ed0e89eb359b693677fa2ac211 afa04bd592455bd3efaa8d96a7ca36114644fc0f9c348115b791b226f71f2771 7ce3885eca07ce4c12ba7f14d38e63b872b58e0851beb0ba2c1075f4e207af4b
+fly dm6 fc3b26e1975fd2b9 b2a96f3b94cceddb916750902f243da9ffbc410a82c501d064809e1ea512fe90 2fcace3b24c50300d8ced6ad8fb465ac51cb4820cc20ad6ff801aabd7046aa82 2c211a6789ebaee418ecf9df847daee6d60e14d9b3377a2e55678890a212d7a9
+human hs1 7053818a306fd809 e60c7b04d0e36f069018df652cf615656124f7884334b01598f3d6f6d4be6674 402413ddb5c328a31b776f898d8ccde35296e8b244e45e4daf60625b8d38e279 4b0b35cf6ba2cc4553e8bb8bbc3c53710c8467dec30948936823139f140a8859
+mouse mm39 d15e6124e8a81e51 1deedd04be8e931fa3f82431e5f957271836358d7fcbe309479d150dc14456a7 e558d498b49ee50b2ae14262f65c55b0feae733e833d1f4f0da0c0b789fffe59 34a1e72bb3edce582b3d5ab40fc6082039ac24fd40cf6472d73a69284c60a2b4
+rat rn7 84d7bea5c5b3ca64 88e59bbdbb43b20274f7249447577c9646476d50d8c1df5038fb6a172ad3e76d 6062bd0240af0cee10aafad4d88adaa1f7a4d0c9ddbd4587f4c7dbd132a149c4 96904dd4f449baac5f95286c67944f8104a06c9d765c4cb00380a9206564a9bd
+worm ce11 caef164c9b2cfeb3 37eff38046fd69f3093f91d4471d2697bb30ce9d512dc56cadb8ef84c38156a6 4d9e449c80a412675a66db9bb256fafc5f46d685439b3a8b38c7c680bcaf88a1 d33713cf1cb5fc04e7a4cee609b0719ae248b2539e372aade6dd9357601146f7
+yeast sacCer3 167015d9d9436408 29bb7d66361ac90a5f8800b7bbd0685b5ae7536185a0ba54ccdab4878b07b90c 7538d736aa80168448819c75faf299abe6672061fa38a4606fec8ca4f575c35d 2599387bb76406ad845a38fa4e2a153ee7d0b5beeb69d232cb21e7e7b5ab0524
+zebrafish danRer11 68a4edf0616145f7 f3e1078af4220f8a2a0ad56e6a4d0c600de13fd80a29e1c0d3131d276bc6a8c2 b03819292b480ea65046e0c1a7140ed5a67f6e723fb76318ce941946f636c061 9d45886b4c686f5fef63e53f14a02277c0c4467d46982dd8dee742420f84661a
+PINS
+}
+
+# Run in a private, empty directory so local filenames cannot shadow store names.
+biopack_install_reference() (
+    set -euo pipefail
+    local name=$1 build id bundle_pin compressed_pin fasta_pin url src actual member
+    read -r build id bundle_pin compressed_pin fasta_pin <<< "${official[$name]}"
+    mkdir "$tmp/ref-$name"
+    cd "$tmp/ref-$name"
+    if "$file" reference check "$name" >check.txt 2>error.txt; then
+        grep -Fxq "genome_digest: \"$id\"" check.txt ||
+            fail "$name already points to another genome. Choose a separate BIOPACK_REFERENCE_HOME."
+        echo "Verified $name ($build). No download needed."
+        exit 0
+    fi
+    if ! grep -Fq "unknown reference $name;" error.txt; then
+        cat error.txt >&2
+        fail "Cannot verify $name. Existing reference retained."
+    fi
+    echo "Installing $name ($build) for compression and recovery."
+    # Local bundles are verified by the reader. Online FASTA import has no thread option.
+    if [[ -n $refdir ]]; then
+        src=$refdir/$name.bp
+        if [[ $name == human && ! -e $src && -f $kit/share/biopack/references/human.bp ]]; then
+            src=$kit/share/biopack/references/human.bp
+        fi
+        [[ -f $src ]] || fail "Missing offline reference $src"
+        "$file" reference add "$name" --bundle "$src" --sha256 "$bundle_pin" -t 8
+    else
+        src=$build.fa.gz
+        case $name in worm|yeast) src=chromFa.tar.gz;; esac
+        url="https://hgdownload.soe.ucsc.edu/goldenPath/$build/bigZips/$src"
+        if command -v curl >/dev/null; then
+            curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 30 --max-time 3600 --max-filesize 1500000000 -o source.gz "$url"
+        else
+            wget --https-only --tries=3 -O source.gz "$url"
+        fi
+        actual=$(sha256sum <source.gz)
+        [[ ${actual%% *} == "$compressed_pin" ]] || fail "Unexpected UCSC download for $name"
+        if [[ $src == chromFa.tar.gz ]]; then
+            tar -tzf source.gz | LC_ALL=C grep '\.fa$' | LC_ALL=C sort >members
+            while IFS= read -r member; do
+                tar -xOzf source.gz -- "$member"
+                printf '\n'
+            done <members >genome.fa
+        else
+            gzip -dc source.gz >genome.fa
+        fi
+        actual=$(sha256sum <genome.fa)
+        [[ ${actual%% *} == "$fasta_pin" ]] || fail "Unexpected FASTA for $name"
+        "$file" reference add "$name" -r genome.fa
+        rm -f -- source.gz genome.fa
+    fi
+    "$file" reference check "$name" >check.txt
+    grep -Fxq "genome_digest: \"$id\"" check.txt || fail "Installed $name failed verification"
+    echo "Verified $name ($build). Keep this reference for recovery."
+)
+
 install_biopack() (
     set -euo pipefail
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
     views=yes
     case ${1:-} in --views) shift;; --cli-only) views=no; shift;; esac
-    usage='Usage: source install.sh [--cli-only|--views] [--check-archives DIR]... [local-binary]'
-    local -a archive_dirs=()
-    while [[ ${1:-} == --check-archives ]]; do
-        [[ -n ${2:-} ]] || fail "$usage"
-        archive_dirs+=("$2")
-        shift 2
+    usage='Usage: source install.sh [--cli-only|--views] [--no-human] [--with-reference NAME]... [--reference-dir DIR] [--check-archives DIR]... [local-binary]'
+    local -a archive_dirs=() requested=()
+    local -A official=() selected=()
+    local name data human=auto refdir= kit
+    while read -r name data; do official[$name]=$data; done < <(biopack_official_references)
+    kit=$(CDPATH= cd -P -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" && pwd -P)
+    while (( $# )); do
+        case $1 in
+            --check-archives) [[ -n ${2:-} ]] || fail "$usage"; archive_dirs+=("$2"); shift 2;;
+            --reference-dir) [[ -d ${2:-} ]] || fail "$usage"; refdir=$(CDPATH= cd -P -- "$2" && pwd -P); shift 2;;
+            --with-reference)
+                [[ ${2:-} =~ ^[a-z]+$ ]] || fail "$usage"
+                [[ -n ${official[$2]:-} ]] || fail "Unknown official reference $2. See --list-references."
+                requested+=("$2"); shift 2;;
+            --no-human) human=no; shift;;
+            --list-references) biopack_official_references | cut -d' ' -f1,2; exit 0;;
+            --help) echo "$usage"; exit 0;;
+            --uninstall) break;;
+            --*) fail "$usage";;
+            *) break;;
+        esac
     done
+    if (( ! $# )) && [[ -f $kit/bin/biopack && -d $kit/share/biopack/references ]]; then
+        set -- "$kit/bin/biopack"
+        refdir=${refdir:-$kit/share/biopack/references}
+    fi
+    # A standalone local binary is the minimal, strictly offline deployment.
+    if (( $# )) && [[ -z $refdir ]]; then
+        (( ! ${#requested[@]} )) || fail 'Provide --reference-dir DIR with a local binary.'
+        human=no
+    fi
+    if [[ $human != no ]]; then requested=(human "${requested[@]}"); fi
     (( $# <= 1 )) || fail "$usage"
     if [[ ${1:-} == --uninstall ]]; then
         (( ${#archive_dirs[@]} == 0 )) || fail "$usage"
     fi
-    version=6.5.0
-    digest=5d3837720b97fe5a01a75198af26d8c6568f9cd08e8fea6b582cd5bec48e1f18
+    version=6.6.0
+    digest=217e0a75ec891eb4a9c7b8489e3757e8ae5c84f60ea2843923e83f65c4da38d3
     if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
@@ -299,6 +395,16 @@ LAUNCH
     check_binary "$file"
     chmod 755 "$file"
 
+    if (( ${#requested[@]} )); then
+        [[ -z ${BIOPACK_REFERENCE_HOME+x} || $BIOPACK_REFERENCE_HOME == /* ]] || fail 'BIOPACK_REFERENCE_HOME must be absolute.'
+        [[ -z ${XDG_CACHE_HOME+x} || $XDG_CACHE_HOME == /* ]] || fail 'XDG_CACHE_HOME must be absolute.'
+        for name in "${requested[@]}"; do
+            [[ -z ${selected[$name]:-} ]] || continue
+            biopack_install_reference "$name"
+            selected[$name]=1
+        done
+    fi
+
     # Verify with the staged reader before publishing any link, runner or profile.
     # Default discovery stays inside console archive trees. Never walk HOME or
     # silently treat an explicitly requested but empty check as a success.
@@ -522,7 +628,9 @@ READERS
 if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
     # Execute installation with its own errexit context, even if sourced in an if.
     bash "${BASH_SOURCE[0]}" "$@" || return 1
-    if [[ ${1:-} != --cli-only && ${1:-} != --disable-views && ${1:-} != --uninstall ]]; then
+    if [[ " $* " == *" --list-references "* || " $* " == *" --help "* ]]; then
+        :
+    elif [[ ${1:-} != --cli-only && ${1:-} != --disable-views && ${1:-} != --uninstall ]]; then
         # The installer subprocess already handled service startup.
         __biopack_service_pid=$BASHPID
         source "$HOME/.local/share/biopack/readers.bash"
@@ -550,13 +658,13 @@ if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
         unset -f biopack_unload_readers
         hash -r
     fi
-    unset -f install_biopack biopack_configure_readers biopack_has_service
+    unset -f biopack_install_reference biopack_official_references install_biopack biopack_configure_readers biopack_has_service
 elif [[ ${1:-} == --disable-views ]]; then
     biopack_configure_readers disable
 else
     set -e
     install_biopack "$@"
-    if [[ ${1:-} != --cli-only && ${1:-} != --uninstall ]]; then
+    if [[ " $* " != *" --list-references "* && " $* " != *" --help "* && ${1:-} != --cli-only && ${1:-} != --uninstall ]]; then
         echo 'For other open terminals run: source "$HOME/.local/share/biopack/readers.bash"'
     fi
 fi

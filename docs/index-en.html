@@ -17,17 +17,17 @@
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
         <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Directory archives enable access at the original paths by default to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
         <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
-        <div class="walkthrough"><a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
+        <div class="walkthrough"><a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>For analysis, every read is preserved.</strong> Both FASTQ mates and the BAM matched byte for byte after decompression.</p>
         <p><strong>Verify before freeing space.</strong> Directory archives retain originals for rollback. Check an independent backup before releasing originals.</p>
         <div class="walkthrough"><a href="lifecycle-en.html#exact">Verify and roll back →</a><a href="lifecycle-en.html#handoff">Offline recovery →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
-<p>Run once in Bash to install BioPack and enable access at the original paths. It works immediately and adds one line to ~/.bashrc for future sessions.</p>
+<p>Run once in Bash to install BioPack with human T2T and enable access at the original paths. It works immediately and adds one line to ~/.bashrc for future sessions.</p>
 <div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh</code><button type="button" id="copy">Copy command</button></div>
 <details><summary>Install the CLI without changing Bash settings</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh --cli-only</pre><p>Run ~/.local/bin/biopack.</p></details>
-<a href="lifecycle-en.html#bwa">Try BWA</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
+<a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
 <details><summary>Read at existing paths and migrate in batches</summary><section id="view-speed">
 <h2>Keep your paths and skip manual extraction</h2>
 <p>With path access enabled, supported commands can read archived FASTQ files at their original paths. Speed varies by tool. <a href="lifecycle-en.html#view-measurements">Examples and limits →</a></p></section>
