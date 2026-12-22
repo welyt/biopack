@@ -151,8 +151,8 @@ install_biopack() (
     if [[ ${1:-} == --uninstall ]]; then
         (( ${#archive_dirs[@]} == 0 )) || fail "$usage"
     fi
-    version=6.7.0
-    digest=d66eacfd8c53b91b576ec3132b204461c7a622abc177e171b2fb868ed6894713
+    version=6.8.0
+    digest=ae8656fd6484a9e4849e8c2e990e71c6192003d2fee7ec141c36dfe5ee065383
     if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
