@@ -151,9 +151,9 @@ install_biopack() (
     if [[ ${1:-} == --uninstall ]]; then
         (( ${#archive_dirs[@]} == 0 )) || fail "$usage"
     fi
-    version=6.9.0
-    digest=fbff48abd5e5014e57eae62adc7dcf55cf0ab34d2bc9e4689688803a2b5c6a02
-    if [[ $views == yes && $version != 6.* ]]; then fail 'Automatic readers require a 6.x installer.'; fi
+    version=7.0.0
+    digest=16ba714ff63402606dc1e5ee7c03b00a2bd2d12ab2586334531d1099c0bb087c
+    if [[ $views == yes && $version != 6.* && $version != 7.* ]]; then fail 'Automatic readers require a 6.x or 7.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
@@ -182,7 +182,7 @@ install_biopack() (
             "$dest") ;;
             "$root/share/biopack/3.0.0/bin/biopack") previous=$target ;;
             "$root/share/biopack/"*)
-                [[ ${target#"$root/share/biopack/"} =~ ^[456]\.[0-9]+\.[0-9]+/bin/biopack$ ]] || fail "Unmanaged link at $link"
+                [[ ${target#"$root/share/biopack/"} =~ ^[4567]\.[0-9]+\.[0-9]+/bin/biopack$ ]] || fail "Unmanaged link at $link"
                 previous=$target ;;
             *) fail "Unmanaged link at $link" ;;
         esac
