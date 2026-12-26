@@ -60,5 +60,6 @@ biopack unpack wgs.bp -o restored/ -t 8
 [与其他压缩工具对比](https://welyt.github.io/biopack/#data) · [WGS 实测](https://welyt.github.io/biopack/wgs.html) · [批量归档与恢复](https://welyt.github.io/biopack/lifecycle.html#views) · [发布记录](https://github.com/welyt/biopack/releases)
 
 ## 许可与支持
+非商业科研和教学免费。企业试用须书面确认，生产使用须取得商业许可。已有归档可永久免费校验和恢复。历史版本沿用原许可。
 
 [企业授权询价](mailto:weliuyuting@qq.com) · [问题反馈](https://github.com/welyt/biopack/issues) · [许可](LICENSE)

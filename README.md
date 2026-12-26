@@ -60,5 +60,6 @@ Run `biopack pack project/ --slurm` to schedule samples on a cluster. [Concurren
 [Compare compression tools](https://welyt.github.io/biopack/index-en.html#data) · [WGS test](https://welyt.github.io/biopack/wgs-en.html) · [Batch workflows and recovery](https://welyt.github.io/biopack/lifecycle-en.html#views) · [Release notes](https://github.com/welyt/biopack/releases)
 
 ## License and support
+Noncommercial research and teaching are free. Business trials require written approval. Production use by businesses requires a commercial license. Existing archives can always be verified and restored free of charge. Earlier licenses remain in effect.
 
 [Commercial licensing](mailto:weliuyuting@qq.com) · [Issues](https://github.com/welyt/biopack/issues) · [License](LICENSE)

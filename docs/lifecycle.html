@@ -531,7 +531,7 @@ if(typeof document!=='undefined'){
     el('message').textContent=t('虚构示例 · 仅演示报告布局','Illustrative numbers · Layout preview only');
   };
 }
-</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
+</script></main><div class="share"><button class="btn" type="button" id="share">分享本页</button><span id="status" role="status"></span></div><footer><strong>BioPack</strong> <a href="https://github.com/welyt/biopack/blob/main/LICENSE">软件许可</a><small>项目实测 · 页面不收集样本或计算器输入</small></footer><script>'use strict';
 function estimate([tb, reduction, extra, price, monthly, migration]) {
   if (![tb,extra,price,monthly,migration].every(x=>Number.isFinite(x) && x>=0) ||
       tb===0 || !Number.isFinite(reduction) || reduction>100) return null;

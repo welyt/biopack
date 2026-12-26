@@ -151,8 +151,12 @@ install_biopack() (
     if [[ ${1:-} == --uninstall ]]; then
         (( ${#archive_dirs[@]} == 0 )) || fail "$usage"
     fi
-    version=7.0.0
-    digest=16ba714ff63402606dc1e5ee7c03b00a2bd2d12ab2586334531d1099c0bb087c
+    version=7.1.0
+    if [[ ${1:-} != --uninstall ]]; then
+        echo "BioPack $version license https://github.com/welyt/biopack/blob/v$version/LICENSE" >&2
+        echo "Third-party notices https://github.com/welyt/biopack/blob/v$version/docs/THIRD-PARTY.txt" >&2
+    fi
+    digest=83d8a501e15a7224c221fab11c52244b0a988003945205221e8a6a47d180f861
     if [[ $views == yes && $version != 6.* && $version != 7.* ]]; then fail 'Automatic readers require a 6.x or 7.x installer.'; fi
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
