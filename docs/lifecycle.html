@@ -346,14 +346,16 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>
     <p>需要切回普通文件时，先停止读写，再运行以下命令。</p>
     <pre>./biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">归档后还能像原来一样用吗？</h3>
-    <p>首次运行配置后，交互式 Bash 会自动识别传给 zcat、gzip、bwa 等受支持命令的视图路径。先在副本上验证流程。</p>
-    <p>执行 module load 或 conda activate 改变 PATH 后，在下一个提示符输入分析命令。保留已有别名和函数。如果提示符钩子被覆盖，可能需要重新打开 Bash。</p>
+    <p>已配置的 Bash 和 Zsh 支持 zcat、bwa 等工具及常用绝对路径。若未设置 BASH_ENV，子 Bash 脚本会继承读取配置。</p>
+    <p>在 conda activate 或 module load 后的下一个提示符执行工具。支持 /bin、/usr/bin 和 PATH 中找到的工具路径。Bash 程序路径仅支持简单字符。已有别名和函数优先。</p>
     <pre>biopack doctor
-type -t zcat
+type zcat
 zcat raw/R1.fastq.gz | head</pre>
-    <p>自检会核对安装链接、PATH、启动行和配置文件。type -t zcat 应显示 function。升级时若受管归档需要校验，查询版本或帮助会保留旧读端。无参数运行下载的新程序，校验通过后才会切换。</p>
+    <p>type zcat 应显示函数。自检报告中的 zsh_entry 和 bash_jobs 分别表示 Zsh 启动行与 Bash 子任务的环境设置。升级时若有受管归档待校验，查询版本或帮助会保留旧安装。无参数运行新程序完成校验。</p>
     <h2 id="run">脚本与集群作业</h2>
-    <p>脚本、绝对路径调用和其他 Shell 可能绕过 Bash 函数。作业可为整个脚本指定归档，或先恢复普通文件。</p>
+    <p>先在已配置的终端加载工具环境，再提交 Bash 作业。Slurm 要导出环境，计算节点要能访问相同的用户目录、状态、归档和参考。已有 BASH_ENV 不会被替换。</p>
+    <pre>/usr/bin/gzip -dc raw/R1.fastq.gz | head</pre>
+    <p>从已配置的终端调用 sh、dash 或 zsh 脚本时，请将视图文件作为独立参数传入。环境被清空、程序自行构造文件名或绕过 Shell 函数时，可为整个脚本指定归档。</p>
     <pre>./biopack activate wgs.bp -- bash analysis.sh</pre>
     <h3>已有配对归档？跳过重新压缩</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8

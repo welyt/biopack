@@ -29,7 +29,7 @@ Keeping FASTQ.gz + BAM together? `pack --bundle` reuses shared reads. With a ref
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
 
-[Tool support](https://welyt.github.io/biopack/lifecycle-en.html#run) · Use configured interactive Bash. Tools refresh at the next prompt after PATH changes. Scripts and absolute tool paths can bypass reader functions.
+[Tool support](https://welyt.github.io/biopack/lifecycle-en.html#run) · Configured Bash and Zsh support tools such as bwa and samtools, including common absolute paths. Child Bash scripts inherit readers if BASH_ENV was unset.
 
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> Can I recover everything, even years later?
 
@@ -41,7 +41,7 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## Quick start
 
-Linux x86-64. [Download biopack](https://github.com/welyt/biopack/releases/latest/download/biopack) and check its SHA-256. The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc before continuing. Open a new Bash terminal afterwards. An interactive launch without arguments opens a configured shell immediately. Check setup with `biopack doctor` and remove with `biopack --uninstall`. If an upgrade requires archive verification, help and version queries keep the old reader in place. Launch the new binary without arguments to finish.
+Linux x86-64. [Download biopack](https://github.com/welyt/biopack/releases/latest/download/biopack) and check its SHA-256. The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc and, for standard Zsh setups, ~/.zshrc. After running with arguments, open a new terminal. Check with biopack doctor. Remove with biopack --uninstall.
 
 ```bash
 chmod u+x biopack && ./biopack

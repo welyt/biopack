@@ -346,14 +346,16 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>
     <p>To switch back to regular files, pause access and run this command.</p>
     <pre>./biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">Can I keep using the same commands?</h3>
-    <p>After setup, interactive Bash recognizes view paths passed to supported commands such as zcat, gzip and bwa. Test your workflow on copies first.</p>
-    <p>After module load or conda activate changes PATH, enter the tool command at the next prompt. Existing functions and aliases take priority. Reopen Bash if another tool replaces the prompt hook.</p>
+    <p>Configured Bash and Zsh support tools such as zcat and bwa, including common absolute paths. Child Bash scripts inherit readers if BASH_ENV was unset.</p>
+    <p>Run tools at the next prompt after conda activate or module load. Supported executable paths include /bin, /usr/bin and tools found on PATH. Use simple executable paths in Bash. Existing aliases and functions take priority.</p>
     <pre>biopack doctor
-type -t zcat
+type zcat
 zcat raw/R1.fastq.gz | head</pre>
-    <p>Doctor checks the installation link, PATH, startup entry and reader configuration. Expect function from type -t zcat. When managed archives require verification, version and help queries keep the old reader installed. Launch the new binary without arguments to verify before switching.</p>
+    <p>Expect type zcat to report a function. Doctor reports zsh_entry for the Zsh startup entry and bash_jobs for inherited Bash configuration. If an upgrade requires archive verification, version or help queries keep the old installation. Launch the new binary without arguments to finish.</p>
     <h2 id="run">Scripts and cluster jobs</h2>
-    <p>Scripts, absolute tool paths and other shells may bypass Bash functions. Specify the archive for the job or restore regular files first.</p>
+    <p>Load tools in the configured terminal before submitting a Bash job. Slurm must export the environment and nodes must share the home directory, view state, archives and references. An existing BASH_ENV is preserved.</p>
+    <pre>/usr/bin/gzip -dc raw/R1.fastq.gz | head</pre>
+    <p>When launching sh, dash or zsh scripts from a configured terminal, pass view files as separate arguments. If jobs clear the environment, construct paths internally or bypass shell functions, specify the archive for the entire script.</p>
     <pre>./biopack activate wgs.bp -- bash analysis.sh</pre>
     <h3>Already packed the pair? Skip repacking</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8

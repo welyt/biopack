@@ -27,11 +27,11 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
 <h2>Try it on one library</h2>
 <p><a class="btn" href="https://github.com/welyt/biopack/releases/latest/download/biopack">Download biopack</a> No admin rights, Conda or FUSE required. Check the release SHA-256 first.</p>
 <div class="command"><code id="command">chmod u+x biopack &amp;&amp; ./biopack</code><button type="button" id="copy">Copy command</button></div>
-<p>The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc before continuing. Open a new Bash terminal afterwards. An interactive launch without arguments opens a configured shell immediately. Check with biopack doctor. Remove with biopack --uninstall.</p>
+<p>The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc and, for standard Zsh setups, ~/.zshrc. After running with arguments, open a new terminal. Check with biopack doctor. Remove with biopack --uninstall.</p>
 <a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
 <details><summary>Read at existing paths and migrate in batches</summary><section id="view-speed">
 <h2>Keep your paths and skip manual extraction</h2>
-<p>Use zcat or bwa with view paths in configured interactive Bash. Tools refresh at the next prompt after PATH changes. Scripts and absolute tool paths bypass these functions. <a href="lifecycle-en.html#view-measurements">Examples and limits</a></p></section>
+<p>Configured Bash and Zsh support tools such as zcat and bwa, including common absolute paths. Child Bash scripts inherit readers if BASH_ENV was unset. <a href="lifecycle-en.html#view-measurements">Examples and limits</a></p></section>
 <section id="philosophy"><h2>Batch migration</h2><div class="journey">
 <div><b>01　Plan the move</b><p>Sample reads locally for an HTML size and cost estimate.</p></div>
 <div><b>Audit every batch</b><p>Pair files, retry jobs and find gaps. Migration keeps originals by default.</p></div>

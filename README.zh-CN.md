@@ -29,7 +29,7 @@ BioPack 是一款无损压缩 FASTQ 和 BAM 的商业软件。**学术使用免�
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 ```
 
-[工具支持范围](https://welyt.github.io/biopack/lifecycle.html#run) · 示例适用于已配置的交互式 Bash。PATH 变化后，下一个提示符会更新工具列表。脚本和绝对路径调用可能绕过读取函数。
+[工具支持范围](https://welyt.github.io/biopack/lifecycle.html#run) · 已配置的 Bash 和 Zsh 支持 bwa、samtools 等工具及常用绝对路径。若未设置 BASH_ENV，子 Bash 脚本会继承读取配置。
 
 ## <img src="docs/shield.svg" width="38" height="38" align="absmiddle" alt=""> 能否完整无损恢复，长期保存是否可靠？
 
@@ -41,7 +41,7 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## 快速开始
 
-Linux x86-64。[下载 biopack](https://github.com/welyt/biopack/releases/latest/download/biopack)，核对 SHA-256。首次执行任意命令（包括 --help、--version 和批处理）都会尝试安装到 ~/.local/bin，在 ~/.bashrc 添加一行，然后继续原命令。带参数运行后请新开 Bash。无参数交互运行会直接打开已配置的 Bash。用 `biopack doctor` 检查环境，用 `biopack --uninstall` 卸载。升级遇到待校验的受管归档时，帮助或版本查询会保留旧版，请无参数运行新程序完成校验。
+Linux x86-64。[下载 biopack](https://github.com/welyt/biopack/releases/latest/download/biopack)，核对 SHA-256。首次执行任意命令（包括 --help、--version 和批处理）会尝试安装到 ~/.local/bin，在 ~/.bashrc 添加一行，使用标准 Zsh 配置时也会更新 ~/.zshrc。带参数运行后请新开终端。用 biopack doctor 检查环境，卸载用 biopack --uninstall。
 
 ```bash
 chmod u+x biopack && ./biopack
