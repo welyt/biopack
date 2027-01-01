@@ -41,7 +41,7 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## 快速开始
 
-Linux x86-64。[下载 biopack](https://github.com/welyt/biopack/releases/latest/download/biopack)，核对 SHA-256。首次执行任意命令（包括 --help、--version 和批处理）会尝试安装到 ~/.local/bin，在 ~/.bashrc 添加一行，使用标准 Zsh 配置时也会更新 ~/.zshrc。带参数运行后请新开终端。用 biopack doctor 检查环境，卸载用 biopack --uninstall。
+Linux x86-64。[下载 biopack](https://github.com/welyt/biopack/releases/latest/download/biopack)，核对 SHA-256。首次执行任意命令（包括 --help、--version 和批处理）会尝试安装到 ~/.local/bin，在 ~/.bashrc 添加一行，使用标准 Zsh 配置时也会更新 ~/.zshrc。带参数运行后请新开终端。用 biopack doctor 检查环境，卸载用 biopack --uninstall。 切换原路径前会检查视图组件能否启动。可在目标节点运行 biopack doctor --view，失败时仍可用普通 pack 保留原件。
 
 ```bash
 chmod u+x biopack && ./biopack

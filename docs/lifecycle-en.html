@@ -340,6 +340,7 @@ biopack unpack wgs.bp --restore -t 8</pre>
     <p>Install BWA and index ref.fa with BWA first. Test with copies of R1.fastq.gz and R2.fastq.gz alone in raw.</p>
     <h3>Pause access before creating a view</h3>
     <p>Skip packing if the view already exists. Use ./biopack from the download directory.</p>
+    <p>BioPack checks view components before switching paths. Run biopack doctor --view on the target node. If it fails, ordinary pack still keeps the originals.</p>
     <pre>./biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
 ./biopack doctor --view wgs.bp
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>

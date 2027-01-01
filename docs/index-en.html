@@ -16,6 +16,7 @@
         <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
         <p>Ordinary packing leaves the source directory in place. For original-path access, pause I/O and create a view with --view.</p>
+    <p>BioPack checks view components before switching paths. Run biopack doctor --view on the target node. If it fails, ordinary pack still keeps the originals.</p>
         <pre class="bwa"><code>./biopack pack raw/ --view -o reads.bp
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
         <div class="walkthrough"><a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>

@@ -41,7 +41,7 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz
 
 ## Quick start
 
-Linux x86-64. [Download biopack](https://github.com/welyt/biopack/releases/latest/download/biopack) and check its SHA-256. The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc and, for standard Zsh setups, ~/.zshrc. After running with arguments, open a new terminal. Check with biopack doctor. Remove with biopack --uninstall.
+Linux x86-64. [Download biopack](https://github.com/welyt/biopack/releases/latest/download/biopack) and check its SHA-256. The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc and, for standard Zsh setups, ~/.zshrc. After running with arguments, open a new terminal. Check with biopack doctor. Remove with biopack --uninstall. BioPack checks view components before switching paths. Run biopack doctor --view on the target node. If it fails, ordinary pack still keeps the originals.
 
 ```bash
 chmod u+x biopack && ./biopack
