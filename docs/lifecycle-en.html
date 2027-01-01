@@ -347,7 +347,11 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>
     <pre>./biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">Can I keep using the same commands?</h3>
     <p>After setup, interactive Bash recognizes view paths passed to supported commands such as zcat, gzip and bwa. Test your workflow on copies first.</p>
-    <pre>zcat raw/R1.fastq.gz | head</pre>
+    <p>After module load or conda activate changes PATH, enter the tool command at the next prompt. Existing functions and aliases take priority. Reopen Bash if another tool replaces the prompt hook.</p>
+    <pre>biopack doctor
+type -t zcat
+zcat raw/R1.fastq.gz | head</pre>
+    <p>Doctor checks the installation link, PATH, startup entry and reader configuration. Expect function from type -t zcat. When managed archives require verification, version and help queries keep the old reader installed. Launch the new binary without arguments to verify before switching.</p>
     <h2 id="run">Scripts and cluster jobs</h2>
     <p>Scripts, absolute tool paths and other shells may bypass Bash functions. Specify the archive for the job or restore regular files first.</p>
     <pre>./biopack activate wgs.bp -- bash analysis.sh</pre>

@@ -347,7 +347,11 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>
     <pre>./biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">归档后还能像原来一样用吗？</h3>
     <p>首次运行配置后，交互式 Bash 会自动识别传给 zcat、gzip、bwa 等受支持命令的视图路径。先在副本上验证流程。</p>
-    <pre>zcat raw/R1.fastq.gz | head</pre>
+    <p>执行 module load 或 conda activate 改变 PATH 后，在下一个提示符输入分析命令。保留已有别名和函数。如果提示符钩子被覆盖，可能需要重新打开 Bash。</p>
+    <pre>biopack doctor
+type -t zcat
+zcat raw/R1.fastq.gz | head</pre>
+    <p>自检会核对安装链接、PATH、启动行和配置文件。type -t zcat 应显示 function。升级时若受管归档需要校验，查询版本或帮助会保留旧读端。无参数运行下载的新程序，校验通过后才会切换。</p>
     <h2 id="run">脚本与集群作业</h2>
     <p>脚本、绝对路径调用和其他 Shell 可能绕过 Bash 函数。作业可为整个脚本指定归档，或先恢复普通文件。</p>
     <pre>./biopack activate wgs.bp -- bash analysis.sh</pre>

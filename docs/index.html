@@ -27,11 +27,11 @@ bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
 <h2>先用自己的文库试一次</h2>
 <p><a class="btn" href="https://github.com/welyt/biopack/releases/latest/download/biopack">下载 biopack</a> 无需管理员权限、Conda 或 FUSE。请先核对发行页的 SHA-256。</p>
 <div class="command"><code id="command">chmod u+x biopack &amp;&amp; ./biopack</code><button type="button" id="copy">复制命令</button></div>
-<p>首次执行任意命令（包括 --help、--version 和批处理）都会尝试安装到 ~/.local/bin，在 ~/.bashrc 添加一行，然后继续原命令。带参数运行后请新开 Bash。无参数交互运行会直接打开已配置的 Bash。卸载用 biopack --uninstall。</p>
+<p>首次执行任意命令（包括 --help、--version 和批处理）都会尝试安装到 ~/.local/bin，在 ~/.bashrc 添加一行，然后继续原命令。带参数运行后请新开 Bash。无参数交互运行会直接打开已配置的 Bash。用 biopack doctor 检查环境，卸载用 biopack --uninstall。</p>
 <a href="lifecycle.html#genomes">配置参考物种</a> · <a href="lifecycle.html#bwa">用 BWA 试跑</a> · <a href="lifecycle.html#demo">安装后开始演练</a> · <a href="https://github.com/welyt/biopack/blob/main/README.zh-CN.md">双端压缩与校验示例</a> · <a href="https://github.com/welyt/biopack/releases/latest">手动下载</a><p><a href="lifecycle.html#console">打开服务器管理界面</a> · <code>biopack server</code> · 内置 Rust 网页服务，远程使用 SSH</p></section>
 <details><summary>沿用原路径读取与批量迁移</summary><section id="view-speed">
 <h2>沿用原路径，省去手动解压</h2>
-<p>配置后的交互式 Bash 可直接用 zcat 或 bwa 读取视图路径。脚本和绝对路径调用不自动生效。 <a href="lifecycle.html#view-measurements">示例和限制</a></p></section>
+<p>配置后的交互式 Bash 可直接用 zcat 或 bwa 读取视图路径。切换 PATH 后，下一个提示符会更新工具列表。脚本和绝对路径调用不自动生效。 <a href="lifecycle.html#view-measurements">示例和限制</a></p></section>
 <section id="philosophy"><h2>批量迁移</h2><div class="journey">
 <div><b>01　迁移前先算账</b><p>本地试压前缀，生成 HTML 容量与成本估算。</p></div>
 <div><b>整批迁移有记录</b><p>自动配对，失败重试，复查缺失项。迁移默认保留原件。</p></div>
