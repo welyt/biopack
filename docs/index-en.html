@@ -15,8 +15,9 @@
         <tbody><tr><th>FASTQ.gz</th><td>65%</td><td>83%</td></tr><tr><th>BAM</th><td>48%</td><td>80%</td></tr><tr><th>FASTQ.gz + BAM</th><td>72%</td><td>89%</td></tr></tbody></table></div>
         <p>With a reference, storing FASTQ.gz and BAM together saved another 38% compared with archiving them separately.</p><a href="wgs-en.html#storage">Test setup and commands →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
-        <p><strong>Analysis tools such as BWA can use the same command and paths.</strong> Directory archives enable access at the original paths by default to skip manual extraction. BWA alignment records matched exactly in a WGS subset test.</p>
-        <pre class="bwa"><code>bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
+        <p>Ordinary packing leaves the source directory in place. For original-path access, pause I/O and create a view with --view.</p>
+        <pre class="bwa"><code>./biopack pack raw/ --view -o reads.bp
+bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>
         <div class="walkthrough"><a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA →</a><a href="lifecycle-en.html#run">Joint archives and other tools →</a></div></section>
         <section id="safety"><div class="kicker"><img class="mascot" src="shield.svg" width="54" height="54" alt="">DATA INTEGRITY</div><h2>Can I recover everything, even years later?</h2>
         <p><strong>For analysis, every read is preserved.</strong> Both FASTQ mates and the BAM matched byte for byte after decompression.</p>
@@ -24,13 +25,13 @@
         <div class="walkthrough"><a href="lifecycle-en.html#exact">Verify and roll back →</a><a href="lifecycle-en.html#handoff">Offline recovery →</a></div></section></div>
 <section class="install" id="install"><div class="kicker">LINUX x86-64　 /　 STATIC CLI</div>
 <h2>Try it on one library</h2>
-<p>Run once in Bash to install BioPack with human T2T and enable access at the original paths. It works immediately and adds one line to ~/.bashrc for future sessions.</p>
-<div class="command"><code id="command">curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; source ./install.sh</code><button type="button" id="copy">Copy command</button></div>
-<details><summary>Install the CLI without changing Bash settings</summary><pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp; bash ./install.sh --cli-only</pre><p>Run ~/.local/bin/biopack.</p></details>
+<p><a class="btn" href="https://github.com/welyt/biopack/releases/latest/download/biopack">Download biopack</a> No admin rights, Conda or FUSE required. Check the release SHA-256 first.</p>
+<div class="command"><code id="command">chmod u+x biopack &amp;&amp; ./biopack</code><button type="button" id="copy">Copy command</button></div>
+<p>The first command, including --help, --version or a batch job, attempts to install to ~/.local/bin and add one line to ~/.bashrc before continuing. Open a new Bash terminal afterwards. An interactive launch without arguments opens a configured shell immediately. Remove with biopack --uninstall.</p>
 <a href="lifecycle-en.html#genomes">Reference options</a> · <a href="lifecycle-en.html#bwa">Try BWA</a> · <a href="lifecycle-en.html#demo">Run the demo after installation</a> · <a href="https://github.com/welyt/biopack#readme">Paired FASTQ walkthrough</a> · <a href="https://github.com/welyt/biopack/releases/latest">Manual download</a><p><a href="lifecycle-en.html#console">Open the server console</a> · <code>biopack server</code> · Embedded Rust service with SSH forwarding</p></section>
 <details><summary>Read at existing paths and migrate in batches</summary><section id="view-speed">
 <h2>Keep your paths and skip manual extraction</h2>
-<p>With path access enabled, supported commands can read archived FASTQ files at their original paths. Speed varies by tool. <a href="lifecycle-en.html#view-measurements">Examples and limits →</a></p></section>
+<p>Use zcat or bwa with view paths in configured interactive Bash. Scripts and absolute tool paths bypass these functions. <a href="lifecycle-en.html#view-measurements">Examples and limits</a></p></section>
 <section id="philosophy"><h2>Batch migration</h2><div class="journey">
 <div><b>01　Plan the move</b><p>Sample reads locally for an HTML size and cost estimate.</p></div>
 <div><b>Audit every batch</b><p>Pair files, retry jobs and find gaps. Migration keeps originals by default.</p></div>

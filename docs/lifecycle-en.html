@@ -313,23 +313,20 @@ biopack pack --help
 biopack reference add --help</pre></section>
     <section id="views">
     <h2>Archive a project and restore selected paths</h2>
-    <pre>biopack pack project/ -t 8
+    <pre>biopack pack project/ --view -t 8
 biopack verify project.bp.d -t 8
 biopack info --view project.bp.d
 biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
-    <p>S001 and S002 each get an archive. The space summary in info accounts for retained originals. Use --no-view to keep the source writable.</p>
-    <h3 id="genomes">Install the human reference and add other species</h3>
-    <p>Human T2T-CHM13v2.0 (human) is the default. The offline kit includes it. The web installer downloads it from UCSC. A verified installation is reused. To install only mouse, append --no-human to the install command below.</p>
-    <pre>bash install.sh --list-references
-source ./install.sh --with-reference mouse
-biopack reference check mouse
-biopack pack project/ -r mouse -t 8</pre>
-    <p>Optional names are mouse, rat, zebrafish, dog, cow, fly, worm and yeast. Repeat --with-reference for multiple species. Offline, put the selected bundles in share/biopack/references first. Keep a reliable backup of every reference needed for recovery.</p>
+    <p>Use --view for read-only sample views. Retained originals still occupy space. Omit --view to archive without switching paths.</p>
+    <h3 id="genomes">Reference genomes</h3>
+    <p>Setup downloads no references. Inspect local references or pack with --self-contained. Keep the exact reference needed to restore each reference-based archive.</p>
+    <pre>biopack reference list
+biopack pack project/ --self-contained -t 8</pre>
     <p>Unsure which reference to use? Pack normally. BioPack checks eligible samples automatically. Preview a pair without downloading a reference.</p>
     <pre>biopack reference identify R1.fastq.gz R2.fastq.gz --json</pre>
     <p>Packing may download a reference for large inputs with strong species evidence. Set BIOPACK_OFFLINE=1 for local references only. To restore without any external reference, pack with --self-contained.</p>
     <h3 id="cluster">Schedule samples with Slurm</h3>
-    <pre>biopack pack project/ --slurm --max-jobs 20 -t 8</pre>
+    <pre>biopack pack project/ --view --slurm --max-jobs 20 -t 8</pre>
     <p>From a login node, BioPack submits an sbatch array with 8 CPUs and 64 GiB per sample. Keep the command running for the final report. Omit --max-jobs 20 to let Slurm set concurrency. Inside an allocation, BioPack uses srun with one sample per node. Share the same program, data and reference paths across nodes.</p>
     <p>With human installed, eligible FASTQ and BAM archives can use T2T for compression even when the alignment reference differs. Original alignments are preserved. Check biopack info and back up the exact reference if required. Pack with --self-contained for independent recovery.</p>
     <h2 id="exact">Verify data and rehearse rollback</h2>
@@ -341,43 +338,26 @@ biopack unpack wgs.bp --restore -t 8</pre>
 
     <h2 id="bwa">Run BWA on archived FASTQ</h2>
     <p>Install BWA and index ref.fa with BWA first. Test with copies of R1.fastq.gz and R2.fastq.gz alone in raw.</p>
-    <h3>Enable once at installation</h3>
-    <p>Skip this step if you used the recommended installation command. Use --cli-only to skip Bash integration.</p>
-    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp;
-source ./install.sh</pre>
-    <h3>Pause access, archive the pair and run the same command</h3>
-    <p>Skip packing if the view already exists. In Slurm jobs, load BWA first, then load the readers with this line. Skip it in the installation shell.</p>
-    <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
-    <pre>biopack pack raw -t 8 -l 1 -b 32 -o wgs.bp
-biopack doctor --view wgs.bp
-bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
+    <h3>Pause access before creating a view</h3>
+    <p>Skip packing if the view already exists. Use ./biopack from the download directory.</p>
+    <pre>./biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
+./biopack doctor --view wgs.bp
+bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>
     <p>To switch back to regular files, pause access and run this command.</p>
-    <pre>biopack unpack wgs.bp --restore -t 8</pre>
+    <pre>./biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">Can I keep using the same commands?</h3>
-    <p>The default install enables readers in this Bash session and adds a line to ~/.bashrc. Directory packing keeps originals and enables access at the original paths by default.</p>
-    <p>Timing varies by tool and storage system. Load the reader script in new jobs. Test your workflow on a copy and restore ordinary files for unsupported programs.</p>
-    <h2 id="run">Use files from a joint archive</h2>
-    <p>Run the updated installer, then use archive.bp::filename in the command. List the files first. Use the full member path if basenames repeat.</p>
-    <pre>biopack info study.bp --tree
-bwa mem -t 8 ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz &gt; aligned.sam
-samtools view -c study.bp::sample.bam</pre>
-    <p>Use one archive per command. Supported bwa mem and samtools view commands stream automatically. For random access, the launcher prepares temporary files under TMPDIR and cleans them up on exit. Write outputs to your working directory.</p>
-    <h3>Slurm jobs, absolute paths and custom scripts</h3>
-    <p>Prefix the command with biopack-run without loading shell functions. For a reference archive, add -r human before the tool name. Use --view when a script opens a published view internally.</p>
-    <pre>~/.local/bin/biopack-run samtools view -c study.bp::sample.bam
-~/.local/bin/biopack-run --view project.bp -- python3 analyze.py</pre>
+    <p>After setup, interactive Bash recognizes view paths passed to supported commands such as zcat, gzip and bwa. Test your workflow on copies first.</p>
+    <pre>zcat raw/R1.fastq.gz | head</pre>
+    <h2 id="run">Scripts and cluster jobs</h2>
+    <p>Scripts, absolute tool paths and other shells may bypass Bash functions. Specify the archive for the job or restore regular files first.</p>
+    <pre>./biopack activate wgs.bp -- bash analysis.sh</pre>
     <h3>Already packed the pair? Skip repacking</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
 biopack doctor --view existing.bp
 biounpack existing.bp --check -t 8</pre>
     <p>Use a regular paired archive with matching names and content. Bucket archives are excluded. Keep the view directory on the input filesystem. Retry an interrupted publication with the same command and state. Doctor probes both prefixes only. For a full offline check use biounpack --check and add -r with the exact reference when required.</p>
-    <p>New views generate Stored gzip on demand. The virtual stream may grow. Regular unpack still produces compressed gzip. To add Bash readers, set BIOPACK_READERS to a space-separated list of command names before setup.</p>
     <p>Pause readers and writers during rollback. After explicit source removal, unpack --restore regenerates compressed gzip for missing mates and preserves surviving originals. Reserve disk space for recovery.</p>
     <p>Keep the archive, view links and state directory. Reference-based archives also require their matching reference.</p>
-    <p>Automatic access covers supported commands available at setup with explicit file paths. Existing aliases and functions take priority. Test each tool. To select the archive explicitly, run this before restoring the originals.</p>
-    <pre>biopack doctor --view wgs.bp
-biopack activate wgs.bp -- bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</pre>
-    <p>To disable Bash readers only, run source ./install.sh --disable-views. Restore active views before uninstalling with source ./install.sh --uninstall from the matching version. Archives, rollback data and cached runtimes remain.</p>
     </section>
     <section id="production">
     <h2>From one sample to a workspace</h2>

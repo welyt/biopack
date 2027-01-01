@@ -313,23 +313,20 @@ biopack pack --help
 biopack reference add --help</pre></section>
     <section id="views">
     <h2>项目归档和按路径恢复</h2>
-    <pre>biopack pack project/ -t 8
+    <pre>biopack pack project/ --view -t 8
 biopack verify project.bp.d -t 8
 biopack info --view project.bp.d
 biopack unpack project.bp.d/S001.bp -o restored -t 8</pre>
-    <p>project 下的 S001 和 S002 各自归档。info 汇总可核算的空间收益，保留的原件仍占磁盘。需要继续写源目录时加 --no-view。</p>
-    <h3 id="genomes">安装人类参考，按需添加其他物种</h3>
-    <p>默认安装人类 T2T-CHM13v2.0（human）。完整离线包自带该参考，在线脚本从 UCSC 下载。已安装且校验一致时直接复用。只想装小鼠可在命令末尾加 --no-human。</p>
-    <pre>bash install.sh --list-references
-source ./install.sh --with-reference mouse
-biopack reference check mouse
-biopack pack project/ -r mouse -t 8</pre>
-    <p>可选 mouse、rat、zebrafish、dog、cow、fly、worm、yeast。多个物种请重复 --with-reference。离线安装需先将所选包放入 share/biopack/references 目录。请为每个有参归档单独保留所需参考的可靠副本。</p>
+    <p>使用 --view 按样本切换为只读视图，保留的原件仍占磁盘。省略 --view 时只归档，原目录不变。</p>
+    <h3 id="genomes">参考物种</h3>
+    <p>首次配置不会下载参考。可查看本地参考，或用 --self-contained 打包。恢复有参归档时，请保留对应的精确参考。</p>
+    <pre>biopack reference list
+biopack pack project/ --self-contained -t 8</pre>
     <p>不确定用哪个参考？直接打包即可。符合条件的样本会自动识别物种。需要先查看结果时，运行下面的命令，预览不会下载参考。</p>
     <pre>biopack reference identify R1.fastq.gz R2.fastq.gz --json</pre>
     <p>物种证据充分且数据量足够时，打包可能按需下载参考。设置 BIOPACK_OFFLINE=1 可限制为本地参考。需要独立恢复的归档，请在打包时加 --self-contained。</p>
     <h3 id="cluster">把多样本项目交给 Slurm</h3>
-    <pre>biopack pack project/ --slurm --max-jobs 20 -t 8</pre>
+    <pre>biopack pack project/ --view --slurm --max-jobs 20 -t 8</pre>
     <p>在登录节点执行，BioPack 用 sbatch 提交数组，每个样本申请 8 CPU 和 64 GiB 内存。保持终端运行直到汇总完成。示例最多同时处理 20 个样本，去掉 --max-jobs 20 则由集群调度。已有分配时使用 srun，每个节点同时处理一个样本。程序、数据和参考须在各节点使用相同路径。</p>
     <p>若已安装 human，即使 BAM 比对用的是另一份参考，符合条件的 FASTQ 与 BAM 联合归档也可借助 T2T 压缩。原比对信息保留。用 biopack info 检查恢复依赖，单独备份所需的精确参考。希望归档独立恢复时，打包加 --self-contained。</p>
     <h2 id="exact">核对内容并演练回滚</h2>
@@ -341,43 +338,26 @@ biopack unpack wgs.bp --restore -t 8</pre>
 
     <h2 id="bwa">用 BWA 直接读取归档的 FASTQ</h2>
     <p>先准备好 BWA 和已建好 BWA 索引的比对参考 ref.fa。用副本试跑，raw 目录中只放 R1.fastq.gz 和 R2.fastq.gz。</p>
-    <h3>安装时启用一次</h3>
-    <p>已按首页安装可跳过。默认启用原路径读取，选择 --cli-only 可跳过 Bash 配置。</p>
-    <pre>curl -fsSL https://welyt.github.io/biopack/install.sh -o install.sh &amp;&amp;
-source ./install.sh</pre>
-    <h3>暂停读写，归档后运行原命令</h3>
-    <p>使用已有原路径视图时，跳过打包步骤。Slurm 作业中请先加载 BWA，再运行下面这行加载读取脚本。当前安装终端可以跳过。</p>
-    <pre>source "$HOME/.local/share/biopack/readers.bash"</pre>
-    <pre>biopack pack raw -t 8 -l 1 -b 32 -o wgs.bp
-biopack doctor --view wgs.bp
-bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz > aligned.sam</pre>
+    <h3>暂停读写后创建只读视图</h3>
+    <p>如果已有视图，请跳过打包。下载后在当前目录使用 ./biopack。</p>
+    <pre>./biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
+./biopack doctor --view wgs.bp
+bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz &gt; aligned.sam</pre>
     <p>需要切回普通文件时，先停止读写，再运行以下命令。</p>
-    <pre>biopack unpack wgs.bp --restore -t 8</pre>
+    <pre>./biopack unpack wgs.bp --restore -t 8</pre>
     <h3 id="view-measurements">归档后还能像原来一样用吗？</h3>
-    <p>默认安装会启用当前 Bash，并在 ~/.bashrc 中添加一行。目录归档默认保留原件并启用原路径读取。</p>
-    <p>读取耗时会随工具和存储环境变化。新作业需要加载读取脚本。先用副本试跑实际流程，遇到不支持的程序就先恢复普通文件。</p>
-    <h2 id="run">直接指定联合归档中的文件</h2>
-    <p>用新版安装脚本安装后，命令里可以写 归档.bp::文件名。若文件重名，请填包内完整路径。先查看文件列表，再把示例里的文件名换成自己的。</p>
-    <pre>biopack info study.bp --tree
-bwa mem -t 8 ref.fa study.bp::R1.fastq.gz study.bp::R2.fastq.gz &gt; aligned.sam
-samtools view -c study.bp::sample.bam</pre>
-    <p>每次使用一个归档。符合条件的 bwa mem 和 samtools view 命令自动流式读取。需要随机访问时，启动器会在 TMPDIR 下准备临时文件，退出时清理。请将输出写到工作目录。</p>
-    <h3>Slurm、绝对路径和自定义脚本</h3>
-    <p>不需要改工具或加载 Bash 函数。在命令前加 biopack-run 即可。有参归档可在工具名前加 -r human。脚本内部自行打开已发布视图时，用 --view 指定对应归档。</p>
-    <pre>~/.local/bin/biopack-run samtools view -c study.bp::sample.bam
-~/.local/bin/biopack-run --view project.bp -- python3 analyze.py</pre>
+    <p>首次运行配置后，交互式 Bash 会自动识别传给 zcat、gzip、bwa 等受支持命令的视图路径。先在副本上验证流程。</p>
+    <pre>zcat raw/R1.fastq.gz | head</pre>
+    <h2 id="run">脚本与集群作业</h2>
+    <p>脚本、绝对路径调用和其他 Shell 可能绕过 Bash 函数。作业可为整个脚本指定归档，或先恢复普通文件。</p>
+    <pre>./biopack activate wgs.bp -- bash analysis.sh</pre>
     <h3>已有配对归档？跳过重新压缩</h3>
     <pre>biopack pack reads/R1.fq.gz reads/R2.fq.gz --view-dir live --reuse -o existing.bp -t 8
 biopack doctor --view existing.bp
 biounpack existing.bp --check -t 8</pre>
     <p>仅用于成员名和内容匹配的普通配对归档，不支持分桶归档。独立视图目录与原件须在同一文件系统。中断后保留状态并重试原命令。doctor 仅读取两端开头，离线完整校验使用 biounpack --check，有参归档加 -r 指定精确参考。</p>
-    <p>新视图按需生成 Stored gzip，虚拟字节流可能更大。常规解包仍生成压缩 gzip。使用自定义程序时，可在安装前设置 BIOPACK_READERS，程序名以空格分隔。</p>
     <p>回滚前暂停并发读写。若原件已显式删除，unpack --restore 会为缺失端重新生成压缩 gzip，仍在的原件保持不变。请为恢复预留磁盘空间。</p>
     <p>请保留归档、视图链接和状态目录。有参归档还需要匹配的参考。</p>
-    <p>自动读取仅适用于加载时已安装的受支持命令和显式文件路径，已有别名和函数优先。请逐一验证下游工具。也可显式指定归档运行 BWA。请在恢复原件之前运行。</p>
-    <pre>biopack doctor --view wgs.bp
-biopack activate wgs.bp -- bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</pre>
-    <p>只关闭自动读取用 source ./install.sh --disable-views。卸载前先恢复所需视图，然后用同版本的 source ./install.sh --uninstall。归档、回滚数据和运行缓存保留。</p>
     </section>
     <section id="production">
     <h2>从单个样本到跨项目管理</h2>

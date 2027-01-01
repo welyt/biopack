@@ -1,14 +1,8 @@
 #!/usr/bin/env bash
-# Source this file in Bash for immediate access. --cli-only leaves shell profiles unchanged.
-# The default install enables the per-user reader service when supported.
-# BIOPACK_NO_SERVICE=1 skips automatic startup. Manual stop persists across shells.
+# Sourcing installs the CLI and updates PATH only in the current Bash.
+# No shell profile edits or background service startup.
 # Upgrades fully verify console projects. Include any other local archive trees
 # with source install.sh --check-archives "/path/to/archives" before switching.
-biopack_has_service() (
-    set -o pipefail
-    "$1" service --help </dev/null 2>/dev/null | grep -w enable >/dev/null
-)
-
 # NAME UCSC_ASSEMBLY GENOME_DIGEST BUNDLE_SHA256 DOWNLOAD_SHA256 FASTA_SHA256
 biopack_official_references() {
     cat <<'PINS'
@@ -110,12 +104,11 @@ biopack_install_reference() (
 )
 
 install_biopack() (
+    export BIOPACK_NO_SETUP=1
     set -euo pipefail
     fail() { printf 'BioPack: %s\n' "$*" >&2; exit 1; }
     [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'Requires Linux x86-64.'
-    views=yes
-    case ${1:-} in --views) shift;; --cli-only) views=no; shift;; esac
-    usage='Usage: source install.sh [--cli-only|--views] [--no-human] [--with-reference NAME]... [--reference-dir DIR] [--check-archives DIR]... [local-binary]'
+    usage='Usage: source install.sh [--no-human] [--with-reference NAME]... [--reference-dir DIR] [--check-archives DIR]... [local-binary]'
     local -a archive_dirs=() requested=()
     local -A official=() selected=()
     local name data human=auto refdir= kit
@@ -151,13 +144,12 @@ install_biopack() (
     if [[ ${1:-} == --uninstall ]]; then
         (( ${#archive_dirs[@]} == 0 )) || fail "$usage"
     fi
-    version=7.1.0
+    version=7.2.0
     if [[ ${1:-} != --uninstall ]]; then
         echo "BioPack $version license https://github.com/welyt/biopack/blob/v$version/LICENSE" >&2
         echo "Third-party notices https://github.com/welyt/biopack/blob/v$version/docs/THIRD-PARTY.txt" >&2
     fi
-    digest=83d8a501e15a7224c221fab11c52244b0a988003945205221e8a6a47d180f861
-    if [[ $views == yes && $version != 6.* && $version != 7.* ]]; then fail 'Automatic readers require a 6.x or 7.x installer.'; fi
+    digest=b4dc70f751327d318f71b1f708bb2e045943509ed875b2a874db63ee2f501441
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack
@@ -168,7 +160,6 @@ install_biopack() (
         local installed
         installed=$(sha256sum < "$dest")
         [[ ${installed%% *} == "$digest" ]] || fail "Modified binary at $dest. Nothing removed."
-        biopack_configure_readers disable
         runner=$root/bin/biopack-run
         if [[ -f $runner && ! -L $runner && -O $runner ]] && grep -Fxq "# BioPack managed analysis launcher v1" "$runner"; then unlink "$runner"; fi
         unlink "$link"
@@ -490,10 +481,6 @@ LAUNCH
         echo "BioPack: verified $checked archive(s) with the new reader." >&2
     fi
     "$file" --version
-    if [[ $views == yes ]]; then
-        "$file" activate --help | grep -F -- '--auto' >/dev/null || fail 'Missing automatic reader support.'
-        "$file" doctor --view
-    fi
     if [[ -e $dir || -L $dir ]]; then
         [[ -d $dir && ! -L $dir && ! -L $dir/bin ]] || fail "Unexpected installation at $dir"
         check_binary "$dest"
@@ -508,196 +495,17 @@ LAUNCH
         echo "Previous reader retained at $previous"
     fi
     mv -T "$tmp/biopack-run" "$runner"
-    if [[ $views == yes ]]; then
-        local service=no
-        if [[ ${BIOPACK_NO_SERVICE:-0} != 1 ]] && biopack_has_service "$dest"; then
-            service=yes
-        fi
-        biopack_configure_readers enable "$service"
-        if [[ $service == yes ]]; then
-            if ! "$dest" service enable </dev/null; then
-                echo 'BioPack: reader service unavailable. Bash readers remain configured. Try biopack service start.' >&2
-            fi
-            echo 'Reader service controls: biopack service status | biopack service stop | biopack service start'
-            echo 'Stopping the service keeps it off until you start it again.'
-        fi
-    fi
     echo "Installed at $link"
-    if [[ $views == no && $(command -v biopack || true) != "$link" ]]; then
-        echo 'For a new shell, add ~/.local/bin to PATH or use ~/.local/bin/biopack.'
-    fi
-)
-
-biopack_configure_readers() (
-    set -eu
-    umask 077
-    rc=$HOME/.bashrc
-    config=$HOME/.local/share/biopack/readers.bash
-    line='if [[ -r "$HOME/.local/share/biopack/readers.bash" ]]; then source "$HOME/.local/share/biopack/readers.bash"; fi # BioPack FASTQ readers'
-    marker='# BioPack managed Bash readers v1'
-    if [[ -L $rc || ( -e $rc && ( ! -f $rc || ! -O $rc ) ) ]]; then
-        echo "Cannot safely edit $rc" >&2; exit 1
-    fi
-    if [[ -L $config || ( -e $config && ( ! -f $config || ! -O $config ) ) ]]; then
-        echo "Unexpected reader configuration at $config" >&2; exit 1
-    fi
-    if [[ -f $config ]] && ! grep -Fxq "$marker" "$config"; then
-        echo "Refusing to replace an unmanaged $config" >&2; exit 1
-    fi
-    if [[ $1 == disable ]]; then
-        # Never run a PATH lookup or an unrelated executable during cleanup.
-        local link=$HOME/.local/bin/biopack target base=$HOME/.local/share/biopack
-        if [[ -L $link ]]; then
-            target=$(readlink "$link")
-            if [[ $target == "$base/"* && ${target#"$base/"} =~ ^[0-9]+\.[0-9]+\.[0-9]+/bin/biopack$ &&
-                  -f $target && -x $target && -O $target && ! -L $target &&
-                  ! -L ${target%/*} && ! -L ${target%/bin/*} ]] && biopack_has_service "$target"; then
-                "$target" service disable </dev/null || {
-                    echo 'BioPack: could not disable the reader service. Installation retained.' >&2
-                    exit 1
-                }
-            fi
-        fi
-        if [[ -f $rc ]] && grep -Fxq "$line" "$rc"; then
-            temp=$(mktemp "$HOME/.biopack-rc.XXXXXXXX")
-            trap 'rm -f -- "$temp"' EXIT
-            grep -Fxv "$line" "$rc" >"$temp" || [[ $? == 1 ]] || exit 1
-            chmod --reference="$rc" "$temp"
-            mv -T "$temp" "$rc"
-        fi
-        if [[ -f $config ]]; then unlink "$config"; fi
-        exit 0
-    fi
-    temp=$(mktemp "$HOME/.local/share/biopack/.readers.XXXXXXXX")
-    trap 'rm -f -- "$temp"' EXIT
-    cat > "$temp" <<'READERS'
-# BioPack managed Bash readers v1
-if [[ :$PATH: != *":$HOME/.local/bin:"* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
-READERS
-    if [[ ${2:-no} == yes ]]; then
-        cat >> "$temp" <<'READERS'
-# One startup check per interactive shell. The CLI honors a manual stop.
-if [[ $- == *i* && ${BIOPACK_NO_SERVICE:-0} != 1 &&
-      ${__biopack_service_pid:-} != "$BASHPID" && -x $HOME/.local/bin/biopack ]]; then
-    __biopack_service_pid=$BASHPID
-    "$HOME/.local/bin/biopack" service enable </dev/null >/dev/null 2>&1 ||
-        echo 'BioPack: reader service unavailable. Check biopack service status.' >&2
-fi
-READERS
-    fi
-    cat >> "$temp" <<'READERS'
-function __biopack_read_fastq {
-    local tool=${FUNCNAME[1]} arg path use_view=no
-    for arg in "$@"; do
-        path=$arg
-        if [[ $arg == --*=* ]]; then path=${arg#*=}; fi
-        if [[ $path == *.bp::* && ! -e $path && ! -L $path ]]; then
-            "$HOME/.local/bin/biopack-run" "$tool" "$@"
-            return $?
-        fi
-        if [[ -L $path && ( $path == *.fq.gz || $path == *.fastq.gz || ! -e $path ) ]]; then use_view=yes; fi
-    done
-    if [[ $use_view == yes ]]; then
-        "$HOME/.local/bin/biopack" activate --auto -- "$tool" "$@"
-        return $?
-    fi
-    command "$tool" "$@"
-}
-function __biopack_refresh_readers {
-    local tool
-    local -a retained=()
-    # Keep one entry per live wrapper across module unload/reload.
-    for tool in "${__biopack_bound_readers[@]}"; do
-        if [[ $(declare -f "$tool") == *'__biopack_read_fastq "$@"'* ]]; then
-            if type -P "$tool" >/dev/null; then retained+=("$tool"); else unset -f "$tool"; fi
-        fi
-    done
-    __biopack_bound_readers=("${retained[@]}")
-    __biopack_reader_path=$PATH
-READERS
-    # Validate each optional reader before writing a literal function name.
-    extra=()
-    if [[ -n ${BIOPACK_READERS:-} ]]; then
-        [[ $BIOPACK_READERS != *$'\n'* ]] || exit 1
-        read -r -a extra <<< "$BIOPACK_READERS"
-        for tool in "${extra[@]}"; do
-            if [[ ! $tool =~ ^[a-zA-Z_][a-zA-Z0-9_.-]*$ || $tool == biopack* || $tool == __biopack* ]] ||
-                [[ $(type -t "$tool" || :) =~ ^(builtin|keyword)$ ]]; then
-                echo "Invalid extra reader name: $tool" >&2; exit 1
-            fi
-        done
-    fi
-    for tool in zcat gzip gunzip cat seqkit seqtk samtools tabix bcftools fastqc fastp bwa minimap2 cutadapt "${extra[@]}"; do
-        printf 'if type -P %s >/dev/null && ! declare -F %s >/dev/null && ! alias %s >/dev/null 2>&1; then function %s { __biopack_read_fastq "$@"; }; __biopack_bound_readers+=(%s); fi\n' "$tool" "$tool" "$tool" "$tool" "$tool" >> "$temp"
-    done
-    cat >> "$temp" <<'READERS'
-    return 0
-}
-__biopack_refresh_readers
-function __biopack_prompt_refresh {
-    if [[ ${__biopack_reader_path:-} != "$PATH" ]]; then __biopack_refresh_readers; fi
-}
-# Let an interactive Bash session discover tools added by modules or Conda.
-# Keep custom string prompts intact. Array entries run after existing hooks.
-if [[ $- == *i* && ${BIOPACK_AUTO_READERS:-1} == 1 ]] &&
-   (( BASH_VERSINFO[0] > 5 || BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] >= 1 )); then
-    if ! declare -p PROMPT_COMMAND &>/dev/null; then
-        PROMPT_COMMAND=(__biopack_prompt_refresh)
-        __biopack_created_prompt=1
-    elif [[ $(declare -p PROMPT_COMMAND) == 'declare -a PROMPT_COMMAND='* &&
-            " ${PROMPT_COMMAND[*]} " != *' __biopack_prompt_refresh '* ]]; then
-        PROMPT_COMMAND+=(__biopack_prompt_refresh)
-    fi
-fi
-READERS
-    bash -n "$temp"
-    mv -T "$temp" "$config"
-    if [[ ! -f $rc ]] || ! grep -Fxq "$line" "$rc"; then
-        if [[ -s $rc && -n $(tail -c 1 "$rc") ]]; then printf '\n' >> "$rc"; fi
-        printf '%s\n' "$line" >> "$rc"
-    fi
 )
 
 if [[ ${BASH_SOURCE[0]:-} != "$0" && -n ${BASH_SOURCE[0]:-} ]]; then
-    # Execute installation with its own errexit context, even if sourced in an if.
     bash "${BASH_SOURCE[0]}" "$@" || return 1
-    if [[ " $* " == *" --list-references "* || " $* " == *" --help "* ]]; then
-        :
-    elif [[ ${1:-} != --cli-only && ${1:-} != --disable-views && ${1:-} != --uninstall ]]; then
-        # The installer subprocess already handled service startup.
-        __biopack_service_pid=$BASHPID
-        source "$HOME/.local/share/biopack/readers.bash"
-    elif [[ ${1:-} == --disable-views || ${1:-} == --uninstall ]]; then
-        biopack_unload_readers() {
-            local tool
-            for tool in "${__biopack_bound_readers[@]}"; do
-                if [[ $(declare -f "$tool") == *'__biopack_read_fastq "$@"'* ]]; then unset -f "$tool"; fi
-            done
-            if [[ $(declare -p PROMPT_COMMAND 2>/dev/null) == 'declare -a PROMPT_COMMAND='* ]]; then
-                local index
-                for index in "${!PROMPT_COMMAND[@]}"; do
-                    if [[ ${PROMPT_COMMAND[index]} == __biopack_prompt_refresh ]]; then
-                        unset 'PROMPT_COMMAND[index]'
-                    fi
-                done
-                if [[ ${__biopack_created_prompt:-} == 1 && ${#PROMPT_COMMAND[@]} == 0 ]]; then
-                    unset PROMPT_COMMAND
-                fi
-            fi
-            unset __biopack_bound_readers __biopack_reader_path __biopack_created_prompt __biopack_service_pid
-            unset -f __biopack_read_fastq __biopack_refresh_readers __biopack_prompt_refresh
-        }
-        biopack_unload_readers
-        unset -f biopack_unload_readers
+    unset -f biopack_install_reference biopack_official_references install_biopack
+    if [[ " $* " != *" --list-references "* && " $* " != *" --help "* && ${1:-} != --uninstall ]]; then
+        if [[ :$PATH: != *":$HOME/.local/bin:"* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
         hash -r
     fi
-    unset -f biopack_install_reference biopack_official_references install_biopack biopack_configure_readers biopack_has_service
-elif [[ ${1:-} == --disable-views ]]; then
-    biopack_configure_readers disable
 else
     set -e
     install_biopack "$@"
-    if [[ " $* " != *" --list-references "* && " $* " != *" --help "* && ${1:-} != --cli-only && ${1:-} != --uninstall ]]; then
-        echo 'For other open terminals run: source "$HOME/.local/share/biopack/readers.bash"'
-    fi
 fi
