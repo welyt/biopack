@@ -18,6 +18,7 @@
         <a href="benchmarks.csv" download>Download measured sizes ↓</a></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　WORKFLOW</div><h2>Can I keep using my analysis pipeline?</h2>
         <p>Ordinary packing leaves the source directory in place. For original-path access, pause I/O and create a view with --view.</p>
+    <p>When the default directory is taken, unpack selects an unused .restored, .restored-2 or later path for ordinary pairs and bundles. An explicit -o still selects the exact destination. Keeping the originals takes extra space for the archive. Use biopack pack --help for common tasks or biopack pack --help-all for all options.</p>
     <p>BioPack checks view components before switching paths. Run biopack doctor --view on the target node. If it fails, ordinary pack still keeps the originals.</p>
         <pre class="bwa"><code>./biopack pack raw/ --view -o reads.bp
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre><p>We tested access with the first 20,000 read pairs and a segment from the start of the human reference. Alignment records matched byte for byte. Only the BWA executable path in the SAM @PG header differed.</p>

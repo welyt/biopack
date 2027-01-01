@@ -47,7 +47,7 @@ Linux x86-64. [Download biopack](https://github.com/welyt/biopack/releases/lates
 chmod u+x biopack && ./biopack
 ```
 
-Try a WGS pair, verify the archive and restore into a new directory.
+Try a WGS pair, verify the archive and restore into a new directory. When the default directory is taken, unpack selects an unused .restored, .restored-2 or later path for ordinary pairs and bundles. An explicit -o still selects the exact destination.
 
 ```bash
 ./biopack pack R1.fastq.gz R2.fastq.gz --self-contained -l 1 -b 32 -o wgs.bp -t 8

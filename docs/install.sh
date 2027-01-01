@@ -144,12 +144,12 @@ install_biopack() (
     if [[ ${1:-} == --uninstall ]]; then
         (( ${#archive_dirs[@]} == 0 )) || fail "$usage"
     fi
-    version=7.4.1
+    version=7.5.0
     if [[ ${1:-} != --uninstall ]]; then
         echo "BioPack $version license https://github.com/welyt/biopack/blob/v$version/LICENSE" >&2
         echo "Third-party notices https://github.com/welyt/biopack/blob/v$version/docs/THIRD-PARTY.txt" >&2
     fi
-    digest=2fc1856513437e4e3f42e1b213c9128cba81a6473bf7067d3a0618e02fa4650b
+    digest=0f214c975dc219f4abeb976b2c70a42871f53bea7cc6094f60e5812c9a016537
     root=${HOME:?}/.local
     dir=$root/share/biopack/$version
     link=$root/bin/biopack

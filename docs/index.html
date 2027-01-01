@@ -16,6 +16,7 @@
         <p>同时保留 FASTQ.gz 和 BAM 时，有参联合归档比分开归档再省 38%。</p><a href="wgs.html#storage">测试条件和打包命令 →</a></details></section>
         <section id="workflow"><div class="kicker"><img class="mascot" src="shell.svg" width="54" height="54" alt="">02　使用体验</div><h2>归档后能否继续使用现有分析流程？</h2>
         <p>普通归档不会切换原目录。需要按原路径读取时，先暂停读写，再用 --view 创建视图。</p>
+    <p>普通双端或多文件归档解包时，若默认目录已占用，会自动改用 .restored、.restored-2 等空闲路径。指定 -o 时仍使用指定位置。保留原件时，归档占用额外空间。biopack pack --help 列出常用操作，--help-all 显示全部选项。</p>
     <p>切换原路径前会检查视图组件能否启动。可在目标节点运行 biopack doctor --view，失败时仍可用普通 pack 保留原件。</p>
         <pre class="bwa"><code>./biopack pack raw/ --view -o reads.bp
 bwa mem -t 8 ref.fa raw/R1.fastq.gz raw/R2.fastq.gz</code></pre>

@@ -310,6 +310,7 @@ biopack server --project Lab=/data/reads -t 8</pre>
     <p>网页在同一可信账号内使用。只读密钥也能看到所有项目及归档名。不要将端口公开。无需 Python 或独立数据库。</p>
     <pre>biopack --help-all
 biopack pack --help
+biopack pack --help-all
 biopack reference add --help</pre></section>
     <section id="views">
     <h2>项目归档和按路径恢复</h2>
@@ -340,6 +341,7 @@ biopack unpack wgs.bp --restore -t 8</pre>
     <p>先准备好 BWA 和已建好 BWA 索引的比对参考 ref.fa。用副本试跑，raw 目录中只放 R1.fastq.gz 和 R2.fastq.gz。</p>
     <h3>暂停读写后创建只读视图</h3>
     <p>如果已有视图，请跳过打包。下载后在当前目录使用 ./biopack。</p>
+    <p>普通双端或多文件归档解包时，若默认目录已占用，会自动改用 .restored、.restored-2 等空闲路径。指定 -o 时仍使用指定位置。保留原件时，归档占用额外空间。biopack pack --help 列出常用操作，--help-all 显示全部选项。</p>
     <p>切换原路径前会检查视图组件能否启动。可在目标节点运行 biopack doctor --view，失败时仍可用普通 pack 保留原件。</p>
     <pre>./biopack pack raw --view -t 8 -l 1 -b 32 -o wgs.bp
 ./biopack doctor --view wgs.bp

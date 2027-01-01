@@ -47,7 +47,7 @@ Linux x86-64。[下载 biopack](https://github.com/welyt/biopack/releases/latest
 chmod u+x biopack && ./biopack
 ```
 
-先用一对 WGS 文件试压，核对后恢复到新目录。
+先用一对 WGS 文件试压，核对后恢复到新目录。普通双端或多文件归档解包时，若默认目录已占用，会自动改用 .restored、.restored-2 等空闲路径。指定 -o 时仍使用指定位置。
 
 ```bash
 ./biopack pack R1.fastq.gz R2.fastq.gz --self-contained -l 1 -b 32 -o wgs.bp -t 8
